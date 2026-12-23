@@ -1,5 +1,7 @@
 package main
 
+import "core:fmt"
+import "core:os"
 import "core:path/filepath"
 import "core:strings"
 
@@ -14,4 +16,11 @@ media_kind_by_ext :: proc(path: string) -> Media_Kind {
         return .Video
     }
     return .Unknown
+}
+
+write_file :: proc(str:string,fileName:string) {
+  err := os.write_entire_file_from_string(fileName,str)
+  if err != nil{
+    fmt.println("Failed to write to file")
+  }
 }
