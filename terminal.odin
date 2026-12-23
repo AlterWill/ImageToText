@@ -1,24 +1,27 @@
 package main
 
+import "core:os"
+import "core:fmt"
 import "core:terminal"
 
-Terminal_Size :: struct {
+size :: struct {
 	cols: int,
 	rows: int,
 }
 
-termSize :Terminal_Size
+termSize :size
 
-get_terminal_size :: proc() -> (Terminal_Size,bool){
+get_terminal_size :: proc() -> size{
 	cols, rows, size_ok := terminal.get_terminal_size()
 	if !size_ok {
-		return Terminal_Size{}, false
+		fmt.eprintln("Failed to get Terminal Size")
+    os.exit(1)
 	}
-	return Terminal_Size{cols = cols, rows = rows}, true
+	return size{cols = cols, rows = rows}
 }
 
 checkTerminalSizeChange :: proc() -> bool{
-  terminalSize, ok := get_terminal_size()
+  terminalSize := get_terminal_size()
   if termSize.cols != terminalSize.cols || termSize.rows != terminalSize.rows{
     return true
   }
