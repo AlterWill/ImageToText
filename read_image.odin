@@ -1,11 +1,21 @@
 package main
 
 import "core:fmt"
-import "core:image"
+import "core:os"
 
-read_image :: proc(path: string,img:^image.Image) {
+import "core:image"
+import _ "core:image/bmp"
+import _ "core:image/jpeg"
+import _ "core:image/netpbm"
+import _ "core:image/png"
+import _ "core:image/qoi"
+import _ "core:image/tga"
+
+read_image :: proc(path: string) -> ^image.Image {
 	img, err := image.load_from_file(path)
 	if err != nil {
 		fmt.eprintln("Failed to load image")
+		os.exit(1)
 	}
+	return img
 }
