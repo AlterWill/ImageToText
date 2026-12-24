@@ -55,10 +55,17 @@ glyph_for_mask :: proc(mode: Render_Mode, mask: u16) -> rune {
 	case .Half_Block:
 		return '\u2580'
 	case .Braille:
+		m := int(mask & 0xFF)
+		if m == 0 {
+			return ' '
+		}
+		if m == 0xFF {
+			return '\u2588'
+		}
 		braille_mask: int = 0
 		for dy in 0 ..< 4 {
 			for dx in 0 ..< 2 {
-				if (mask & (u16(1) << uint(dy * 2 + dx))) != 0 {
+				if (m & (1 << uint(dy * 2 + dx))) != 0 {
 					braille_mask |= int(BRAILLE_DOT_BITS[dy][dx])
 				}
 			}
