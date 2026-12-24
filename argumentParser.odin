@@ -19,6 +19,17 @@ Color_Mode :: enum {
 	Grayscale,
 }
 
+parse_image_algorithm :: proc(s: string) -> (mode: Cell_Color_Algorithm, ok: bool) {
+	switch s {
+	case "TwoMeans", "twoMeans":
+		return .Two_Means, true
+	case "Outlier", "outlier":
+		return .Outlier, true
+	case "LuminanceSplit", "luminanceSplit":
+		return .Luminance_split, true
+	}
+	return .Luminance_split, true
+}
 
 parse_color_mode :: proc(s: string) -> (mode: Color_Mode, ok: bool) {
 	switch s {
@@ -36,12 +47,18 @@ parse_color_mode :: proc(s: string) -> (mode: Color_Mode, ok: bool) {
 
 mode_subpixels :: proc(mode: Render_Mode) -> (w, h: int) {
 	switch mode {
-	case .Full_Block: return 1, 1
-	case .Half_Block: return 1, 2
-	case .Braille:    return 2, 4
-	case .Sextant:    return 2, 3
-	case .Octant:     return 2, 4
-	case .Sixel:      return SIXEL_CELL_PIXEL_W, SIXEL_CELL_PIXEL_H
+	case .Full_Block:
+		return 1, 1
+	case .Half_Block:
+		return 1, 2
+	case .Braille:
+		return 2, 4
+	case .Sextant:
+		return 2, 3
+	case .Octant:
+		return 2, 4
+	case .Sixel:
+		return SIXEL_CELL_PIXEL_W, SIXEL_CELL_PIXEL_H
 	}
 	return 1, 1
 }

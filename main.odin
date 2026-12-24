@@ -19,7 +19,7 @@ debug this
 main :: proc() {
 	if len(os.args) < 2 {
 		fmt.eprintfln(
-			"Usage: %s <image-or-video> [full|half|braille|sextant|octant|sixel] [truecolor|256|16|grayscale]",
+			"Usage: %s <image-or-video> [full|half|braille|sextant|octant|sixel] [truecolor|256|16|grayscale] [two_means|luminance|outlier]",
 			os.args[0],
 		)
 		os.exit(1)
@@ -28,7 +28,7 @@ main :: proc() {
 	path := os.args[1]
 
 	if len(os.args) >= 3 {
-		parsed, ok := parse_mode(os.args[2])
+		parsed_mode, ok := parse_mode(os.args[2])
 		if !ok {
 			fmt.eprintfln(
 				"Unknown mode: %s (expected full, half, braille, sextant, octant, or sixel)",
@@ -36,11 +36,11 @@ main :: proc() {
 			)
 			os.exit(1)
 		}
-		mode = parsed
+		mode = parsed_mode
 	}
 
 	if len(os.args) >= 4 {
-		parsed_color, ok := parse_color_mode(os.args[3])
+		parsed_colour, ok := parse_color_mode(os.args[3])
 		if !ok {
 			fmt.eprintfln(
 				"Unknown color mode: %s (expected truecolor, 256, 16, or grayscale)",
@@ -48,7 +48,19 @@ main :: proc() {
 			)
 			os.exit(1)
 		}
-		colour = parsed_color
+		colour = parsed_colour
+	}
+
+	if len(os.args) >= 5 {
+		parsed_algorithm, ok := parse_cell_color_algorithm(os.args[4])
+		if !ok {
+			fmt.eprintfln(
+				"Unknown image algorithm: %s (expected two_means, luminance, or outlier)",
+				os.args[4],
+			)
+			os.exit(1)
+		}
+		active_cell_color_algorithm = parsed_algorithm
 	}
 
 	media := media_kind_by_ext(path)
@@ -60,7 +72,7 @@ main :: proc() {
 	img := read_image(path)
 	drawingBoard = get_terminal_size()
 	downscaleImageTerminal(img, drawingBoard)
-	str := convertImageToTextRGBA(img)
-	fmt.print( clear_screen(),'\n' , str, '\n')
-  //write_file(str,"debug.txt")
+	str := convertImageToTextUnicode(img, mode)
+	fmt.print( str, '\n')
+  write_file(str,"debug.txt")
 }
