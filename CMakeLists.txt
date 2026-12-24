@@ -24,6 +24,7 @@ target_compile_options(ffmpeg_image PRIVATE
     -Wextra
     -fno-exceptions
     -fno-rtti
+    -O3
 )
 
 set_target_properties(ffmpeg_image PROPERTIES
