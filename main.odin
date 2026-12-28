@@ -13,13 +13,39 @@ print_usage :: proc(to_stderr := false) {
 	fmt.fprintfln(out, "Usage: %s <image-or-video> [options]", os.args[0])
 	fmt.fprintln(out)
 	fmt.fprintln(out, "Options:")
-	fmt.fprintln(out, "  -m, --mode <mode>       full, half, braille, sextant, octant, or sixel")
-	fmt.fprintln(out, "  -c, --color <mode>      truecolor, 256, 16, or grayscale")
-	fmt.fprintln(out, "  -a, --algo <name>       two_means, kmeans_pp, otsu, median_mad,")
-	fmt.fprintln(out, "                          outlier, luminance_split, spatial, gradient, adaptive")
-	fmt.fprintln(out, "  -f, --fullscreen        stretch the image to fill the entire terminal")
-	fmt.fprintln(out, "      --fit               preserve aspect ratio and only downscale when needed (default)")
-	fmt.fprintln(out, "  -h, --help              show this help")
+	fmt.fprintln(out, "  -m, --mode <mode>         full, half, braille, sextant, octant, or sixel")
+	fmt.fprintln(out, "  -c, --color <palette>     Terminal palette: truecolor, 256, or 16")
+	fmt.fprintln(out, "                            Default: truecolor")
+	fmt.fprintln(out, "      --grayscale <bool>    Render monochrome (true or false). Default: false")
+	fmt.fprintln(out, "                            truecolor + grayscale: 256 truecolor gray shades")
+	fmt.fprintln(out, "                            256 + grayscale: xterm gray ramp")
+	fmt.fprintln(out, "                            16 + grayscale: ANSI neutral gray entries")
+	fmt.fprintln(out, "      --grey-processing <mode>")
+	fmt.fprintln(out, "                            Only used with --grayscale true; ignored otherwise.")
+	fmt.fprintln(out, "                            pre:  FFmpeg converts to gray before algorithms (faster)")
+	fmt.fprintln(out, "                            post: algorithms use RGB, output colors convert to gray")
+	fmt.fprintln(out, "                                  (better color-aware masks, slower)")
+	fmt.fprintln(out, "                            Ignored by sixel mode.")
+	fmt.fprintln(out, "  -a, --algo <name>         auto, two_means, kmeans_pp, otsu, median_mad,")
+	fmt.fprintln(out, "                            outlier, luminance_split, spatial, gradient, adaptive")
+	fmt.fprintln(out, "                            Default: auto (selects per palette/quality);")
+	fmt.fprintln(out, "                            an explicit algorithm overrides auto.")
+	fmt.fprintln(out, "  -q, --quality <mode>      fastest, fast, decent, quality, or highquality")
+	fmt.fprintln(out, "                            fastest:    just display the image, cheapest path")
+	fmt.fprintln(out, "                            fast:       quick rendering with basic quality")
+	fmt.fprintln(out, "                            decent:     balanced quality/performance (default)")
+	fmt.fprintln(out, "                            quality:    spend more time for better output")
+	fmt.fprintln(out, "                            highquality: best quality, no time budget concern")
+	fmt.fprintln(out, "                            Applies when --algo auto is used.")
+	fmt.fprintln(out, "  -f, --fullscreen          Fill every terminal cell (allows upscaling/stretching)")
+	fmt.fprintln(out, "      --fit                 Preserve aspect ratio and never upscale (default)")
+	fmt.fprintln(out, "      --compare             Render truecolor, 256-color, and 256-color+dither")
+	fmt.fprintln(out, "                            diagnostics at the same grid size")
+	fmt.fprintln(out, "      --sixel-cell <size>   Sixel pixels per cell: auto, 4x8, 6x12, 8x16,")
+	fmt.fprintln(out, "                            10x20, or 12x24. Default auto detects the terminal")
+	fmt.fprintln(out, "                            with TIOCGWINSZ, falling back to 8x16.")
+	fmt.fprintln(out, "                            Applies only to sixel.")
+	fmt.fprintln(out, "  -h, --help                Show this help")
 	fmt.fprintln(out)
 	fmt.fprintln(out, "Legacy positional form: <image> [mode] [color] [algo]")
 }
@@ -32,7 +58,12 @@ main :: proc() {
 
 	mode := Render_Mode.Full_Block
 	colour := Color_Mode.True_Color
+	quality := DEFAULT_QUALITY
+	grayscale := false
+	grey_processing := Grey_Processing.Pre
+	sixel_cell := Sixel_Cell_Size.Auto
 	fullscreen := false
+	compare := false
 	mode_set, colour_set, algorithm_set := false, false, false
 
 	positionals: [dynamic]string
@@ -80,6 +111,13 @@ main :: proc() {
 			}
 			fullscreen = false
 
+		case "--compare":
+			if has_value {
+				fmt.eprintfln("Flag %s does not take a value", name)
+				os.exit(1)
+			}
+			compare = true
+
 		case "-m", "--mode":
 			if !has_value {
 				i += 1
@@ -112,13 +150,64 @@ main :: proc() {
 			parsed, ok := parse_color_mode(value)
 			if !ok {
 				fmt.eprintfln(
-					"Unknown color mode: %s (expected truecolor, 256, 16, or grayscale)",
+					"Unknown color mode: %s (expected truecolor, 256, or 16)",
 					value,
 				)
 				os.exit(1)
 			}
 			colour = parsed
 			colour_set = true
+
+		case "--grayscale", "--grey":
+			if !has_value {
+				i += 1
+				if i >= len(os.args) {
+					fmt.eprintfln("Missing value for %s", name)
+					os.exit(1)
+				}
+				value = os.args[i]
+			}
+			parsed, ok := parse_bool(value)
+			if !ok {
+				fmt.eprintfln("Invalid grayscale value: %s (expected true or false)", value)
+				os.exit(1)
+			}
+			grayscale = parsed
+
+		case "--grey-processing", "--gray-processing":
+			if !has_value {
+				i += 1
+				if i >= len(os.args) {
+					fmt.eprintfln("Missing value for %s", name)
+					os.exit(1)
+				}
+				value = os.args[i]
+			}
+			parsed, ok := parse_grey_processing(value)
+			if !ok {
+				fmt.eprintfln("Invalid grey processing mode: %s (expected pre or post)", value)
+				os.exit(1)
+			}
+			grey_processing = parsed
+
+		case "--sixel-cell":
+			if !has_value {
+				i += 1
+				if i >= len(os.args) {
+					fmt.eprintfln("Missing value for %s", name)
+					os.exit(1)
+				}
+				value = os.args[i]
+			}
+			parsed, ok := parse_sixel_cell_size(value)
+			if !ok {
+				fmt.eprintfln(
+					"Invalid sixel cell size: %s (expected auto, 4x8, 6x12, 8x16, 10x20, or 12x24)",
+					value,
+				)
+				os.exit(1)
+			}
+			sixel_cell = parsed
 
 		case "-a", "--algo", "--algorithm":
 			if !has_value {
@@ -132,13 +221,32 @@ main :: proc() {
 			parsed, ok := parse_cell_color_algorithm(value)
 			if !ok {
 				fmt.eprintfln(
-					"Unknown image algorithm: %s (expected two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
+					"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
 					value,
 				)
 				os.exit(1)
 			}
 			active_cell_color_algorithm = parsed
 			algorithm_set = true
+
+		case "-q", "--quality":
+			if !has_value {
+				i += 1
+				if i >= len(os.args) {
+					fmt.eprintfln("Missing value for %s", name)
+					os.exit(1)
+				}
+				value = os.args[i]
+			}
+			parsed, ok := parse_quality(value)
+			if !ok {
+				fmt.eprintfln(
+					"Invalid quality mode: %s (expected fastest, fast, decent, quality, or highquality)",
+					value,
+				)
+				os.exit(1)
+			}
+			quality = parsed
 
 		case:
 			fmt.eprintfln("Unknown flag: %s", name)
@@ -176,7 +284,7 @@ main :: proc() {
 		parsed, ok := parse_color_mode(positionals[2])
 		if !ok {
 			fmt.eprintfln(
-				"Unknown color mode: %s (expected truecolor, 256, 16, or grayscale)",
+				"Unknown color mode: %s (expected truecolor, 256, or 16)",
 				positionals[2],
 			)
 			os.exit(1)
@@ -188,7 +296,7 @@ main :: proc() {
 		parsed, ok := parse_cell_color_algorithm(positionals[3])
 		if !ok {
 			fmt.eprintfln(
-				"Unknown image algorithm: %s (expected two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
+				"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
 				positionals[3],
 			)
 			os.exit(1)
@@ -207,8 +315,75 @@ main :: proc() {
 	}
 
 	img := read_image(path)
+	defer destroy_image(img)
 	drawingBoard := get_terminal_size()
-	downscaleImageTerminal(img, drawingBoard, mode, fullscreen)
+
+	active_color_mode = colour
+	active_grayscale = grayscale
+	active_quality = quality
+
+	if mode == .Sixel {
+		cell_w, cell_h := sixel_cell_pixels(DEFAULT_SIXEL_CELL_SIZE)
+		if sixel_cell == .Auto {
+			detected_w, detected_h, ok := get_terminal_cell_pixels()
+			if ok {
+				cell_w, cell_h = detected_w, detected_h
+			}
+		} else {
+			cell_w, cell_h = sixel_cell_pixels(sixel_cell)
+		}
+
+		max_w := max(1, drawingBoard.cols * cell_w)
+		max_h := max(1, drawingBoard.rows * cell_h)
+		dst_w, dst_h := max_w, max_h
+		if !fullscreen {
+			dst_w, dst_h = fit_pixel_size(img.width, img.height, max_w, max_h)
+		}
+
+		if img.channels != 3 || dst_w != img.width || dst_h != img.height {
+			downscaleImage(img, dst_w, dst_h, 3)
+		}
+
+		ctx, ok := sixel_context_init()
+		if !ok {
+			fmt.eprintln("Failed to initialize libsixel context")
+			os.exit(1)
+		}
+		defer sixel_context_destroy(&ctx)
+
+		if !sixel_print_image(&ctx, img, colour, grayscale) {
+			os.exit(1)
+		}
+		fmt.println()
+		return
+	}
+
+	grayscale_pre := grayscale && grey_processing == .Pre
+	downscaleImageTerminal(img, drawingBoard, mode, fullscreen, grayscale_pre)
+	if compare {
+		active_grayscale = grayscale
+		active_color_mode = .True_Color
+		fmt.eprintln("=== truecolor ===")
+		s1 := convertImageToTextUnicode(img, mode)
+		fmt.print(s1)
+		delete(s1)
+
+		active_color_mode = .Color_256
+		dither_enabled = false
+		fmt.eprintln("=== 256-color OKLab (no dither) ===")
+		s2 := convertImageToTextUnicode(img, mode)
+		fmt.print(s2)
+		delete(s2)
+
+		dither_enabled = true
+		fmt.eprintln("=== 256-color OKLab + Bayer 4x4 ===")
+		s3 := convertImageToTextUnicode(img, mode)
+		fmt.print(s3)
+		delete(s3)
+		return
+	}
+
 	str := convertImageToTextUnicode(img, mode)
+	defer delete(str)
 	fmt.print(str)
 }

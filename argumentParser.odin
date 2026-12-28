@@ -1,5 +1,7 @@
 package main
 
+import "core:strings"
+
 SIXEL_CELL_PIXEL_W :: 8
 SIXEL_CELL_PIXEL_H :: 16
 
@@ -16,7 +18,50 @@ Color_Mode :: enum {
 	True_Color,
 	Color_256,
 	Color_16,
-	Grayscale,
+}
+
+Quality_Mode :: enum {
+	Fastest,
+	Fast,
+	Decent,
+	Quality,
+	High_Quality,
+}
+
+DEFAULT_QUALITY :: Quality_Mode.Decent
+
+active_quality: Quality_Mode = DEFAULT_QUALITY
+
+Grey_Processing :: enum {
+	Pre,
+	Post,
+}
+
+Sixel_Cell_Size :: enum {
+	Auto,
+	Px_4x8,
+	Px_6x12,
+	Px_8x16,
+	Px_10x20,
+	Px_12x24,
+}
+
+DEFAULT_SIXEL_CELL_SIZE :: Sixel_Cell_Size.Px_8x16
+
+sixel_cell_pixels :: proc(mode: Sixel_Cell_Size) -> (w, h: int) {
+	switch mode {
+	case .Px_4x8:
+		return 4, 8
+	case .Px_6x12:
+		return 6, 12
+	case .Px_10x20:
+		return 10, 20
+	case .Px_12x24:
+		return 12, 24
+	case .Px_8x16, .Auto:
+		return 8, 16
+	}
+	return 8, 16
 }
 
 parse_image_algorithm :: proc(s: string) -> (mode: Cell_Color_Algorithm, ok: bool) {
@@ -32,17 +77,69 @@ parse_image_algorithm :: proc(s: string) -> (mode: Cell_Color_Algorithm, ok: boo
 }
 
 parse_color_mode :: proc(s: string) -> (mode: Color_Mode, ok: bool) {
-	switch s {
+	switch strings.to_lower(s, context.temp_allocator) {
 	case "true", "truecolor", "true_color", "24", "24bit", "rgb":
 		return .True_Color, true
 	case "256", "8bit", "xterm":
 		return .Color_256, true
 	case "16", "4bit", "ansi":
 		return .Color_16, true
-	case "gray", "grayscale", "grey", "greyscale":
-		return .Grayscale, true
 	}
 	return .True_Color, false
+}
+
+parse_quality :: proc(s: string) -> (quality: Quality_Mode, ok: bool) {
+	switch strings.to_lower(s, context.temp_allocator) {
+	case "fastest", "0", "min":
+		return .Fastest, true
+	case "fast", "1":
+		return .Fast, true
+	case "decent", "2", "default", "balanced":
+		return .Decent, true
+	case "quality", "3", "high":
+		return .Quality, true
+	case "highquality", "high_quality", "high-quality", "4", "max", "best":
+		return .High_Quality, true
+	}
+	return DEFAULT_QUALITY, false
+}
+
+parse_bool :: proc(s: string) -> (value: bool, ok: bool) {
+	switch strings.to_lower(s, context.temp_allocator) {
+	case "true", "1", "yes", "on":
+		return true, true
+	case "false", "0", "no", "off":
+		return false, true
+	}
+	return false, false
+}
+
+parse_grey_processing :: proc(s: string) -> (processing: Grey_Processing, ok: bool) {
+	switch strings.to_lower(s, context.temp_allocator) {
+	case "pre":
+		return .Pre, true
+	case "post":
+		return .Post, true
+	}
+	return .Pre, false
+}
+
+parse_sixel_cell_size :: proc(s: string) -> (cell: Sixel_Cell_Size, ok: bool) {
+	switch strings.to_lower(s, context.temp_allocator) {
+	case "auto":
+		return .Auto, true
+	case "4x8":
+		return .Px_4x8, true
+	case "6x12":
+		return .Px_6x12, true
+	case "8x16":
+		return .Px_8x16, true
+	case "10x20":
+		return .Px_10x20, true
+	case "12x24":
+		return .Px_12x24, true
+	}
+	return .Auto, false
 }
 
 mode_subpixels :: proc(mode: Render_Mode) -> (w, h: int) {
