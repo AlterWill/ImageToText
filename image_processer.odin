@@ -26,7 +26,20 @@ fit_size :: proc(
 	return dst_w, dst_h
 }
 
-downscaleImageTerminal :: proc(img: ^image.Image, drawBoard: size, mode: Render_Mode, fullscreen := false) {
+fit_pixel_size :: proc(img_w, img_h, max_w, max_h: int) -> (dst_w, dst_h: int) {
+	scale := min(1.0, min(f64(max_w) / f64(img_w), f64(max_h) / f64(img_h)))
+	dst_w = max(1, int(f64(img_w) * scale))
+	dst_h = max(1, int(f64(img_h) * scale))
+	return dst_w, dst_h
+}
+
+downscaleImageTerminal :: proc(
+	img: ^image.Image,
+	drawBoard: size,
+	mode: Render_Mode,
+	fullscreen := false,
+	grayscale_pre := false,
+) {
 	sub_w, sub_h := mode_subpixels(mode)
 	cols := max(1, drawBoard.cols * sub_w)
 	rows := max(1, drawBoard.rows * sub_h)
@@ -35,7 +48,9 @@ downscaleImageTerminal :: proc(img: ^image.Image, drawBoard: size, mode: Render_
 		cols, rows = fit_size(img.width, img.height, cols, rows, sub_w, sub_h)
 	}
 
-	if cols != img.width || rows != img.height {
-		downscaleImage(img, cols, rows)
+	dst_channels := grayscale_pre ? 1 : 0
+	needs_channel_change := dst_channels != 0 && img.channels != dst_channels
+	if cols != img.width || rows != img.height || needs_channel_change {
+		downscaleImage(img, cols, rows, dst_channels)
 	}
 }
