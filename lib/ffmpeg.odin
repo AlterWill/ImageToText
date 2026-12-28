@@ -1,11 +1,11 @@
-package main
+package lib
 
 import "core:c"
 import "core:fmt"
 import "core:image"
 import "core:strings"
 
-FFMPEG_IMAGE_LIB :: "build/libffmpeg_image.a"
+FFMPEG_IMAGE_LIB :: "../build/libffmpeg_image.a"
 
 when !#exists(FFMPEG_IMAGE_LIB) {
 	#panic("ffmpeg_image library not built. Run: cmake -S . -B build && cmake --build build")

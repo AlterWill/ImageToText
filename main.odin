@@ -3,6 +3,11 @@ package main
 import "core:fmt"
 import "core:os"
 import "core:strings"
+import "config"
+import "imaging"
+import "lib"
+import "render"
+import "term"
 
 print_usage :: proc(to_stderr := false) {
 	out := os.stdout
@@ -13,7 +18,7 @@ print_usage :: proc(to_stderr := false) {
 	fmt.fprintfln(out, "Usage: %s <image-or-video> [options]", os.args[0])
 	fmt.fprintln(out)
 	fmt.fprintln(out, "Options:")
-	fmt.fprintln(out, "  -m, --mode <mode>         full, half, braille, sextant, octant, or sixel")
+	fmt.fprintln(out, "  -m, --mode <mode>         ascii, full, half, braille, sextant, octant, or sixel")
 	fmt.fprintln(out, "  -c, --color <palette>     Terminal palette: truecolor, 256, or 16")
 	fmt.fprintln(out, "                            Default: truecolor")
 	fmt.fprintln(out, "      --grayscale <bool>    Render monochrome (true or false). Default: false")
@@ -56,12 +61,12 @@ main :: proc() {
 		os.exit(1)
 	}
 
-	mode := Render_Mode.Full_Block
-	colour := Color_Mode.True_Color
-	quality := DEFAULT_QUALITY
+	mode := config.Render_Mode.Full_Block
+	colour := config.Color_Mode.True_Color
+	quality := config.DEFAULT_QUALITY
 	grayscale := false
-	grey_processing := Grey_Processing.Pre
-	sixel_cell := Sixel_Cell_Size.Auto
+	grey_processing := config.Grey_Processing.Pre
+	sixel_cell := config.Sixel_Cell_Size.Auto
 	fullscreen := false
 	compare := false
 	mode_set, colour_set, algorithm_set := false, false, false
@@ -127,10 +132,10 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_mode(value)
+			parsed, ok := config.parse_mode(value)
 			if !ok {
 				fmt.eprintfln(
-					"Unknown mode: %s (expected full, half, braille, sextant, octant, or sixel)",
+					"Unknown mode: %s (expected ascii, full, half, braille, sextant, octant, or sixel)",
 					value,
 				)
 				os.exit(1)
@@ -147,7 +152,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_color_mode(value)
+			parsed, ok := config.parse_color_mode(value)
 			if !ok {
 				fmt.eprintfln(
 					"Unknown color mode: %s (expected truecolor, 256, or 16)",
@@ -167,7 +172,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_bool(value)
+			parsed, ok := config.parse_bool(value)
 			if !ok {
 				fmt.eprintfln("Invalid grayscale value: %s (expected true or false)", value)
 				os.exit(1)
@@ -183,7 +188,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_grey_processing(value)
+			parsed, ok := config.parse_grey_processing(value)
 			if !ok {
 				fmt.eprintfln("Invalid grey processing mode: %s (expected pre or post)", value)
 				os.exit(1)
@@ -199,7 +204,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_sixel_cell_size(value)
+			parsed, ok := config.parse_sixel_cell_size(value)
 			if !ok {
 				fmt.eprintfln(
 					"Invalid sixel cell size: %s (expected auto, 4x8, 6x12, 8x16, 10x20, or 12x24)",
@@ -218,7 +223,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_cell_color_algorithm(value)
+			parsed, ok := config.parse_cell_color_algorithm(value)
 			if !ok {
 				fmt.eprintfln(
 					"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
@@ -226,7 +231,7 @@ main :: proc() {
 				)
 				os.exit(1)
 			}
-			active_cell_color_algorithm = parsed
+			config.active_cell_color_algorithm = parsed
 			algorithm_set = true
 
 		case "-q", "--quality":
@@ -238,7 +243,7 @@ main :: proc() {
 				}
 				value = os.args[i]
 			}
-			parsed, ok := parse_quality(value)
+			parsed, ok := config.parse_quality(value)
 			if !ok {
 				fmt.eprintfln(
 					"Invalid quality mode: %s (expected fastest, fast, decent, quality, or highquality)",
@@ -269,7 +274,7 @@ main :: proc() {
 	path := positionals[0]
 
 	if len(positionals) >= 2 && !mode_set {
-		parsed, ok := parse_mode(positionals[1])
+		parsed, ok := config.parse_mode(positionals[1])
 		if !ok {
 			fmt.eprintfln(
 				"Unknown mode: %s (expected full, half, braille, sextant, octant, or sixel)",
@@ -281,7 +286,7 @@ main :: proc() {
 	}
 
 	if len(positionals) >= 3 && !colour_set {
-		parsed, ok := parse_color_mode(positionals[2])
+		parsed, ok := config.parse_color_mode(positionals[2])
 		if !ok {
 			fmt.eprintfln(
 				"Unknown color mode: %s (expected truecolor, 256, or 16)",
@@ -293,7 +298,7 @@ main :: proc() {
 	}
 
 	if len(positionals) >= 4 && !algorithm_set {
-		parsed, ok := parse_cell_color_algorithm(positionals[3])
+		parsed, ok := config.parse_cell_color_algorithm(positionals[3])
 		if !ok {
 			fmt.eprintfln(
 				"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
@@ -301,57 +306,57 @@ main :: proc() {
 			)
 			os.exit(1)
 		}
-		active_cell_color_algorithm = parsed
+		config.active_cell_color_algorithm = parsed
 	}
 
-	media := media_kind_by_ext(path)
-	if media == Media_Kind.Unknown {
+	media := imaging.media_kind_by_ext(path)
+	if media == imaging.Media_Kind.Unknown {
 		fmt.eprintfln("Unknown file format: %s", path)
 		os.exit(1)
 	}
-	if media == Media_Kind.Video {
+	if media == imaging.Media_Kind.Video {
 		fmt.eprintln("Video rendering is not implemented yet")
 		os.exit(1)
 	}
 
-	img := read_image(path)
-	defer destroy_image(img)
-	drawingBoard := get_terminal_size()
+	img := imaging.read_image(path)
+	defer imaging.destroy_image(img)
+	drawingBoard := term.get_terminal_size()
 
-	active_color_mode = colour
-	active_grayscale = grayscale
-	active_quality = quality
+	config.active_color_mode = colour
+	config.active_grayscale = grayscale
+	config.active_quality = quality
 
 	if mode == .Sixel {
-		cell_w, cell_h := sixel_cell_pixels(DEFAULT_SIXEL_CELL_SIZE)
+		cell_w, cell_h := config.sixel_cell_pixels(config.DEFAULT_SIXEL_CELL_SIZE)
 		if sixel_cell == .Auto {
-			detected_w, detected_h, ok := get_terminal_cell_pixels()
+			detected_w, detected_h, ok := term.get_terminal_cell_pixels()
 			if ok {
 				cell_w, cell_h = detected_w, detected_h
 			}
 		} else {
-			cell_w, cell_h = sixel_cell_pixels(sixel_cell)
+			cell_w, cell_h = config.sixel_cell_pixels(sixel_cell)
 		}
 
 		max_w := max(1, drawingBoard.cols * cell_w)
 		max_h := max(1, drawingBoard.rows * cell_h)
 		dst_w, dst_h := max_w, max_h
 		if !fullscreen {
-			dst_w, dst_h = fit_pixel_size(img.width, img.height, max_w, max_h)
+			dst_w, dst_h = imaging.fit_pixel_size(img.width, img.height, max_w, max_h)
 		}
 
 		if img.channels != 3 || dst_w != img.width || dst_h != img.height {
-			downscaleImage(img, dst_w, dst_h, 3)
+			lib.downscaleImage(img, dst_w, dst_h, 3)
 		}
 
-		ctx, ok := sixel_context_init()
+		ctx, ok := lib.sixel_context_init()
 		if !ok {
 			fmt.eprintln("Failed to initialize libsixel context")
 			os.exit(1)
 		}
-		defer sixel_context_destroy(&ctx)
+		defer lib.sixel_context_destroy(&ctx)
 
-		if !sixel_print_image(&ctx, img, colour, grayscale) {
+		if !lib.sixel_print_image(&ctx, img, colour, grayscale) {
 			os.exit(1)
 		}
 		fmt.println()
@@ -359,31 +364,31 @@ main :: proc() {
 	}
 
 	grayscale_pre := grayscale && grey_processing == .Pre
-	downscaleImageTerminal(img, drawingBoard, mode, fullscreen, grayscale_pre)
+	imaging.downscaleImageTerminal(img, drawingBoard, mode, fullscreen, grayscale_pre)
 	if compare {
-		active_grayscale = grayscale
-		active_color_mode = .True_Color
+		config.active_grayscale = grayscale
+		config.active_color_mode = .True_Color
 		fmt.eprintln("=== truecolor ===")
-		s1 := convertImageToTextUnicode(img, mode)
+		s1 := render.convertImageToTextUnicode(img, mode)
 		fmt.print(s1)
 		delete(s1)
 
-		active_color_mode = .Color_256
-		dither_enabled = false
+		config.active_color_mode = .Color_256
+		render.dither_enabled = false
 		fmt.eprintln("=== 256-color OKLab (no dither) ===")
-		s2 := convertImageToTextUnicode(img, mode)
+		s2 := render.convertImageToTextUnicode(img, mode)
 		fmt.print(s2)
 		delete(s2)
 
-		dither_enabled = true
+		render.dither_enabled = true
 		fmt.eprintln("=== 256-color OKLab + Bayer 4x4 ===")
-		s3 := convertImageToTextUnicode(img, mode)
+		s3 := render.convertImageToTextUnicode(img, mode)
 		fmt.print(s3)
 		delete(s3)
 		return
 	}
 
-	str := convertImageToTextUnicode(img, mode)
+	str := render.convertImageToTextUnicode(img, mode)
 	defer delete(str)
 	fmt.print(str)
 }

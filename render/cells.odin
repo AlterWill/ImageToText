@@ -1,121 +1,8 @@
-package main
+package render
 
-import "core:fmt"
-import "core:image"
-import "core:strings"
+import "../config"
 
-Cell_Color_Algorithm :: enum {
-	Auto,          // quality/palette-aware automatic selection
-	Two_Means,     // basic 2-means, default
-	Kmeans_PP,     // k-means++ init, 5 iterations
-	Otsu,          // Otsu luminance threshold
-	Median_MAD,    // median color + MAD outliers
-	Outlier,       // distance-from-average (good for line art)
-	Luminance_split,
-	Spatial,       // color + subpixel position clustering
-	Gradient,      // edge/gradient-aware foreground
-	Adaptive,      // picks solid/k-means++ based on cell spread
-}
-
-active_cell_color_algorithm: Cell_Color_Algorithm = .Auto
-
-parse_cell_color_algorithm :: proc(s: string) -> (Cell_Color_Algorithm, bool) {
-	lower := strings.to_lower(s, context.temp_allocator)
-	switch lower {
-	case "auto":
-		return .Auto, true
-	case "two_means", "two-means", "twomeans", "2means", "2-means", "two":
-		return .Two_Means, true
-	case "kmeans_pp", "kmeans++", "k-means++", "kmeanspp", "kpp", "kmeans":
-		return .Kmeans_PP, true
-	case "otsu", "otsu_threshold", "otsu-threshold":
-		return .Otsu, true
-	case "median_mad", "median-mad", "median", "mad":
-		return .Median_MAD, true
-	case "outlier", "distance", "edge", "avg_distance", "average_distance":
-		return .Outlier, true
-	case "luminance_split", "luminance", "lum", "luma", "brightness", "threshold":
-		return .Luminance_split, true
-	case "spatial", "spatial_cluster", "spatial_clustering":
-		return .Spatial, true
-	case "gradient", "gradient_aware", "edges", "edge_aware":
-		return .Gradient, true
-	case "adaptive":
-		return .Adaptive, true
-	}
-	return .Auto, false
-}
-
-convertImageToTextRGBABlock :: proc(img: ^image.Image) -> string {
-	builder := strings.builder_make()
-	//defer strings.builder_destroy(&builder)
-
-	pixels := img.pixels
-	cell: RGB
-
-	for i: int = 0; i < len(pixels); i += img.channels {
-		cell.r = pixels[i]
-		cell.g = pixels[i + 1]
-		cell.b = pixels[i + 2]
-
-		write_bg_color(&builder, cell)
-		strings.write_string(&builder, " ")
-		write_reset(&builder)
-
-		if i % img.width * img.channels == 0 {
-			strings.write_string(&builder, "\n")
-		}
-	}
-
-	// maybe making a allocation here
-	return strings.to_string(builder)
-}
-
-convertImageToTextRGBAHalfBlock :: proc(img: ^image.Image) -> string {
-	builder := strings.builder_make()
-
-	for y := 0; y < img.height; y += 2 {
-		for x := 0; x < img.width; x += 1 {
-			top := pixel_at(img, x, y)
-			bottom := pixel_at(img, x, y + 1) // returns black if out of bounds
-
-				write_fg_bg_color(&builder, bottom, top)
-			strings.write_string(&builder, "▄")
-			write_reset(&builder)
-		}
-		strings.write_byte(&builder, '\n')
-	}
-
-	return strings.to_string(builder)
-}
-
-// Returns the RGB color at pixel (x, y). Out-of-bounds returns black.
-// Coordinates are int because image dimensions are int (u8 only covers 0..255).
-pixel_at :: proc(img: ^image.Image, x, y: int) -> RGB {
-	if img == nil || x < 0 || y < 0 || x >= img.width || y >= img.height {
-		return {}
-	}
-	if img.channels < 1 {
-		return {}
-	}
-
-	idx := (y * img.width + x) * img.channels
-	p := img.pixels
-
-	switch img.channels {
-	case 1:
-		v := p[idx]
-		return RGB{v, v, v}
-	case 2:
-		v := p[idx]
-		return RGB{v, v, v}
-	case 3:
-		return RGB{p[idx], p[idx + 1], p[idx + 2]}
-	case 4:
-		return RGB{p[idx], p[idx + 1], p[idx + 2]}
-	}
-	return {}
-}
+// Per-cell color clustering algorithms and automatic algorithm selection.
 
 @(private)
 cell_luminance :: proc(p: Cell_Color) -> int {
@@ -766,19 +653,19 @@ cell_colors_outlier :: proc(
 }
 
 @(private)
-auto_alg_fastest := [1]Cell_Color_Algorithm{.Luminance_split}
+auto_alg_fastest := [1]config.Cell_Color_Algorithm{.Luminance_split}
 
 @(private)
-auto_alg_fast := [1]Cell_Color_Algorithm{.Two_Means}
+auto_alg_fast := [1]config.Cell_Color_Algorithm{.Two_Means}
 
 @(private)
-auto_alg_decent_truecolor := [3]Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive}
+auto_alg_decent_truecolor := [3]config.Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive}
 
 @(private)
-auto_alg_decent_palette := [4]Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive, .Gradient}
+auto_alg_decent_palette := [4]config.Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive, .Gradient}
 
 @(private)
-auto_alg_quality_truecolor := [6]Cell_Color_Algorithm{
+auto_alg_quality_truecolor := [6]config.Cell_Color_Algorithm{
 	.Kmeans_PP,
 	.Adaptive,
 	.Spatial,
@@ -788,7 +675,7 @@ auto_alg_quality_truecolor := [6]Cell_Color_Algorithm{
 }
 
 @(private)
-auto_alg_quality_palette := [8]Cell_Color_Algorithm{
+auto_alg_quality_palette := [8]config.Cell_Color_Algorithm{
 	.Kmeans_PP,
 	.Adaptive,
 	.Spatial,
@@ -800,7 +687,7 @@ auto_alg_quality_palette := [8]Cell_Color_Algorithm{
 }
 
 @(private)
-auto_alg_highquality := [9]Cell_Color_Algorithm{
+auto_alg_highquality := [9]config.Cell_Color_Algorithm{
 	.Luminance_split,
 	.Two_Means,
 	.Kmeans_PP,
@@ -814,9 +701,9 @@ auto_alg_highquality := [9]Cell_Color_Algorithm{
 
 @(private)
 auto_algorithms_for :: proc(
-	quality: Quality_Mode,
-	mode: Color_Mode,
-) -> []Cell_Color_Algorithm {
+	quality: config.Quality_Mode,
+	mode: config.Color_Mode,
+) -> []config.Cell_Color_Algorithm {
 	switch quality {
 	case .Fastest:
 		return auto_alg_fastest[:]
@@ -840,7 +727,7 @@ auto_algorithms_for :: proc(
 
 @(private)
 run_cell_algorithm :: proc(
-	algorithm: Cell_Color_Algorithm,
+	algorithm: config.Cell_Color_Algorithm,
 	cell: []Cell_Color,
 	count: int,
 	cell_w, cell_h: int,
@@ -895,7 +782,7 @@ auto_cell_colors_truecolor :: proc(
 	cell: []Cell_Color,
 	count: int,
 	cell_w, cell_h: int,
-	quality: Quality_Mode,
+	quality: config.Quality_Mode,
 ) -> (fg, bg: RGB, mask: u16) {
 	best_error := 1 << 60
 	have_best := false
@@ -916,8 +803,8 @@ auto_cell_colors_palette :: proc(
 	cell: []Cell_Color,
 	count: int,
 	cell_w, cell_h: int,
-	mode: Color_Mode,
-	quality: Quality_Mode,
+	mode: config.Color_Mode,
+	quality: config.Quality_Mode,
 	dither: OKLab = {},
 ) -> (fg_index, bg_index: u8, mask: u16) {
 	best_error := 1 << 60
@@ -932,6 +819,7 @@ auto_cell_colors_palette :: proc(
 			cand_mask,
 			cand_fg_index,
 			cand_bg_index,
+			mode,
 		)
 		if !have_best || err < best_error {
 			best_error = err
@@ -942,112 +830,4 @@ auto_cell_colors_palette :: proc(
 		}
 	}
 	return
-}
-
-convertImageToTextUnicode :: proc(img: ^image.Image, mode: Render_Mode) -> string {
-	builder := strings.builder_make()
-
-	if img == nil || img.width <= 0 || img.height <= 0 {
-		return strings.to_string(builder)
-	}
-	if img.depth != 8 {
-		fmt.eprintfln(
-			"convertImageToTextUnicode: unsupported bit depth %d (expected 8)",
-			img.depth,
-		)
-		return strings.to_string(builder)
-	}
-
-	cellW, cellH := mode_subpixels(mode)
-	cell_count := cellW * cellH
-	cell := make([]Cell_Color, cell_count)
-	defer delete(cell)
-
-	for y := 0; y < img.height; y += cellH {
-		for x := 0; x < img.width; x += cellW {
-			for dy in 0 ..< cellH {
-				for dx in 0 ..< cellW {
-					cell[dy * cellW + dx] = make_cell_color(pixel_at(img, x + dx, y + dy))
-				}
-			}
-
-			dither := bayer_dither(x / cellW, y / cellH)
-
-			switch mode {
-			case .Full_Block:
-				c := pixel_at(img, x, y)
-				write_bg_color(&builder, c, dither)
-				strings.write_byte(&builder, ' ')
-				write_reset(&builder)
-
-			case .Half_Block:
-				top := pixel_at(img, x, y)
-				bottom := pixel_at(img, x, y + 1)
-				write_fg_bg_color(&builder, bottom, top, dither)
-				strings.write_string(&builder, "▄")
-				write_reset(&builder)
-
-			case .Braille, .Sextant, .Octant:
-				mask: u16
-				if active_cell_color_algorithm == .Auto {
-					if active_color_mode == .True_Color {
-						fg, bg, auto_mask := auto_cell_colors_truecolor(
-							cell[:cell_count],
-							cell_count,
-							cellW,
-							cellH,
-							active_quality,
-						)
-						mask = auto_mask
-						write_fg_color(&builder, fg, dither)
-						write_bg_color(&builder, bg, dither)
-					} else {
-						fg_index, bg_index, auto_mask := auto_cell_colors_palette(
-							cell[:cell_count],
-							cell_count,
-							cellW,
-							cellH,
-							active_color_mode,
-							active_quality,
-							dither,
-						)
-						mask = auto_mask
-						write_fg_index(&builder, active_color_mode, fg_index)
-						write_bg_index(&builder, active_color_mode, bg_index)
-					}
-				} else {
-					fg, bg, explicit_mask := run_cell_algorithm(
-						active_cell_color_algorithm,
-						cell[:cell_count],
-						cell_count,
-						cellW,
-						cellH,
-					)
-					mask = explicit_mask
-					if active_color_mode == .True_Color {
-						write_fg_color(&builder, fg, dither)
-						write_bg_color(&builder, bg, dither)
-					} else {
-						fg_index, bg_index := quantize_cell_palette(
-							cell[:cell_count],
-							cell_count,
-							mask,
-							active_color_mode,
-							dither,
-						)
-						write_fg_index(&builder, active_color_mode, fg_index)
-						write_bg_index(&builder, active_color_mode, bg_index)
-					}
-				}
-				strings.write_rune(&builder, glyph_for_mask(mode, mask))
-				write_reset(&builder)
-
-			case .Sixel:
-			// Sixel is not glyph-based; handled separately.
-			}
-		}
-		strings.write_byte(&builder, '\n')
-	}
-
-	return strings.to_string(builder)
 }

@@ -1,10 +1,11 @@
-package main
+package lib
 
 import "core:c"
 import "core:fmt"
 import "core:image"
+import "../config"
 
-SIXEL_IMAGE_LIB :: "build/libsixel_image.a"
+SIXEL_IMAGE_LIB :: "../build/libsixel_image.a"
 
 when !#exists(SIXEL_IMAGE_LIB) {
 	#panic("sixel_image library not built. Run: cmake -S . -B build && cmake --build build")
@@ -58,7 +59,7 @@ sixel_context_destroy :: proc(ctx: ^Sixel_Context) {
 	}
 }
 
-sixel_color_mode :: proc(colour: Color_Mode, grayscale: bool) -> Sixel_Color_Mode {
+sixel_color_mode :: proc(colour: config.Color_Mode, grayscale: bool) -> Sixel_Color_Mode {
 	if grayscale {
 		return .Grayscale
 	}
@@ -76,7 +77,7 @@ sixel_color_mode :: proc(colour: Color_Mode, grayscale: bool) -> Sixel_Color_Mod
 sixel_encode_image :: proc(
 	ctx: ^Sixel_Context,
 	img: ^image.Image,
-	colour: Color_Mode,
+	colour: config.Color_Mode,
 	grayscale: bool,
 ) -> (data: []u8, ok: bool) {
 	if ctx == nil || ctx.handle == nil || img == nil {
@@ -111,7 +112,7 @@ sixel_encode_image :: proc(
 sixel_print_image :: proc(
 	ctx: ^Sixel_Context,
 	img: ^image.Image,
-	colour: Color_Mode,
+	colour: config.Color_Mode,
 	grayscale: bool,
 ) -> bool {
 	data, ok := sixel_encode_image(ctx, img, colour, grayscale)

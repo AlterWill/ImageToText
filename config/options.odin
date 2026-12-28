@@ -1,4 +1,4 @@
-package main
+package config
 
 import "core:strings"
 
@@ -6,6 +6,7 @@ SIXEL_CELL_PIXEL_W :: 8
 SIXEL_CELL_PIXEL_H :: 16
 
 Render_Mode :: enum {
+	Ascii,
 	Full_Block,
 	Half_Block,
 	Braille,
@@ -30,7 +31,51 @@ Quality_Mode :: enum {
 
 DEFAULT_QUALITY :: Quality_Mode.Decent
 
+active_color_mode: Color_Mode = .True_Color
+active_grayscale := false
 active_quality: Quality_Mode = DEFAULT_QUALITY
+
+Cell_Color_Algorithm :: enum {
+	Auto,
+	Two_Means,
+	Kmeans_PP,
+	Otsu,
+	Median_MAD,
+	Outlier,
+	Luminance_split,
+	Spatial,
+	Gradient,
+	Adaptive,
+}
+
+active_cell_color_algorithm: Cell_Color_Algorithm = .Auto
+
+parse_cell_color_algorithm :: proc(s: string) -> (Cell_Color_Algorithm, bool) {
+	lower := strings.to_lower(s, context.temp_allocator)
+	switch lower {
+	case "auto":
+		return .Auto, true
+	case "two_means", "two-means", "twomeans", "2means", "2-means", "two":
+		return .Two_Means, true
+	case "kmeans_pp", "kmeans++", "k-means++", "kmeanspp", "kpp", "kmeans":
+		return .Kmeans_PP, true
+	case "otsu", "otsu_threshold", "otsu-threshold":
+		return .Otsu, true
+	case "median_mad", "median-mad", "median", "mad":
+		return .Median_MAD, true
+	case "outlier", "distance", "edge", "avg_distance", "average_distance":
+		return .Outlier, true
+	case "luminance_split", "luminance", "lum", "luma", "brightness", "threshold":
+		return .Luminance_split, true
+	case "spatial", "spatial_cluster", "spatial_clustering":
+		return .Spatial, true
+	case "gradient", "gradient_aware", "edges", "edge_aware":
+		return .Gradient, true
+	case "adaptive":
+		return .Adaptive, true
+	}
+	return .Auto, false
+}
 
 Grey_Processing :: enum {
 	Pre,
@@ -144,6 +189,8 @@ parse_sixel_cell_size :: proc(s: string) -> (cell: Sixel_Cell_Size, ok: bool) {
 
 mode_subpixels :: proc(mode: Render_Mode) -> (w, h: int) {
 	switch mode {
+	case .Ascii:
+		return 1, 1
 	case .Full_Block:
 		return 1, 1
 	case .Half_Block:
@@ -162,6 +209,8 @@ mode_subpixels :: proc(mode: Render_Mode) -> (w, h: int) {
 
 parse_mode :: proc(s: string) -> (mode: Render_Mode, ok: bool) {
 	switch s {
+	case "ascii", "ascii_art", "ascii-art", "text", "char", "chars":
+		return .Ascii, true
 	case "full", "full_block", "block":
 		return .Full_Block, true
 	case "half", "half_block":

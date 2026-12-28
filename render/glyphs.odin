@@ -1,4 +1,6 @@
-package main
+package render
+
+import "../config"
 
 // Braille dot bit for each subpixel position [dy][dx] in a 2x4 cell.
 @(private)
@@ -47,9 +49,21 @@ OCTANT_CODEPOINTS := [256]rune{
 	0x1CDE1, 0x1CDE2, 0x259F, 0x1CDE3, 0x2586, 0x1CDE4, 0x1CDE5, 0x2588,
 }
 
+// Brightness ramp for ASCII mode, from darkest to brightest.
+ASCII_RAMP :: " .:-=+*#%@"
+
+ascii_glyph_for_luminance :: proc(luminance: int) -> u8 {
+	lum := clamp(luminance, 0, 255)
+	idx := (lum * (len(ASCII_RAMP) - 1)) / 255
+	ramp := ASCII_RAMP
+	return ramp[idx]
+}
+
 // Maps a row-major active mask to the Unicode character for the mode.
-glyph_for_mask :: proc(mode: Render_Mode, mask: u16) -> rune {
+glyph_for_mask :: proc(mode: config.Render_Mode, mask: u16) -> rune {
 	switch mode {
+	case .Ascii:
+		return ' '
 	case .Full_Block:
 		return '\u2588'
 	case .Half_Block:

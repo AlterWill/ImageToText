@@ -1,4 +1,4 @@
-package main
+package imaging
 
 import "core:fmt"
 import "core:os"

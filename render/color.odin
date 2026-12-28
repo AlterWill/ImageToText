@@ -1,14 +1,23 @@
-package main
+package render
 
 import "core:math"
 
-// Perceptual color helpers: sRGB <-> linear light, OKLab, and ordered dithering.
+// Perceptual color helpers: sRGB <-> linear light, OKLab, CIELab, and dithering.
+
+RGB :: struct {
+	r, g, b: u8,
+}
 
 OKLab :: struct {
 	l, a, b: f32,
 }
 
+CIELab :: struct {
+	l, a, b: f32,
+}
+
 LAB_DIST_SCALE :: 1_000_000
+CIE_DIST_SCALE :: 100.0
 
 SRGB_LINEAR_LUT_SIZE :: 4096
 
@@ -83,6 +92,52 @@ oklab_from_linear :: proc "contextless" (r, g, b: f32) -> OKLab {
 	}
 }
 
+@(private)
+cie_f :: proc "contextless" (t: f32) -> f32 {
+	if t > 0.008856 {
+		return math.cbrt(t)
+	}
+	return (903.3 * t + 16.0) / 116.0
+}
+
+cie_lab_from_linear :: proc "contextless" (r, g, b: f32) -> CIELab {
+	x := (0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047
+	y := 0.2126729 * r + 0.7151522 * g + 0.0721750 * b
+	z := (0.0193339 * r + 0.1191920 * g + 0.9503041 * b) / 1.08883
+	fx := cie_f(x)
+	fy := cie_f(y)
+	fz := cie_f(z)
+	return CIELab{
+		l = 116.0 * fy - 16.0,
+		a = 500.0 * (fx - fy),
+		b = 200.0 * (fy - fz),
+	}
+}
+
+// Used during @(init) before the LUTs are guaranteed to be ready.
+rgb_to_cie_lab_exact :: proc "contextless" (c: RGB) -> CIELab {
+	r := srgb_decode_exact(f32(c.r) / 255.0)
+	g := srgb_decode_exact(f32(c.g) / 255.0)
+	b := srgb_decode_exact(f32(c.b) / 255.0)
+	return cie_lab_from_linear(r, g, b)
+}
+
+rgb_to_cie_lab :: proc(c: RGB) -> CIELab {
+	lin := rgb_to_linear(c)
+	return cie_lab_from_linear(lin[0], lin[1], lin[2])
+}
+
+cie_lab_distance_sq :: proc(a, b: CIELab) -> f32 {
+	dl := a.l - b.l
+	da := a.a - b.a
+	db := a.b - b.b
+	return dl * dl + da * da + db * db
+}
+
+cie_dist2_int :: proc(a, b: CIELab) -> int {
+	return int(cie_lab_distance_sq(a, b) * CIE_DIST_SCALE + 0.5)
+}
+
 // Used during @(init) before the LUTs are guaranteed to be ready.
 rgb_to_oklab_exact :: proc "contextless" (c: RGB) -> OKLab {
 	r := srgb_decode_exact(f32(c.r) / 255.0)
@@ -126,7 +181,7 @@ BAYER_DITHER_STRENGTH :: f32(0.04)
 CHROMA_PENALTY_THRESHOLD :: f32(0.02)
 
 // Toggled by the diagnostic comparison mode.
-dither_enabled := true
+dither_enabled := false
 
 bayer_dither :: proc(cell_x, cell_y: int) -> OKLab {
 	if !dither_enabled {
@@ -154,6 +209,7 @@ Cell_Color :: struct {
 	rgb:       RGB,
 	lin:       [3]f32,
 	lab:       OKLab,
+	cie:       CIELab,
 	chroma:    f32,
 	chromatic: bool,
 }
@@ -166,6 +222,7 @@ make_cell_color :: proc(c: RGB) -> Cell_Color {
 		rgb       = c,
 		lin       = lin,
 		lab       = lab,
+		cie       = cie_lab_from_linear(lin[0], lin[1], lin[2]),
 		chroma    = chroma,
 		chromatic = chroma > CHROMA_PENALTY_THRESHOLD,
 	}

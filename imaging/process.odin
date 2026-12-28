@@ -1,6 +1,9 @@
-package main
+package imaging
 
 import "core:image"
+import "../config"
+import "../lib"
+import "../term"
 
 /*
 image -> processing -> string -> display
@@ -35,12 +38,12 @@ fit_pixel_size :: proc(img_w, img_h, max_w, max_h: int) -> (dst_w, dst_h: int) {
 
 downscaleImageTerminal :: proc(
 	img: ^image.Image,
-	drawBoard: size,
-	mode: Render_Mode,
+	drawBoard: term.size,
+	mode: config.Render_Mode,
 	fullscreen := false,
 	grayscale_pre := false,
 ) {
-	sub_w, sub_h := mode_subpixels(mode)
+	sub_w, sub_h := config.mode_subpixels(mode)
 	cols := max(1, drawBoard.cols * sub_w)
 	rows := max(1, drawBoard.rows * sub_h)
 
@@ -51,6 +54,6 @@ downscaleImageTerminal :: proc(
 	dst_channels := grayscale_pre ? 1 : 0
 	needs_channel_change := dst_channels != 0 && img.channels != dst_channels
 	if cols != img.width || rows != img.height || needs_channel_change {
-		downscaleImage(img, cols, rows, dst_channels)
+		lib.downscaleImage(img, cols, rows, dst_channels)
 	}
 }
