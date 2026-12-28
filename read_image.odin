@@ -19,3 +19,7 @@ read_image :: proc(path: string) -> ^image.Image {
 	}
 	return img
 }
+
+destroy_image :: proc(img: ^image.Image) {
+	image.destroy(img)
+}
