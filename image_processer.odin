@@ -7,22 +7,35 @@ image -> processing -> string -> display
 video -> get frame -> process -> string -> display
 */
 
-fit_size :: proc(img_w, img_h, max_cols, max_rows: int) -> (dst_w, dst_h: int) {
-	if img_w <= max_cols && img_h <= max_rows {
-		return img_w, img_h
-	}
+fit_size :: proc(
+	img_w, img_h, max_cols, max_rows: int,
+	sub_w := 1,
+	sub_h := 1,
+) -> (dst_w, dst_h: int) {
+	// Terminal cells are roughly twice as tall as they are wide. Convert the
+	// image's square-pixel aspect ratio into the mode's subpixel grid so the
+	// result looks correct on screen.
+	aspect_w := f64(2 * sub_w) / f64(sub_h)
+	effective_w := f64(img_w) * aspect_w
+	effective_h := f64(img_h)
 
-	scale_x := f64(max_cols) / f64(img_w)
-	scale_y := f64(max_rows) / f64(img_h)
-	scale   := min(scale_x, scale_y)
+	scale := min(1.0, min(f64(max_cols) / effective_w, f64(max_rows) / effective_h))
 
-	dst_w = max(1, int(f64(img_w) * scale))
-	dst_h = max(1, int(f64(img_h) * scale))
-
+	dst_w = max(sub_w, int(effective_w * scale) / sub_w * sub_w)
+	dst_h = max(sub_h, int(effective_h * scale) / sub_h * sub_h)
 	return dst_w, dst_h
 }
 
-downscaleImageTerminal :: proc(img: ^image.Image, drawBoard: size) {
-	cols, rows := fit_size(img.width, img.height, drawBoard.cols, drawBoard.rows)
-	downscaleImage(img, cols, rows)
+downscaleImageTerminal :: proc(img: ^image.Image, drawBoard: size, mode: Render_Mode, fullscreen := false) {
+	sub_w, sub_h := mode_subpixels(mode)
+	cols := max(1, drawBoard.cols * sub_w)
+	rows := max(1, drawBoard.rows * sub_h)
+
+	if !fullscreen {
+		cols, rows = fit_size(img.width, img.height, cols, rows, sub_w, sub_h)
+	}
+
+	if cols != img.width || rows != img.height {
+		downscaleImage(img, cols, rows)
+	}
 }
