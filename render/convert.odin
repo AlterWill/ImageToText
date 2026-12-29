@@ -100,6 +100,9 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 	cell := make([]Cell_Color, cell_count)
 	defer delete(cell)
 
+	style := Style_State{}
+	style_init(&style)
+
 	for y := 0; y < img.height; y += cellH {
 		for x := 0; x < img.width; x += cellW {
 			for dy in 0 ..< cellH {
@@ -113,29 +116,37 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 			switch mode {
 			case .Ascii:
 				c := pixel_at(img, x, y)
+				luminance := rgb_luminance(c)
+				glyph, density := ascii_glyph_for_luminance(luminance)
+
 				fg := c
 				if config.active_grayscale {
-					fg = RGB{255, 255, 255}
+					target := f32(luminance) / 255.0
+					gray_value := 0
+					if density > 0 {
+						desired := clamp(target / density, 0.0, 1.0)
+						gray_value = int(desired * 255.0 + 0.5)
+					}
+					fg = RGB{u8(gray_value), u8(gray_value), u8(gray_value)}
 				}
-				bg := RGB{}
-				write_fg_bg_color(&builder, fg, bg)
-				strings.write_byte(&builder, ascii_glyph_for_luminance(rgb_luminance(c)))
-				write_reset(&builder)
+
+				style_set_fg_color(&builder, &style, fg)
+				style_set_bg_color(&builder, &style, RGB{})
+				strings.write_byte(&builder, glyph)
 
 			case .Full_Block:
 				c := pixel_at(img, x, y)
-				write_bg_color(&builder, c, dither)
+				style_set_bg_color(&builder, &style, c, dither)
 				strings.write_byte(&builder, ' ')
-				write_reset(&builder)
 
 			case .Half_Block:
 				top := pixel_at(img, x, y)
 				bottom := pixel_at(img, x, y + 1)
-				write_fg_bg_color(&builder, bottom, top, dither)
+				style_set_fg_color(&builder, &style, bottom, dither)
+				style_set_bg_color(&builder, &style, top, dither)
 				strings.write_string(&builder, "▄")
-				write_reset(&builder)
 
-			case .Braille, .Sextant, .Octant:
+			case .Braille, .Sextant, .Octant, .Quadrant:
 				mask: u16
 				if config.active_color_mode == .True_Color {
 					fg, bg: RGB
@@ -158,8 +169,8 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 						)
 						fg, bg, mask = explicit_fg, explicit_bg, explicit_mask
 					}
-					write_fg_color(&builder, fg, dither)
-					write_bg_color(&builder, bg, dither)
+					style_set_fg_color(&builder, &style, fg, dither)
+					style_set_bg_color(&builder, &style, bg, dither)
 				} else {
 					fg_index, bg_index: u8
 					if config.active_cell_color_algorithm == .Auto {
@@ -202,18 +213,24 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 						x,
 						y,
 					)
-					write_fg_index(&builder, config.active_color_mode, fg_index)
-					write_bg_index(&builder, config.active_color_mode, bg_index)
+					style_set_fg_index(&builder, &style, fg_index)
+					style_set_bg_index(&builder, &style, bg_index)
 				}
 				strings.write_rune(&builder, glyph_for_mask(mode, mask))
-				write_reset(&builder)
 
 			case .Sixel:
-			// Sixel is not glyph-based; handled separately.
+				// Sixel is not glyph-based; handled separately.
 			}
 		}
-		strings.write_byte(&builder, '\n')
+
+		if y + cellH < img.height {
+			strings.write_byte(&builder, '\n')
+		} else {
+			style_reset(&builder, &style)
+			strings.write_byte(&builder, '\n')
+		}
 	}
+	style_reset(&builder, &style)
 
 	return strings.to_string(builder)
 }

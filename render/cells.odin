@@ -777,6 +777,89 @@ raw_reconstruction_error :: proc(
 	return total
 }
 
+// Exhaustively searches every mask in an <= 8-subpixel cell. For each mask,
+// the optimal foreground/background colors are the linear-light means of the
+// two groups. This is used by highquality truecolor mode.
+@(private)
+cell_colors_exact_search :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, mask: u16) {
+	if count <= 0 {
+		return
+	}
+	if count == 1 {
+		return cell[0].rgb, cell[0].rgb, 1
+	}
+
+	all_mask := cell_all_mask(count)
+	best_error := 1 << 60
+	have_best := false
+
+	avg_rgb, avg_lab := cell_average(cell, count)
+	avg_error := 0
+	for i in 0 ..< count {
+		avg_error += cell_dist2(cell[i].lab, avg_lab)
+	}
+
+	for m in 0 ..< int(all_mask) + 1 {
+		cand_mask := u16(m)
+		on_sum, off_sum: [3]f32
+		on_count, off_count := 0, 0
+
+		for i in 0 ..< count {
+			p := cell[i]
+			if (cand_mask & (u16(1) << uint(i))) != 0 {
+				on_sum[0] += p.lin[0]
+				on_sum[1] += p.lin[1]
+				on_sum[2] += p.lin[2]
+				on_count += 1
+			} else {
+				off_sum[0] += p.lin[0]
+				off_sum[1] += p.lin[1]
+				off_sum[2] += p.lin[2]
+				off_count += 1
+			}
+		}
+
+		cand_fg, cand_bg: RGB
+		error := avg_error
+		if on_count > 0 && off_count > 0 {
+			fg_rgb, fg_lab := cell_color_from_linear_sum(on_sum, on_count)
+			bg_rgb, bg_lab := cell_color_from_linear_sum(off_sum, off_count)
+			cand_fg, cand_bg = fg_rgb, bg_rgb
+			error = 0
+			for i in 0 ..< count {
+				if (cand_mask & (u16(1) << uint(i))) != 0 {
+					error += cell_dist2(cell[i].lab, fg_lab)
+				} else {
+					error += cell_dist2(cell[i].lab, bg_lab)
+				}
+			}
+		} else {
+			cand_fg, cand_bg = avg_rgb, avg_rgb
+			cand_mask = 0
+		}
+
+		if !have_best || error < best_error {
+			best_error = error
+			fg, bg, mask = cand_fg, cand_bg, cand_mask
+			have_best = true
+		}
+	}
+
+	if mask != 0 && mask != all_mask {
+		on_count := 0
+		for i in 0 ..< count {
+			if (mask & (u16(1) << uint(i))) != 0 {
+				on_count += 1
+			}
+		}
+		if on_count > count - on_count {
+			fg, bg = bg, fg
+			mask = all_mask ~ mask
+		}
+	}
+	return
+}
+
 @(private)
 auto_cell_colors_truecolor :: proc(
 	cell: []Cell_Color,
@@ -784,6 +867,10 @@ auto_cell_colors_truecolor :: proc(
 	cell_w, cell_h: int,
 	quality: config.Quality_Mode,
 ) -> (fg, bg: RGB, mask: u16) {
+	if quality == .High_Quality {
+		return cell_colors_exact_search(cell, count)
+	}
+
 	best_error := 1 << 60
 	have_best := false
 	for algorithm in auto_algorithms_for(quality, .True_Color) {
@@ -807,12 +894,21 @@ auto_cell_colors_palette :: proc(
 	quality: config.Quality_Mode,
 	dither: OKLab = {},
 ) -> (fg_index, bg_index: u8, mask: u16) {
+	if quality == .High_Quality {
+		return palette_choose_cell(cell, count, mode, dither)
+	}
+
 	best_error := 1 << 60
 	have_best := false
 	for algorithm in auto_algorithms_for(quality, mode) {
-		cand_fg, cand_bg, cand_mask := run_cell_algorithm(algorithm, cell, count, cell_w, cell_h)
-		cand_fg_index, _ := palette_snap_color(cand_fg, mode, dither)
-		cand_bg_index, _ := palette_snap_color(cand_bg, mode, dither)
+		_, _, cand_mask := run_cell_algorithm(algorithm, cell, count, cell_w, cell_h)
+		cand_fg_index, cand_bg_index := quantize_cell_palette(
+			cell,
+			count,
+			cand_mask,
+			mode,
+			dither,
+		)
 		err := palette_reconstruction_error(
 			cell,
 			count,
