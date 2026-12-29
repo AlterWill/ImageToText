@@ -14,11 +14,11 @@ fit_size :: proc(
 	img_w, img_h, max_cols, max_rows: int,
 	sub_w := 1,
 	sub_h := 1,
+	cell_aspect := f64(2.0),
 ) -> (dst_w, dst_h: int) {
-	// Terminal cells are roughly twice as tall as they are wide. Convert the
-	// image's square-pixel aspect ratio into the mode's subpixel grid so the
-	// result looks correct on screen.
-	aspect_w := f64(2 * sub_w) / f64(sub_h)
+	// cell_aspect is terminal cell height / width. Defaults to the usual 2:1
+	// when the terminal cannot report real pixel dimensions.
+	aspect_w := cell_aspect * f64(sub_w) / f64(sub_h)
 	effective_w := f64(img_w) * aspect_w
 	effective_h := f64(img_h)
 
@@ -48,7 +48,19 @@ downscaleImageTerminal :: proc(
 	rows := max(1, drawBoard.rows * sub_h)
 
 	if !fullscreen {
-		cols, rows = fit_size(img.width, img.height, cols, rows, sub_w, sub_h)
+		cell_aspect := f64(2.0)
+		if cell_w, cell_h, ok := term.get_terminal_cell_pixels(); ok {
+			cell_aspect = f64(cell_h) / f64(cell_w)
+		}
+		cols, rows = fit_size(
+			img.width,
+			img.height,
+			cols,
+			rows,
+			sub_w,
+			sub_h,
+			cell_aspect,
+		)
 	}
 
 	dst_channels := grayscale_pre ? 1 : 0
