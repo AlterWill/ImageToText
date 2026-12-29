@@ -18,7 +18,7 @@ print_usage :: proc(to_stderr := false) {
 	fmt.fprintfln(out, "Usage: %s <image-or-video> [options]", os.args[0])
 	fmt.fprintln(out)
 	fmt.fprintln(out, "Options:")
-	fmt.fprintln(out, "  -m, --mode <mode>         ascii, full, half, braille, sextant, octant, or sixel")
+	fmt.fprintln(out, "  -m, --mode <mode>         ascii, full, half, quadrant, braille, sextant, octant, or sixel")
 	fmt.fprintln(out, "  -c, --color <palette>     Terminal palette: truecolor, 256, or 16")
 	fmt.fprintln(out, "                            Default: truecolor")
 	fmt.fprintln(out, "      --grayscale <bool>    Render monochrome (true or false). Default: false")
@@ -135,7 +135,7 @@ main :: proc() {
 			parsed, ok := config.parse_mode(value)
 			if !ok {
 				fmt.eprintfln(
-					"Unknown mode: %s (expected ascii, full, half, braille, sextant, octant, or sixel)",
+					"Unknown mode: %s (expected ascii, full, half, quadrant, braille, sextant, octant, or sixel)",
 					value,
 				)
 				os.exit(1)
@@ -277,7 +277,7 @@ main :: proc() {
 		parsed, ok := config.parse_mode(positionals[1])
 		if !ok {
 			fmt.eprintfln(
-				"Unknown mode: %s (expected full, half, braille, sextant, octant, or sixel)",
+				"Unknown mode: %s (expected ascii, full, half, quadrant, braille, sextant, octant, or sixel)",
 				positionals[1],
 			)
 			os.exit(1)
