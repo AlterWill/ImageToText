@@ -49,14 +49,65 @@ OCTANT_CODEPOINTS := [256]rune{
 	0x1CDE1, 0x1CDE2, 0x259F, 0x1CDE3, 0x2586, 0x1CDE4, 0x1CDE5, 0x2588,
 }
 
-// Brightness ramp for ASCII mode, from darkest to brightest.
-ASCII_RAMP :: " .:-=+*#%@"
+// Quadrant block glyphs indexed by a row-major 2x2 mask:
+// bit = dy * 2 + dx. Includes half/full-block fallbacks for full rows/columns.
+QUADRANT_CODEPOINTS := [16]rune{
+	' ',
+	0x2598,
+	0x259D,
+	0x2580,
+	0x2596,
+	0x258C,
+	0x259E,
+	0x259B,
+	0x2597,
+	0x259A,
+	0x2590,
+	0x259C,
+	0x2584,
+	0x2599,
+	0x259F,
+	0x2588,
+}
 
-ascii_glyph_for_luminance :: proc(luminance: int) -> u8 {
-	lum := clamp(luminance, 0, 255)
-	idx := (lum * (len(ASCII_RAMP) - 1)) / 255
+// Approximate relative ink coverage for the ASCII brightness ramp. The last
+// entry is normalised to 1.0 and represents the densest glyph.
+ASCII_RAMP :: " .,:;~-=+*#%@"
+
+ASCII_RAMP_DENSITY := [13]f32{
+	0.00,
+	0.05,
+	0.09,
+	0.14,
+	0.18,
+	0.24,
+	0.29,
+	0.38,
+	0.47,
+	0.56,
+	0.69,
+	0.80,
+	1.00,
+}
+
+// Returns the glyph whose approximate ink coverage is closest to the target
+// luminance, along with that glyph's normalised coverage.
+ascii_glyph_for_luminance :: proc(luminance: int) -> (glyph: u8, density: f32) {
+	target := f32(clamp(luminance, 0, 255)) / 255.0
 	ramp := ASCII_RAMP
-	return ramp[idx]
+	best := 0
+	best_diff := f32(2.0)
+	for i in 0 ..< len(ramp) {
+		diff := ASCII_RAMP_DENSITY[i] - target
+		if diff < 0 {
+			diff = -diff
+		}
+		if diff < best_diff {
+			best_diff = diff
+			best = i
+		}
+	}
+	return ramp[best], ASCII_RAMP_DENSITY[best]
 }
 
 // Maps a row-major active mask to the Unicode character for the mode.
@@ -68,6 +119,8 @@ glyph_for_mask :: proc(mode: config.Render_Mode, mask: u16) -> rune {
 		return '\u2588'
 	case .Half_Block:
 		return '\u2580'
+	case .Quadrant:
+		return QUADRANT_CODEPOINTS[mask & 0xF]
 	case .Braille:
 		m := int(mask & 0xFF)
 		if m == 0 {

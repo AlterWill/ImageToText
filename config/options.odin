@@ -9,6 +9,7 @@ Render_Mode :: enum {
 	Ascii,
 	Full_Block,
 	Half_Block,
+	Quadrant,
 	Braille,
 	Sextant,
 	Octant,
@@ -195,6 +196,8 @@ mode_subpixels :: proc(mode: Render_Mode) -> (w, h: int) {
 		return 1, 1
 	case .Half_Block:
 		return 1, 2
+	case .Quadrant:
+		return 2, 2
 	case .Braille:
 		return 2, 4
 	case .Sextant:
@@ -213,6 +216,8 @@ parse_mode :: proc(s: string) -> (mode: Render_Mode, ok: bool) {
 		return .Ascii, true
 	case "full", "full_block", "block":
 		return .Full_Block, true
+	case "quadrant", "quadrants", "quad":
+		return .Quadrant, true
 	case "half", "half_block":
 		return .Half_Block, true
 	case "braille":
