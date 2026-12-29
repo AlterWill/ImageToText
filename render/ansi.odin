@@ -169,6 +169,107 @@ fg_bg_16 :: proc(fg, bg: Color_16, allocator := context.temp_allocator) -> strin
 	)
 }
 
+// Tracks the currently emitted SGR fg/bg state so repeated colours do not
+// produce another escape sequence or a reset after every cell.
+Style_State :: struct {
+	mode:     config.Color_Mode,
+	has_fg:   bool,
+	has_bg:   bool,
+	fg_index: u8,
+	bg_index: u8,
+	fg_rgb:   RGB,
+	bg_rgb:   RGB,
+}
+
+style_init :: proc(state: ^Style_State) {
+	state^ = Style_State{mode = config.active_color_mode}
+}
+
+@(private)
+style_emit_fg_index :: proc(b: ^strings.Builder, state: ^Style_State, index: u8) {
+	if state.has_fg && state.fg_index == index {
+		return
+	}
+	switch state.mode {
+	case .Color_256:
+		fmt.sbprintf(b, "\x1b[38;5;%dm", int(index))
+	case .Color_16:
+		fmt.sbprintf(b, "\x1b[%dm", color16_fg_code(Color_16(index)))
+	case .True_Color:
+		return
+	}
+	state.has_fg = true
+	state.fg_index = index
+}
+
+@(private)
+style_emit_bg_index :: proc(b: ^strings.Builder, state: ^Style_State, index: u8) {
+	if state.has_bg && state.bg_index == index {
+		return
+	}
+	switch state.mode {
+	case .Color_256:
+		fmt.sbprintf(b, "\x1b[48;5;%dm", int(index))
+	case .Color_16:
+		fmt.sbprintf(b, "\x1b[%dm", color16_bg_code(Color_16(index)))
+	case .True_Color:
+		return
+	}
+	state.has_bg = true
+	state.bg_index = index
+}
+
+style_set_fg_index :: proc(b: ^strings.Builder, state: ^Style_State, index: u8) {
+	style_emit_fg_index(b, state, index)
+}
+
+style_set_bg_index :: proc(b: ^strings.Builder, state: ^Style_State, index: u8) {
+	style_emit_bg_index(b, state, index)
+}
+
+style_set_fg_color :: proc(b: ^strings.Builder, state: ^Style_State, c: RGB, dither: OKLab = {}) {
+	switch state.mode {
+	case .True_Color:
+		tc := truecolor_value(c, dither)
+		if state.has_fg && state.fg_rgb == tc {
+			return
+		}
+		fmt.sbprintf(b, "\x1b[38;2;%d;%d;%dm", tc.r, tc.g, tc.b)
+		state.has_fg = true
+		state.fg_rgb = tc
+	case .Color_256:
+		style_emit_fg_index(b, state, rgb_to_256(c, dither))
+	case .Color_16:
+		style_emit_fg_index(b, state, rgb_to_16(c, dither))
+	}
+}
+
+style_set_bg_color :: proc(b: ^strings.Builder, state: ^Style_State, c: RGB, dither: OKLab = {}) {
+	switch state.mode {
+	case .True_Color:
+		tc := truecolor_value(c, dither)
+		if state.has_bg && state.bg_rgb == tc {
+			return
+		}
+		fmt.sbprintf(b, "\x1b[48;2;%d;%d;%dm", tc.r, tc.g, tc.b)
+		state.has_bg = true
+		state.bg_rgb = tc
+	case .Color_256:
+		style_emit_bg_index(b, state, rgb_to_256(c, dither))
+	case .Color_16:
+		style_emit_bg_index(b, state, rgb_to_16(c, dither))
+	}
+}
+
+style_reset :: proc(b: ^strings.Builder, state: ^Style_State) {
+	if !state.has_fg && !state.has_bg {
+		return
+	}
+	write_reset(b)
+	state.has_fg = false
+	state.has_bg = false
+}
+
 // -----------------------------------------------------------------------------
 // Builder writers
 //
