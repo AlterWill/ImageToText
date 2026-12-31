@@ -16,43 +16,44 @@ print_usage :: proc(to_stderr := false) {
 	}
 
 	fmt.fprintfln(out, "Usage: %s <image-or-video> [options]", os.args[0])
-	fmt.fprintln(out)
-	fmt.fprintln(out, "Options:")
-	fmt.fprintln(out, "  -m, --mode <mode>         ascii, full, half, quadrant, braille, sextant, octant, or sixel")
-	fmt.fprintln(out, "  -c, --color <palette>     Terminal palette: truecolor, 256, or 16")
-	fmt.fprintln(out, "                            Default: truecolor")
-	fmt.fprintln(out, "      --grayscale <bool>    Render monochrome (true or false). Default: false")
-	fmt.fprintln(out, "                            truecolor + grayscale: 256 truecolor gray shades")
-	fmt.fprintln(out, "                            256 + grayscale: xterm gray ramp")
-	fmt.fprintln(out, "                            16 + grayscale: ANSI neutral gray entries")
-	fmt.fprintln(out, "      --grey-processing <mode>")
-	fmt.fprintln(out, "                            Only used with --grayscale true; ignored otherwise.")
-	fmt.fprintln(out, "                            pre:  FFmpeg converts to gray before algorithms (faster)")
-	fmt.fprintln(out, "                            post: algorithms use RGB, output colors convert to gray")
-	fmt.fprintln(out, "                                  (better color-aware masks, slower)")
-	fmt.fprintln(out, "                            Ignored by sixel mode.")
-	fmt.fprintln(out, "  -a, --algo <name>         auto, two_means, kmeans_pp, otsu, median_mad,")
-	fmt.fprintln(out, "                            outlier, luminance_split, spatial, gradient, adaptive")
-	fmt.fprintln(out, "                            Default: auto (selects per palette/quality);")
-	fmt.fprintln(out, "                            an explicit algorithm overrides auto.")
-	fmt.fprintln(out, "  -q, --quality <mode>      fastest, fast, decent, quality, or highquality")
-	fmt.fprintln(out, "                            fastest:    just display the image, cheapest path")
-	fmt.fprintln(out, "                            fast:       quick rendering with basic quality")
-	fmt.fprintln(out, "                            decent:     balanced quality/performance (default)")
-	fmt.fprintln(out, "                            quality:    spend more time for better output")
-	fmt.fprintln(out, "                            highquality: best quality, no time budget concern")
-	fmt.fprintln(out, "                            Applies when --algo auto is used.")
-	fmt.fprintln(out, "  -f, --fullscreen          Fill every terminal cell (allows upscaling/stretching)")
-	fmt.fprintln(out, "      --fit                 Preserve aspect ratio and never upscale (default)")
-	fmt.fprintln(out, "      --compare             Render truecolor, 256-color, and 256-color+dither")
-	fmt.fprintln(out, "                            diagnostics at the same grid size")
-	fmt.fprintln(out, "      --sixel-cell <size>   Sixel pixels per cell: auto, 4x8, 6x12, 8x16,")
-	fmt.fprintln(out, "                            10x20, or 12x24. Default auto detects the terminal")
-	fmt.fprintln(out, "                            with TIOCGWINSZ, falling back to 8x16.")
-	fmt.fprintln(out, "                            Applies only to sixel.")
-	fmt.fprintln(out, "  -h, --help                Show this help")
-	fmt.fprintln(out)
-	fmt.fprintln(out, "Legacy positional form: <image> [mode] [color] [algo]")
+	fmt.fprint(out, `
+Options:
+  -m, --mode <mode>         ascii, full, half, quadrant, braille, sextant, octant, or sixel
+  -c, --color <palette>     Terminal palette: truecolor, 256, or 16
+                            Default: truecolor
+      --grayscale <bool>    Render monochrome (true or false). Default: false
+                            truecolor + grayscale: 256 truecolor gray shades
+                            256 + grayscale: xterm gray ramp
+                            16 + grayscale: ANSI neutral gray entries
+      --grey-processing <mode>
+                            Only used with --grayscale true; ignored otherwise.
+                            pre:  FFmpeg converts to gray before algorithms (faster)
+                            post: algorithms use RGB, output colors convert to gray
+                                  (better color-aware masks, slower)
+                            Ignored by sixel mode.
+  -a, --algo <name>         auto, two_means, kmeans_pp, otsu, median_mad,
+                            outlier, luminance_split, spatial, gradient, adaptive
+                            Default: auto (selects per palette/quality);
+                            an explicit algorithm overrides auto.
+  -q, --quality <mode>      fastest, fast, decent, quality, or highquality
+                            fastest:    just display the image, cheapest path
+                            fast:       quick rendering with basic quality
+                            decent:     balanced quality/performance (default)
+                            quality:    spend more time for better output
+                            highquality: best quality, no time budget concern
+                            Applies when --algo auto is used.
+  -f, --fullscreen          Fill every terminal cell (allows upscaling/stretching)
+      --fit                 Preserve aspect ratio and never upscale (default)
+      --compare             Render truecolor, 256-color, and 256-color+dither
+                            diagnostics at the same grid size
+      --sixel-cell <size>   Sixel pixels per cell: auto, 4x8, 6x12, 8x16,
+                            10x20, or 12x24. Default auto detects the terminal
+                            with TIOCGWINSZ, falling back to 8x16.
+                            Applies only to sixel.
+  -h, --help                Show this help
+
+Legacy positional form: <image> [mode] [color] [algo]
+`)
 }
 
 main :: proc() {
