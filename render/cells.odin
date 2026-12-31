@@ -39,12 +39,6 @@ cell_average :: proc(cell: []Cell_Color, count: int) -> (rgb: RGB, lab: OKLab) {
 }
 
 @(private)
-cell_average_color :: proc(cell: []Cell_Color, count: int) -> RGB {
-	rgb, _ := cell_average(cell, count)
-	return rgb
-}
-
-@(private)
 cell_colors_from_mask :: proc(cell: []Cell_Color, count: int, mask: u16) -> (fg, bg: RGB) {
 	on_sum, off_sum: [3]f32
 	on_count, off_count := 0, 0
@@ -105,46 +99,8 @@ cell_colors_mask_result :: proc(cell: []Cell_Color, count: int, on_mask: u16) ->
 	return
 }
 
+// Internal k-means++ helper used by adaptive mode.
 @(private)
-median_int_small :: proc(values: [8]int, count: int) -> int {
-	n := min(count, 8)
-	a := values
-	for i in 1 ..< n {
-		v := a[i]
-		j := i - 1
-		for j >= 0 && a[j] > v {
-			a[j + 1] = a[j]
-			j -= 1
-		}
-		a[j + 1] = v
-	}
-	if n <= 0 {
-		return 0
-	}
-	if n % 2 == 1 {
-		return a[n / 2]
-	}
-	return (a[n / 2 - 1] + a[n / 2]) / 2
-}
-
-@(private)
-cell_median_color :: proc(cell: []Cell_Color, count: int) -> RGB {
-	n := min(count, 8)
-	rvals, gvals, bvals: [8]int
-	for i in 0 ..< n {
-		p := cell[i].rgb
-		rvals[i] = int(p.r)
-		gvals[i] = int(p.g)
-		bvals[i] = int(p.b)
-	}
-	return RGB{
-		u8(median_int_small(rvals, n)),
-		u8(median_int_small(gvals, n)),
-		u8(median_int_small(bvals, n)),
-	}
-}
-
-// K-means++ (improved seeding + more iterations).
 cell_colors_kmeans_pp :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, mask: u16) {
 	if count <= 0 {
 		return
@@ -303,190 +259,6 @@ cell_colors_otsu :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, mask: 
 	return cell_colors_mask_result(cell, count, on_mask)
 }
 
-// Median color + MAD: robust outlier detection that resists being pulled by outliers.
-cell_colors_median_mad :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, mask: u16) {
-	if count <= 0 {
-		return
-	}
-	if count == 1 {
-		return cell[0].rgb, cell[0].rgb, 1
-	}
-
-	n := min(count, 8)
-	median_rgb := cell_median_color(cell, count)
-	median := rgb_to_oklab(median_rgb)
-
-	dists: [8]int
-	for i in 0 ..< n {
-		dists[i] = cell_dist2(cell[i].lab, median)
-	}
-	med_dist := median_int_small(dists, n)
-
-	devs: [8]int
-	for i in 0 ..< n {
-		d := dists[i] - med_dist
-		if d < 0 {
-			d = -d
-		}
-		devs[i] = d
-	}
-	mad := median_int_small(devs, n)
-	threshold := med_dist + 3 * mad
-
-	on_mask: u16
-	for i in 0 ..< n {
-		if dists[i] > threshold && dists[i] > 0 {
-			on_mask |= u16(1) << uint(i)
-		}
-	}
-	return cell_colors_mask_result(cell, count, on_mask)
-}
-
-SPATIAL_LAMBDA :: 1024
-
-@(private)
-spatial_cost :: proc(p: OKLab, x, y: int, c: OKLab, cx, cy: int) -> int {
-	dx := x - cx
-	dy := y - cy
-	return cell_dist2(p, c) + SPATIAL_LAMBDA * (dx * dx + dy * dy)
-}
-
-// Spatial clustering: OKLab distance + subpixel position distance.
-cell_colors_spatial :: proc(cell: []Cell_Color, count: int, cell_w, cell_h: int) -> (fg, bg: RGB, mask: u16) {
-	if count <= 0 || cell_w <= 0 || cell_h <= 0 {
-		return
-	}
-	if count == 1 {
-		return cell[0].rgb, cell[0].rgb, 1
-	}
-
-	a := 0
-	for i in 1 ..< count {
-		if cell_luminance(cell[i]) < cell_luminance(cell[a]) {
-			a = i
-		}
-	}
-	b := 0
-	best := -1
-	for i in 0 ..< count {
-		d := cell_dist2(cell[a].lab, cell[i].lab)
-		if d > best {
-			best = d
-			b = i
-		}
-	}
-
-	fg, bg = cell[a].rgb, cell[b].rgb
-	fg_lab, bg_lab := cell[a].lab, cell[b].lab
-	fx, fy := a % cell_w, a / cell_w
-	bx, by := b % cell_w, b / cell_w
-
-	prev_fg, prev_bg := fg, bg
-	prev_mask: u16
-	have_prev := false
-	on_count, off_count := 0, 0
-
-	for _ in 0 ..< 3 {
-		on_sum, off_sum: [3]f32
-		on_x, on_y := 0, 0
-		off_x, off_y := 0, 0
-		on_count, off_count = 0, 0
-		m: u16
-
-		for i in 0 ..< count {
-			x := i % cell_w
-			y := i / cell_w
-			p := cell[i]
-
-			da := spatial_cost(p.lab, x, y, fg_lab, fx, fy)
-			db := spatial_cost(p.lab, x, y, bg_lab, bx, by)
-
-			if da <= db {
-				m |= u16(1) << uint(i)
-				on_sum[0] += p.lin[0]
-				on_sum[1] += p.lin[1]
-				on_sum[2] += p.lin[2]
-				on_x += x
-				on_y += y
-				on_count += 1
-			} else {
-				off_sum[0] += p.lin[0]
-				off_sum[1] += p.lin[1]
-				off_sum[2] += p.lin[2]
-				off_x += x
-				off_y += y
-				off_count += 1
-			}
-		}
-
-		if on_count == 0 || off_count == 0 {
-			if !have_prev {
-				return cell_colors_luminance_split(cell, count)
-			}
-			return prev_fg, prev_bg, prev_mask
-		}
-
-		new_fg, new_fg_lab := cell_color_from_linear_sum(on_sum, on_count)
-		new_bg, new_bg_lab := cell_color_from_linear_sum(off_sum, off_count)
-
-		prev_fg, prev_bg, prev_mask = new_fg, new_bg, m
-		have_prev = true
-		fg, bg, mask = new_fg, new_bg, m
-		fg_lab, bg_lab = new_fg_lab, new_bg_lab
-		fx, fy = on_x / on_count, on_y / on_count
-		bx, by = off_x / off_count, off_y / off_count
-	}
-
-	if on_count > off_count {
-		fg, bg = bg, fg
-		mask = cell_all_mask(count) ~ mask
-	}
-	return fg, bg, mask
-}
-
-// Gradient-aware: pixels with stronger local color differences become foreground.
-cell_colors_gradient :: proc(cell: []Cell_Color, count: int, cell_w, cell_h: int) -> (fg, bg: RGB, mask: u16) {
-	if count <= 0 || cell_w <= 0 || cell_h <= 0 {
-		return
-	}
-	if count == 1 {
-		return cell[0].rgb, cell[0].rgb, 1
-	}
-
-	n := min(count, 8)
-	grads: [8]int
-	total := 0
-	for i in 0 ..< n {
-		x := i % cell_w
-		y := i / cell_w
-		p := cell[i].lab
-		g := 0
-		if x > 0 {
-			g += cell_dist2(p, cell[i - 1].lab)
-		}
-		if x + 1 < cell_w {
-			g += cell_dist2(p, cell[i + 1].lab)
-		}
-		if y > 0 {
-			g += cell_dist2(p, cell[i - cell_w].lab)
-		}
-		if y + 1 < cell_h {
-			g += cell_dist2(p, cell[i + cell_w].lab)
-		}
-		grads[i] = g
-		total += g
-	}
-
-	avg := total / n
-	on_mask: u16
-	for i in 0 ..< n {
-		if grads[i] > avg && grads[i] > 0 {
-			on_mask |= u16(1) << uint(i)
-		}
-	}
-	return cell_colors_mask_result(cell, count, on_mask)
-}
-
 // Adaptive: solid cell if nearly uniform, otherwise k-means++.
 cell_colors_adaptive :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, mask: u16) {
 	if count <= 0 {
@@ -617,41 +389,6 @@ cell_colors_two_means :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB, m
 	return fg, bg, mask
 }
 
-// Algorithm 3: outlier detection against the cell's average color.
-// Pixels sufficiently far from the average become foreground; the rest become
-// background. Useful for line-art/icons where the background is mostly uniform.
-cell_colors_outlier :: proc(
-	cell: []Cell_Color,
-	count: int,
-	threshold_sq: int = 12000,
-) -> (
-	fg, bg: RGB,
-	mask: u16,
-) {
-	if count <= 0 {
-		return
-	}
-	if count == 1 {
-		return cell[0].rgb, cell[0].rgb, 1
-	}
-
-	_, avg_lab := cell_average(cell, count)
-
-	for i in 0 ..< count {
-		if cell_dist2(cell[i].lab, avg_lab) > threshold_sq {
-			mask |= u16(1) << uint(i)
-		}
-	}
-
-	// If everything or nothing is an outlier, this threshold is unusable.
-	if mask == 0 || mask == cell_all_mask(count) {
-		return cell_colors_luminance_split(cell, count)
-	}
-
-	fg, bg = cell_colors_from_mask(cell, count, mask)
-	return
-}
-
 @(private)
 auto_alg_fastest := [1]config.Cell_Color_Algorithm{.Luminance_split}
 
@@ -659,44 +396,17 @@ auto_alg_fastest := [1]config.Cell_Color_Algorithm{.Luminance_split}
 auto_alg_fast := [1]config.Cell_Color_Algorithm{.Two_Means}
 
 @(private)
-auto_alg_decent_truecolor := [3]config.Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive}
+auto_alg_decent_truecolor := [2]config.Cell_Color_Algorithm{.Two_Means, .Adaptive}
 
 @(private)
-auto_alg_decent_palette := [4]config.Cell_Color_Algorithm{.Two_Means, .Kmeans_PP, .Adaptive, .Gradient}
+auto_alg_decent_palette := [3]config.Cell_Color_Algorithm{.Two_Means, .Otsu, .Adaptive}
 
 @(private)
-auto_alg_quality_truecolor := [6]config.Cell_Color_Algorithm{
-	.Kmeans_PP,
-	.Adaptive,
-	.Spatial,
-	.Gradient,
-	.Median_MAD,
-	.Outlier,
-}
-
-@(private)
-auto_alg_quality_palette := [8]config.Cell_Color_Algorithm{
-	.Kmeans_PP,
-	.Adaptive,
-	.Spatial,
-	.Gradient,
-	.Median_MAD,
-	.Outlier,
-	.Otsu,
+auto_alg_quality := [4]config.Cell_Color_Algorithm{
 	.Two_Means,
-}
-
-@(private)
-auto_alg_highquality := [9]config.Cell_Color_Algorithm{
+	.Otsu,
+	.Adaptive,
 	.Luminance_split,
-	.Two_Means,
-	.Kmeans_PP,
-	.Otsu,
-	.Median_MAD,
-	.Outlier,
-	.Spatial,
-	.Gradient,
-	.Adaptive,
 }
 
 @(private)
@@ -714,13 +424,8 @@ auto_algorithms_for :: proc(
 			return auto_alg_decent_truecolor[:]
 		}
 		return auto_alg_decent_palette[:]
-	case .Quality:
-		if mode == .True_Color {
-			return auto_alg_quality_truecolor[:]
-		}
-		return auto_alg_quality_palette[:]
-	case .High_Quality:
-		return auto_alg_highquality[:]
+	case .Quality, .High_Quality:
+		return auto_alg_quality[:]
 	}
 	return auto_alg_decent_truecolor[:]
 }
@@ -730,27 +435,16 @@ run_cell_algorithm :: proc(
 	algorithm: config.Cell_Color_Algorithm,
 	cell: []Cell_Color,
 	count: int,
-	cell_w, cell_h: int,
 ) -> (fg, bg: RGB, mask: u16) {
 	switch algorithm {
 	case .Auto:
 		return cell_colors_adaptive(cell, count)
 	case .Two_Means:
 		return cell_colors_two_means(cell, count)
-	case .Kmeans_PP:
-		return cell_colors_kmeans_pp(cell, count)
 	case .Otsu:
 		return cell_colors_otsu(cell, count)
-	case .Median_MAD:
-		return cell_colors_median_mad(cell, count)
-	case .Outlier:
-		return cell_colors_outlier(cell, count)
 	case .Luminance_split:
 		return cell_colors_luminance_split(cell, count)
-	case .Spatial:
-		return cell_colors_spatial(cell, count, cell_w, cell_h)
-	case .Gradient:
-		return cell_colors_gradient(cell, count, cell_w, cell_h)
 	case .Adaptive:
 		return cell_colors_adaptive(cell, count)
 	}
@@ -864,7 +558,6 @@ cell_colors_exact_search :: proc(cell: []Cell_Color, count: int) -> (fg, bg: RGB
 auto_cell_colors_truecolor :: proc(
 	cell: []Cell_Color,
 	count: int,
-	cell_w, cell_h: int,
 	quality: config.Quality_Mode,
 ) -> (fg, bg: RGB, mask: u16) {
 	if quality == .High_Quality {
@@ -874,7 +567,7 @@ auto_cell_colors_truecolor :: proc(
 	best_error := 1 << 60
 	have_best := false
 	for algorithm in auto_algorithms_for(quality, .True_Color) {
-		cand_fg, cand_bg, cand_mask := run_cell_algorithm(algorithm, cell, count, cell_w, cell_h)
+		cand_fg, cand_bg, cand_mask := run_cell_algorithm(algorithm, cell, count)
 		err := raw_reconstruction_error(cell, count, cand_mask, cand_fg, cand_bg)
 		if !have_best || err < best_error {
 			best_error = err
@@ -889,7 +582,6 @@ auto_cell_colors_truecolor :: proc(
 auto_cell_colors_palette :: proc(
 	cell: []Cell_Color,
 	count: int,
-	cell_w, cell_h: int,
 	mode: config.Color_Mode,
 	quality: config.Quality_Mode,
 	dither: OKLab = {},
@@ -901,7 +593,7 @@ auto_cell_colors_palette :: proc(
 	best_error := 1 << 60
 	have_best := false
 	for algorithm in auto_algorithms_for(quality, mode) {
-		_, _, cand_mask := run_cell_algorithm(algorithm, cell, count, cell_w, cell_h)
+		_, _, cand_mask := run_cell_algorithm(algorithm, cell, count)
 		cand_fg_index, cand_bg_index := quantize_cell_palette(
 			cell,
 			count,

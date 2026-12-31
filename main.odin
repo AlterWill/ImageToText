@@ -31,8 +31,7 @@ Options:
                             post: algorithms use RGB, output colors convert to gray
                                   (better color-aware masks, slower)
                             Ignored by sixel mode.
-  -a, --algo <name>         auto, two_means, kmeans_pp, otsu, median_mad,
-                            outlier, luminance_split, spatial, gradient, adaptive
+  -a, --algo <name>         auto, two_means, otsu, luminance_split, adaptive
                             Default: auto (selects per palette/quality);
                             an explicit algorithm overrides auto.
   -q, --quality <mode>      fastest, fast, decent, quality, or highquality
@@ -51,8 +50,6 @@ Options:
                             with TIOCGWINSZ, falling back to 8x16.
                             Applies only to sixel.
   -h, --help                Show this help
-
-Legacy positional form: <image> [mode] [color] [algo]
 `)
 }
 
@@ -70,8 +67,6 @@ main :: proc() {
 	sixel_cell := config.Sixel_Cell_Size.Auto
 	fullscreen := false
 	compare := false
-	mode_set, colour_set, algorithm_set := false, false, false
-
 	positionals: [dynamic]string
 	defer delete(positionals)
 
@@ -142,7 +137,6 @@ main :: proc() {
 				os.exit(1)
 			}
 			mode = parsed
-			mode_set = true
 
 		case "-c", "--color", "--colour":
 			if !has_value {
@@ -162,7 +156,6 @@ main :: proc() {
 				os.exit(1)
 			}
 			colour = parsed
-			colour_set = true
 
 		case "--grayscale", "--grey":
 			if !has_value {
@@ -227,13 +220,12 @@ main :: proc() {
 			parsed, ok := config.parse_cell_color_algorithm(value)
 			if !ok {
 				fmt.eprintfln(
-					"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
+					"Unknown image algorithm: %s (expected auto, two_means, otsu, luminance_split, or adaptive)",
 					value,
 				)
 				os.exit(1)
 			}
 			config.active_cell_color_algorithm = parsed
-			algorithm_set = true
 
 		case "-q", "--quality":
 			if !has_value {
@@ -261,7 +253,7 @@ main :: proc() {
 		}
 	}
 
-	if len(positionals) > 4 {
+	if len(positionals) > 1 {
 		fmt.eprintfln("Too many positional arguments")
 		print_usage(to_stderr = true)
 		os.exit(1)
@@ -273,42 +265,6 @@ main :: proc() {
 	}
 
 	path := positionals[0]
-
-	if len(positionals) >= 2 && !mode_set {
-		parsed, ok := config.parse_mode(positionals[1])
-		if !ok {
-			fmt.eprintfln(
-				"Unknown mode: %s (expected ascii, full, half, quadrant, braille, sextant, octant, or sixel)",
-				positionals[1],
-			)
-			os.exit(1)
-		}
-		mode = parsed
-	}
-
-	if len(positionals) >= 3 && !colour_set {
-		parsed, ok := config.parse_color_mode(positionals[2])
-		if !ok {
-			fmt.eprintfln(
-				"Unknown color mode: %s (expected truecolor, 256, or 16)",
-				positionals[2],
-			)
-			os.exit(1)
-		}
-		colour = parsed
-	}
-
-	if len(positionals) >= 4 && !algorithm_set {
-		parsed, ok := config.parse_cell_color_algorithm(positionals[3])
-		if !ok {
-			fmt.eprintfln(
-				"Unknown image algorithm: %s (expected auto, two_means, kmeans_pp, otsu, median_mad, outlier, luminance_split, spatial, gradient, or adaptive)",
-				positionals[3],
-			)
-			os.exit(1)
-		}
-		config.active_cell_color_algorithm = parsed
-	}
 
 	media := imaging.media_kind_by_ext(path)
 	if media == imaging.Media_Kind.Unknown {

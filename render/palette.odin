@@ -91,11 +91,6 @@ palette_entry :: proc(mode: config.Color_Mode, index: int) -> RGB {
 	return color256_palette[index]
 }
 
-// Perceptual color distance, expressed as an integer cost.
-palette_color_distance :: proc(a, b: RGB) -> int {
-	return cie_dist2_int(rgb_to_cie_lab(a), rgb_to_cie_lab(b))
-}
-
 @(private)
 palette_entry_distance :: proc(target: OKLab, chromatic: bool, index: int) -> int {
 	// Prefer pure white over the 238-gray ramp entry for near-white neutral
@@ -233,11 +228,6 @@ nearest_palette_slot :: proc(c: RGB, mode: config.Color_Mode, dither: OKLab = {}
 }
 
 @(private)
-rgb_to_gray256 :: proc(c: RGB, dither: OKLab = {}) -> u8 {
-	return u8(palette_allowed_index(.Color_256, nearest_palette_slot(c, .Color_256, dither)))
-}
-
-@(private)
 rgb_to_256 :: proc(c: RGB, dither: OKLab = {}) -> u8 {
 	return u8(palette_allowed_index(.Color_256, nearest_palette_slot(c, .Color_256, dither)))
 }
@@ -262,36 +252,6 @@ truecolor_value :: proc(c: RGB, dither: OKLab = {}) -> RGB {
 		return RGB{u8(clamped), u8(clamped), u8(clamped)}
 	}
 	return c
-}
-
-@(private)
-palette_nearest_to_color :: proc(
-	c: RGB,
-	mode: config.Color_Mode,
-	exclude_index: int = -1,
-	dither: OKLab = {},
-) -> (index: u8, distance: int) {
-	if mode == .Color_16 {
-		target := rgb_to_cie_lab(c)
-		slot, dist := palette_nearest_slot_cie(target, mode, exclude_index)
-		return u8(palette_allowed_index(mode, slot)), dist
-	}
-	target := rgb_to_oklab(c)
-	target.l += dither.l
-	target.a += dither.a
-	target.b += dither.b
-	chromatic := lab_chroma(target) > CHROMA_PENALTY_THRESHOLD
-	slot, dist := palette_nearest_slot_lab(target, chromatic, mode, exclude_index)
-	return u8(palette_allowed_index(mode, slot)), dist
-}
-
-// Snaps an ideal foreground/background color directly to the active palette.
-palette_snap_color :: proc(
-	c: RGB,
-	mode: config.Color_Mode,
-	dither: OKLab = {},
-) -> (index: u8, distance: int) {
-	return palette_nearest_to_color(c, mode, -1, dither)
 }
 
 // Quantizes a cell's two clusters to the active palette using the actual pixels

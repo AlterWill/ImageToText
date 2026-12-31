@@ -14,11 +14,8 @@ Caveats:
   than the real terminal font rasterization. Braille is modelled as round,
   spaced dots (circular coverage per 2x4 dot position, idealised) instead of
   solid rectangular subpixels; actual terminal fonts vary.
-- The experimental all/unicode modes run in the Python prototype renderer. They
-  use procedural glyph coverage masks (ASCII uses Pillow's built-in font as an
-  approximation) and are not evidence of exact terminal-font output yet.
-- Elapsed times include subprocess/PTY startup noise for Odin modes and Python
-  selection/render time for prototype modes; use --jobs 1 when timing matters.
+- Elapsed times include subprocess/PTY startup noise; use --jobs 1 when timing
+  matters.
 """
 
 from __future__ import annotations
@@ -36,13 +33,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ansi_image
-import glyph_model as gm
 import render_harness as h
-import unicode_render as proto
 
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
+ALGORITHMS = ("auto", "two_means", "otsu", "luminance_split", "adaptive")
 
 
 def discover_images(
@@ -102,10 +97,11 @@ def run_combo(
     mode: str,
     color: str,
     quality: str,
+    algorithm: str,
     common_w: int,
     common_h: int,
 ):
-    render_args = ["--fit", "-m", mode, "-c", color, "-q", quality]
+    render_args = ["--fit", "-m", mode, "-c", color, "-q", quality, "--algo", algorithm]
     if cfg.grayscale:
         render_args += ["--grayscale", "true", "--grey-processing", cfg.grey_processing]
     row = {
@@ -114,6 +110,7 @@ def run_combo(
         "mode": mode,
         "color": color,
         "quality": quality,
+        "algorithm": algorithm,
         "cols": "",
         "rows": "",
         "bytes": "",
@@ -129,64 +126,37 @@ def run_combo(
     thumb = None
     target = None
     try:
-        if mode in proto.PROTOTYPE_MODES:
-            config = proto.PrototypeConfig(
-                quality=quality,
-                color=color,
-                cols=cfg.cols,
-                rows=cfg.rows,
-                cell_aspect=cfg.cell_aspect,
-                cell_px_w=cfg.cell_px_w,
-                grayscale=cfg.grayscale,
-                error_diffusion=cfg.error_diffusion,
-                two_pass=cfg.two_pass,
-                manifest_path=str(cfg.manifest),
-            )
-            result = proto.render_image(image_path, mode, config)
-            parsed = h.parse_ansi(result.stdout)
-            if not parsed.rows:
-                raise RuntimeError("no parsed rows")
-            atlas = gm.load_atlas(config.manifest_path, config.cell_w, config.cell_h)
-            raster = ansi_image.cells_to_image(parsed.rows, atlas)
-            if raster.size == 0:
-                raise RuntimeError("empty raster")
-            raster_h, raster_w = raster.shape[:2]
-            common_raster = h.resize_raster(raster, common_w, common_h, nearest=True)
-            cols_count = result.grid_cols
-            rows_count = result.grid_rows
-            elapsed_ms = result.elapsed_ms
-        else:
-            result = h.run_render(
-                binary,
-                image_path,
-                render_args,
-                cols=cfg.cols,
-                rows=cfg.rows,
-                xpixel=cfg.xpixel,
-                ypixel=cfg.ypixel,
-                timeout=cfg.timeout,
-                cell_aspect=cfg.cell_aspect,
-            )
-            if result.returncode != 0:
-                raise RuntimeError(f"rc={result.returncode}: {result.stderr.strip()}")
-            parsed = h.parse_ansi(result.stdout)
-            if not parsed.rows:
-                raise RuntimeError("no parsed rows")
-            raster = h.render_raster(parsed.rows, mode)
-            if raster.size == 0:
-                raise RuntimeError("empty raster")
-            raster_h, raster_w = raster.shape[:2]
-            common_raster = h.reconstruct_common(
-                parsed.rows,
-                mode,
-                common_w,
-                common_h,
-                cell_aspect=cfg.cell_aspect,
-                cell_px_w=cfg.cell_px_w,
-            )
-            cols_count = len(parsed.rows[0]) if parsed.rows else 0
-            rows_count = len(parsed.rows)
-            elapsed_ms = result.elapsed_ms
+        result = h.run_render(
+            binary,
+            image_path,
+            render_args,
+            cols=cfg.cols,
+            rows=cfg.rows,
+            xpixel=cfg.xpixel,
+            ypixel=cfg.ypixel,
+            timeout=cfg.timeout,
+            cell_aspect=cfg.cell_aspect,
+        )
+        if result.returncode != 0:
+            raise RuntimeError(f"rc={result.returncode}: {result.stderr.strip()}")
+        parsed = h.parse_ansi(result.stdout)
+        if not parsed.rows:
+            raise RuntimeError("no parsed rows")
+        raster = h.render_raster(parsed.rows, mode)
+        if raster.size == 0:
+            raise RuntimeError("empty raster")
+        raster_h, raster_w = raster.shape[:2]
+        common_raster = h.reconstruct_common(
+            parsed.rows,
+            mode,
+            common_w,
+            common_h,
+            cell_aspect=cfg.cell_aspect,
+            cell_px_w=cfg.cell_px_w,
+        )
+        cols_count = len(parsed.rows[0]) if parsed.rows else 0
+        rows_count = len(parsed.rows)
+        elapsed_ms = result.elapsed_ms
 
         if common_raster.shape[:2] != (common_h, common_w):
             raise RuntimeError(
@@ -382,11 +352,14 @@ def main() -> int:
     parser.add_argument("--rows", type=int, default=24)
     parser.add_argument("--xpixel", type=int, default=0)
     parser.add_argument("--ypixel", type=int, default=0)
-    available_modes = list(h.MODES) + list(proto.PROTOTYPE_MODES)
-    parser.add_argument("--modes", nargs="+", default=list(h.MODES), choices=available_modes)
+    parser.add_argument("--modes", nargs="+", default=list(h.MODES), choices=h.MODES)
     parser.add_argument("--colors", nargs="+", default=list(h.COLORS), choices=h.COLORS)
     parser.add_argument(
         "--qualities", nargs="+", default=list(h.QUALITIES), choices=h.QUALITIES
+    )
+    parser.add_argument(
+        "--algorithms", nargs="+", default=["auto"], choices=ALGORITHMS,
+        help="Cell color algorithms to benchmark (default: auto)",
     )
     parser.add_argument("--categories", nargs="+", default=None)
     parser.add_argument("--filter", default="")
@@ -394,22 +367,6 @@ def main() -> int:
     parser.add_argument("--max-images", type=int, default=None)
     parser.add_argument("--grayscale", action="store_true")
     parser.add_argument("--grey-processing", choices=("pre", "post"), default="pre")
-    parser.add_argument(
-        "--error-diffusion",
-        action="store_true",
-        help="Enable experimental cell-level error diffusion for prototype modes",
-    )
-    parser.add_argument(
-        "--two-pass",
-        action="store_true",
-        help="Enable experimental two-pass color/glyph selection for prototype modes",
-    )
-    parser.add_argument(
-        "--manifest",
-        type=Path,
-        default=gm.DEFAULT_MANIFEST,
-        help="Experimental glyph manifest for prototype all/unicode modes",
-    )
     parser.add_argument(
         "--cell-aspect",
         type=float,
@@ -465,6 +422,7 @@ def main() -> int:
             "mode",
             "color",
             "quality",
+            "algorithm",
             "cols",
             "rows",
             "bytes",
@@ -506,27 +464,40 @@ def main() -> int:
                 args.cell_px_w,
             )
 
+            sheet_rows = [
+                (
+                    f"{color}/{algorithm}" if len(args.algorithms) > 1 else color,
+                    color,
+                    algorithm,
+                )
+                for color in args.colors
+                for algorithm in args.algorithms
+            ]
             for mode in args.modes:
                 futures = [
-                    pool.submit(
-                        run_combo,
-                        binary,
-                        image_path,
-                        category,
-                        args,
-                        mode,
-                        color,
-                        quality,
-                        common_w,
-                        common_h,
+                    (
+                        row_label,
+                        pool.submit(
+                            run_combo,
+                            binary,
+                            image_path,
+                            category,
+                            args,
+                            mode,
+                            color,
+                            quality,
+                            algorithm,
+                            common_w,
+                            common_h,
+                        ),
                     )
-                    for color in args.colors
+                    for row_label, color, algorithm in sheet_rows
                     for quality in args.qualities
                 ]
                 thumbs: dict[tuple[str, str], Image.Image | None] = {}
                 target_preview: Image.Image | None = None
                 thumb_w = thumb_h = 0
-                for future in futures:
+                for row_label, future in futures:
                     row, thumb, target = future.result()
                     results.append(row)
                     writer.writerow(row)
@@ -534,7 +505,7 @@ def main() -> int:
                     if row["error"]:
                         failures += 1
                     elif thumb is not None:
-                        thumbs[(row["color"], row["quality"])] = thumb
+                        thumbs[(row_label, row["quality"])] = thumb
                         if target is not None and target_preview is None:
                             thumb_w, thumb_h = thumb.size
                             target_preview = Image.fromarray(target).resize(
@@ -545,12 +516,15 @@ def main() -> int:
                     if target_preview is not None and thumb_w > 0:
                         sheet_dir.mkdir(parents=True, exist_ok=True)
                         target_preview.save(sheet_dir / f"{mode}_reference.png")
-                    title = f"{category}/{image_path.name} | mode={mode} | cols={args.cols} rows={args.rows}"
+                    title = (
+                        f"{category}/{image_path.name} | mode={mode} | "
+                        f"cols={args.cols} rows={args.rows}"
+                    )
                     build_contact_sheet(
                         sheet_dir / f"{mode}.png",
                         title,
                         args.qualities,
-                        args.colors,
+                        [label for label, _, _ in sheet_rows],
                         thumbs,
                         thumb_w,
                         thumb_h,
@@ -559,13 +533,13 @@ def main() -> int:
     summarize_and_write(
         results,
         out_dir,
-        ["mode", "color", "quality"],
+        ["mode", "color", "quality", "algorithm"],
         "summary.csv",
     )
     summarize_and_write(
         results,
         out_dir,
-        ["category", "mode", "color", "quality"],
+        ["category", "mode", "color", "quality", "algorithm"],
         "summary_by_category.csv",
     )
 
@@ -579,8 +553,9 @@ def main() -> int:
             if row["error"] == "":
                 groups[row[key]].append(row)
         print(f"\n{title} (common-grid primary metrics):")
+        width = max(12, len(key), *(len(str(name)) for name in order))
         print(
-            f"{key:<12} {'n':>5} {'ms':>8} {'bytes':>8} {'SSIM':>7} "
+            f"{key:<{width}} {'n':>5} {'ms':>8} {'bytes':>8} {'SSIM':>7} "
             f"{'MSE':>8} {'PSNR':>7} {'RMSE':>7} {'MAE':>7} {'OKLab dE':>9} {'p95 dE':>8}"
         )
         for name in order:
@@ -589,7 +564,7 @@ def main() -> int:
             mse = _mean(_numeric(rows, "mse"))
             psnr = _aggregate_psnr(rows)
             print(
-                f"{name:<12} {len(rows):>5} "
+                f"{name:<{width}} {len(rows):>5} "
                 f"{_mean(_numeric(rows, 'time_ms')):>8.1f} "
                 f"{_mean(_numeric(rows, 'bytes')):>8.0f} "
                 f"{_fmt(ssim, 4):>7} {_fmt(mse, 2):>8} {_fmt(psnr, 2):>7} "
@@ -617,6 +592,11 @@ def main() -> int:
         "Overall quality summary",
         "quality",
         [q for q in args.qualities],
+    )
+    print_group_summary(
+        "Overall algorithm summary",
+        "algorithm",
+        [a for a in args.algorithms],
     )
     print(f"\nResults: {results_path}")
     print(f"Summary: {out_dir / 'summary.csv'}")

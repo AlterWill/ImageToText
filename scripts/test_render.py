@@ -14,10 +14,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ansi_image
-import glyph_model as gm
 import render_harness as h
-import unicode_render as proto
 
 
 def save_rgb(path: Path, array: np.ndarray) -> Path:
@@ -390,129 +387,6 @@ def test_braille_dot_glyph_model(ctx: TestContext) -> None:
     assert braille.shape == (24, 12, 3), braille.shape
 
 
-def test_glyph_coverage_model(ctx: TestContext) -> None:
-    atlas = gm.load_atlas(cell_w=6, cell_h=12)
-    assert atlas.masks.shape == (atlas.size, 72), atlas.masks.shape
-    assert np.allclose(atlas.mask(" "), 0.0)
-    assert np.allclose(atlas.mask("\u2588"), 1.0)
-    triangle = float(np.mean(atlas.mask("\u25e2")))
-    assert 0.42 <= triangle <= 0.58, triangle
-    light = float(np.mean(atlas.mask("\u2591")))
-    medium = float(np.mean(atlas.mask("\u2592")))
-    dark = float(np.mean(atlas.mask("\u2593")))
-    assert 0.20 <= light < medium < dark <= 0.80, (light, medium, dark)
-    line = float(np.mean(atlas.mask("\u2500")))
-    assert 0.03 <= line <= 0.20, line
-    dot = float(np.mean(atlas.mask("\u2801")))
-    assert 0.01 <= dot <= 0.10, dot
-    assert float(np.mean(atlas.mask("A"))) > 0.05
-    assert atlas.spec("\u259a").category == "block"
-
-
-def test_ansi_buffer_to_image_roundtrip(ctx: TestContext) -> None:
-    atlas = gm.load_atlas(cell_w=6, cell_h=12)
-    cells = [[h.Cell("\u2588", (255, 0, 0), (0, 0, 255))]]
-    image = ansi_image.cells_to_image(cells, atlas)
-    assert image.shape == (12, 6, 3), image.shape
-    assert np.all(image == np.array([255, 0, 0], dtype=np.uint8)), image
-    triangle_cells = [
-        [
-            h.Cell(" ", (0, 0, 0), (0, 0, 0)),
-            h.Cell("\u25e2", (255, 255, 255), (0, 0, 0)),
-        ]
-    ]
-    triangle_image = ansi_image.cells_to_image(triangle_cells, atlas)
-    assert triangle_image.shape == (12, 12, 3), triangle_image.shape
-    triangle_region = triangle_image[:, 6:, 0]
-    assert 0.5 <= float(np.mean(triangle_region)) / 255.0 <= 0.6
-    config = proto.PrototypeConfig()
-    ansi = proto.cells_to_ansi(
-        [[proto.GlyphCell("\u25e2", (255, 255, 255), (0, 0, 0))]],
-        config,
-    )
-    parsed_image = ansi_image.ansi_to_image(ansi, atlas)
-    expected = ansi_image.cells_to_image(
-        [[h.Cell("\u25e2", (255, 255, 255), (0, 0, 0))]], atlas
-    )
-    assert np.array_equal(parsed_image, expected), "ANSI roundtrip changed pixels"
-
-
-def test_prototype_quality_tiers_and_modes(ctx: TestContext) -> None:
-    atlas = gm.load_atlas(cell_w=6, cell_h=12)
-    mode_counts = {}
-    for mode in proto.PROTOTYPE_MODES:
-        counts = [len(atlas.candidates(mode, q)) for q in gm.TIERS]
-        assert counts == sorted(counts), (mode, counts)
-        mode_counts[mode] = counts
-    all_fast = set(atlas.candidates("all", "fastest"))
-    unicode_fast = set(atlas.candidates("unicode", "fastest"))
-    assert all_fast - unicode_fast, "all should add ASCII candidates"
-    assert not any(
-        atlas.specs[int(index)].category == "ascii" for index in unicode_fast
-    )
-    all_high = set(atlas.candidates("all", "highquality"))
-    assert atlas.char_to_index["\u2801"] in all_high
-    assert atlas.char_to_index["\u2801"] not in all_fast
-    assert atlas.char_to_index["\u25e2"] in set(atlas.candidates("all", "decent"))
-    assert atlas.char_to_index["\u25e2"] not in all_fast
-
-
-def test_prototype_render_and_selection(tmp_dir: Path) -> None:
-    target = np.zeros((24, 12, 3), dtype=np.uint8)
-    for y in range(24):
-        for x in range(12):
-            target[y, x] = (220, 40, 30) if x >= y / 2 else (20, 40, 200)
-    config_fast = proto.PrototypeConfig(quality="fastest")
-    config_high = proto.PrototypeConfig(quality="highquality", rerank_k=24)
-    cells_fast, atlas = proto.select_cells(target, "unicode", config_fast)
-    cells_high, _ = proto.select_cells(target, "unicode", config_high)
-    raster_fast = ansi_image.cells_to_image(cells_fast, atlas)
-    raster_high = ansi_image.cells_to_image(cells_high, atlas)
-    mse_fast = float(np.mean((raster_fast.astype(np.float32) - target) ** 2))
-    mse_high = float(np.mean((raster_high.astype(np.float32) - target) ** 2))
-    assert mse_high <= mse_fast + 1e-6, (mse_high, mse_fast)
-    image_path = save_rgb(tmp_dir / "proto.png", target)
-    result = proto.render_image(
-        image_path,
-        "all",
-        proto.PrototypeConfig(cols=4, rows=4, quality="decent"),
-    )
-    parsed = h.parse_ansi(result.stdout)
-    assert len(parsed.rows) == result.grid_rows
-    assert len(parsed.rows[0]) == result.grid_cols
-    image = ansi_image.ansi_to_image(result.stdout, atlas)
-    assert image.shape == (result.native_h, result.native_w, 3)
-
-
-def test_prototype_experimental_flags(tmp_dir: Path) -> None:
-    base = proto.PrototypeConfig()
-    assert base.error_diffusion is False
-    assert base.two_pass is False
-    target = np.zeros((24, 24, 3), dtype=np.uint8)
-    for y in range(24):
-        for x in range(24):
-            target[y, x] = (
-                int(255 * x / 23),
-                int(255 * y / 23),
-                int(255 * (x + y) / 46),
-            )
-    image_path = save_rgb(tmp_dir / "flags.png", target)
-    plain = proto.render_image(image_path, "all", proto.PrototypeConfig(cols=4, rows=2))
-    diffused = proto.render_image(
-        image_path,
-        "all",
-        proto.PrototypeConfig(cols=4, rows=2, error_diffusion=True),
-    )
-    two_pass = proto.render_image(
-        image_path,
-        "all",
-        proto.PrototypeConfig(cols=4, rows=2, two_pass=True),
-    )
-    assert plain.stdout and diffused.stdout and two_pass.stdout
-    assert plain.stdout != diffused.stdout, "error diffusion should change selection"
-    assert plain.stdout != two_pass.stdout, "two-pass selection should change output"
-
-
 TESTS = [
     ("full_block_exact", test_full_block_exact),
     ("half_block_exact", test_half_block_exact),
@@ -527,11 +401,6 @@ TESTS = [
     ("metrics_known_values_and_ssim_sanity", test_metrics_known_values_and_ssim_sanity),
     ("common_grid_comparison_path", test_common_grid_comparison_path),
     ("braille_dot_glyph_model", test_braille_dot_glyph_model),
-    ("glyph_coverage_model", test_glyph_coverage_model),
-    ("ansi_buffer_to_image_roundtrip", test_ansi_buffer_to_image_roundtrip),
-    ("prototype_quality_tiers_and_modes", test_prototype_quality_tiers_and_modes),
-    ("prototype_render_and_selection", test_prototype_render_and_selection),
-    ("prototype_experimental_flags", test_prototype_experimental_flags),
 ]
 
 
@@ -556,10 +425,7 @@ def main() -> int:
             if args.filter and args.filter not in name:
                 continue
             try:
-                if name in ("prototype_render_and_selection", "prototype_experimental_flags"):
-                    fn(ctx.tmp)
-                else:
-                    fn(ctx)
+                fn(ctx)
                 passed += 1
                 print(f"PASS {name}")
             except Exception:

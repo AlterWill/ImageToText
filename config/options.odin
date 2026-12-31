@@ -39,13 +39,8 @@ active_quality: Quality_Mode = DEFAULT_QUALITY
 Cell_Color_Algorithm :: enum {
 	Auto,
 	Two_Means,
-	Kmeans_PP,
 	Otsu,
-	Median_MAD,
-	Outlier,
 	Luminance_split,
-	Spatial,
-	Gradient,
 	Adaptive,
 }
 
@@ -58,20 +53,10 @@ parse_cell_color_algorithm :: proc(s: string) -> (Cell_Color_Algorithm, bool) {
 		return .Auto, true
 	case "two_means", "two-means", "twomeans", "2means", "2-means", "two":
 		return .Two_Means, true
-	case "kmeans_pp", "kmeans++", "k-means++", "kmeanspp", "kpp", "kmeans":
-		return .Kmeans_PP, true
 	case "otsu", "otsu_threshold", "otsu-threshold":
 		return .Otsu, true
-	case "median_mad", "median-mad", "median", "mad":
-		return .Median_MAD, true
-	case "outlier", "distance", "edge", "avg_distance", "average_distance":
-		return .Outlier, true
 	case "luminance_split", "luminance", "lum", "luma", "brightness", "threshold":
 		return .Luminance_split, true
-	case "spatial", "spatial_cluster", "spatial_clustering":
-		return .Spatial, true
-	case "gradient", "gradient_aware", "edges", "edge_aware":
-		return .Gradient, true
 	case "adaptive":
 		return .Adaptive, true
 	}

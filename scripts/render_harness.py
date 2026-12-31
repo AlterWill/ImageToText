@@ -21,7 +21,7 @@ from pathlib import Path
 from typing import Iterable
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageFont
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -622,34 +622,6 @@ def _get_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
             except OSError:
                 pass
     return ImageFont.load_default()
-
-
-def render_thumbnail(
-    cells: list[list[Cell]],
-    mode: str,
-    cell_w: int = 6,
-    cell_h: int = 12,
-) -> Image.Image:
-    """Renders cells as a physically-proportioned thumbnail (cell aspect 2:1)."""
-    if not cells:
-        return Image.new("RGB", (cell_w, cell_h), (0, 0, 0))
-    width = max(len(r) for r in cells)
-    if mode == "ascii":
-        img = Image.new("RGB", (width * cell_w, len(cells) * cell_h), (0, 0, 0))
-        draw = ImageDraw.Draw(img)
-        font = _get_font(max(8, cell_h - 2))
-        for cy, row in enumerate(cells):
-            for cx, cell in enumerate(row):
-                x0 = cx * cell_w
-                y0 = cy * cell_h
-                if cell.bg != (0, 0, 0):
-                    draw.rectangle([x0, y0, x0 + cell_w - 1, y0 + cell_h - 1], fill=cell.bg)
-                draw.text((x0, y0), cell.char, fill=cell.fg, font=font)
-        return img
-
-    raster = render_raster(cells, mode)
-    img = Image.fromarray(raster, "RGB")
-    return img.resize((width * cell_w, len(cells) * cell_h), Image.Resampling.NEAREST)
 
 
 def srgb_to_oklab_np(rgb: np.ndarray) -> np.ndarray:

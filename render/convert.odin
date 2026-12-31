@@ -5,53 +5,6 @@ import "core:image"
 import "core:strings"
 import "../config"
 
-// -----------------------------------------------------------------------------
-// Cell color clustering
-// -----------------------------------------------------------------------------
-
-convertImageToTextRGBABlock :: proc(img: ^image.Image) -> string {
-	builder := strings.builder_make()
-	//defer strings.builder_destroy(&builder)
-
-	pixels := img.pixels
-	cell: RGB
-
-	for i: int = 0; i < len(pixels); i += img.channels {
-		cell.r = pixels[i]
-		cell.g = pixels[i + 1]
-		cell.b = pixels[i + 2]
-
-		write_bg_color(&builder, cell)
-		strings.write_string(&builder, " ")
-		write_reset(&builder)
-
-		if i % img.width * img.channels == 0 {
-			strings.write_string(&builder, "\n")
-		}
-	}
-
-	// maybe making a allocation here
-	return strings.to_string(builder)
-}
-
-convertImageToTextRGBAHalfBlock :: proc(img: ^image.Image) -> string {
-	builder := strings.builder_make()
-
-	for y := 0; y < img.height; y += 2 {
-		for x := 0; x < img.width; x += 1 {
-			top := pixel_at(img, x, y)
-			bottom := pixel_at(img, x, y + 1) // returns black if out of bounds
-
-				write_fg_bg_color(&builder, bottom, top)
-			strings.write_string(&builder, "▄")
-			write_reset(&builder)
-		}
-		strings.write_byte(&builder, '\n')
-	}
-
-	return strings.to_string(builder)
-}
-
 // Returns the RGB color at pixel (x, y). Out-of-bounds returns black.
 // Coordinates are int because image dimensions are int (u8 only covers 0..255).
 pixel_at :: proc(img: ^image.Image, x, y: int) -> RGB {
@@ -154,8 +107,6 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 						auto_fg, auto_bg, auto_mask := auto_cell_colors_truecolor(
 							cell[:cell_count],
 							cell_count,
-							cellW,
-							cellH,
 							config.active_quality,
 						)
 						fg, bg, mask = auto_fg, auto_bg, auto_mask
@@ -164,8 +115,6 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 							config.active_cell_color_algorithm,
 							cell[:cell_count],
 							cell_count,
-							cellW,
-							cellH,
 						)
 						fg, bg, mask = explicit_fg, explicit_bg, explicit_mask
 					}
@@ -177,8 +126,6 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 						auto_fg_index, auto_bg_index, auto_mask := auto_cell_colors_palette(
 							cell[:cell_count],
 							cell_count,
-							cellW,
-							cellH,
 							config.active_color_mode,
 							config.active_quality,
 							dither,
@@ -189,8 +136,6 @@ convertImageToTextUnicode :: proc(img: ^image.Image, mode: config.Render_Mode) -
 							config.active_cell_color_algorithm,
 							cell[:cell_count],
 							cell_count,
-							cellW,
-							cellH,
 						)
 						mask = explicit_mask
 						explicit_fg_index, explicit_bg_index := quantize_cell_palette(
