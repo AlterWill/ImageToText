@@ -14,8 +14,11 @@ Caveats:
   than the real terminal font rasterization. Braille is modelled as round,
   spaced dots (circular coverage per 2x4 dot position, idealised) instead of
   solid rectangular subpixels; actual terminal fonts vary.
-- Elapsed times include subprocess/PTY startup noise; use --jobs 1 when timing
-  comparisons matter.
+- The experimental all/unicode modes run in the Python prototype renderer. They
+  use procedural glyph coverage masks (ASCII uses Pillow's built-in font as an
+  approximation) and are not evidence of exact terminal-font output yet.
+- Elapsed times include subprocess/PTY startup noise for Odin modes and Python
+  selection/render time for prototype modes; use --jobs 1 when timing matters.
 """
 
 from __future__ import annotations
@@ -33,7 +36,10 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ansi_image
+import glyph_model as gm
 import render_harness as h
+import unicode_render as proto
 
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff"}
@@ -123,36 +129,65 @@ def run_combo(
     thumb = None
     target = None
     try:
-        result = h.run_render(
-            binary,
-            image_path,
-            render_args,
-            cols=cfg.cols,
-            rows=cfg.rows,
-            xpixel=cfg.xpixel,
-            ypixel=cfg.ypixel,
-            timeout=cfg.timeout,
-            cell_aspect=cfg.cell_aspect,
-        )
-        if result.returncode != 0:
-            raise RuntimeError(f"rc={result.returncode}: {result.stderr.strip()}")
-        parsed = h.parse_ansi(result.stdout)
-        if not parsed.rows:
-            raise RuntimeError("no parsed rows")
-        raster = h.render_raster(parsed.rows, mode)
-        if raster.size == 0:
-            raise RuntimeError("empty raster")
-        raster_h, raster_w = raster.shape[:2]
+        if mode in proto.PROTOTYPE_MODES:
+            config = proto.PrototypeConfig(
+                quality=quality,
+                color=color,
+                cols=cfg.cols,
+                rows=cfg.rows,
+                cell_aspect=cfg.cell_aspect,
+                cell_px_w=cfg.cell_px_w,
+                grayscale=cfg.grayscale,
+                error_diffusion=cfg.error_diffusion,
+                two_pass=cfg.two_pass,
+                manifest_path=str(cfg.manifest),
+            )
+            result = proto.render_image(image_path, mode, config)
+            parsed = h.parse_ansi(result.stdout)
+            if not parsed.rows:
+                raise RuntimeError("no parsed rows")
+            atlas = gm.load_atlas(config.manifest_path, config.cell_w, config.cell_h)
+            raster = ansi_image.cells_to_image(parsed.rows, atlas)
+            if raster.size == 0:
+                raise RuntimeError("empty raster")
+            raster_h, raster_w = raster.shape[:2]
+            common_raster = h.resize_raster(raster, common_w, common_h, nearest=True)
+            cols_count = result.grid_cols
+            rows_count = result.grid_rows
+            elapsed_ms = result.elapsed_ms
+        else:
+            result = h.run_render(
+                binary,
+                image_path,
+                render_args,
+                cols=cfg.cols,
+                rows=cfg.rows,
+                xpixel=cfg.xpixel,
+                ypixel=cfg.ypixel,
+                timeout=cfg.timeout,
+                cell_aspect=cfg.cell_aspect,
+            )
+            if result.returncode != 0:
+                raise RuntimeError(f"rc={result.returncode}: {result.stderr.strip()}")
+            parsed = h.parse_ansi(result.stdout)
+            if not parsed.rows:
+                raise RuntimeError("no parsed rows")
+            raster = h.render_raster(parsed.rows, mode)
+            if raster.size == 0:
+                raise RuntimeError("empty raster")
+            raster_h, raster_w = raster.shape[:2]
+            common_raster = h.reconstruct_common(
+                parsed.rows,
+                mode,
+                common_w,
+                common_h,
+                cell_aspect=cfg.cell_aspect,
+                cell_px_w=cfg.cell_px_w,
+            )
+            cols_count = len(parsed.rows[0]) if parsed.rows else 0
+            rows_count = len(parsed.rows)
+            elapsed_ms = result.elapsed_ms
 
-        # Primary comparison: reconstruct onto the shared physical common grid.
-        common_raster = h.reconstruct_common(
-            parsed.rows,
-            mode,
-            common_w,
-            common_h,
-            cell_aspect=cfg.cell_aspect,
-            cell_px_w=cfg.cell_px_w,
-        )
         if common_raster.shape[:2] != (common_h, common_w):
             raise RuntimeError(
                 f"common raster {common_raster.shape[:2]} != {(common_h, common_w)}"
@@ -166,10 +201,10 @@ def run_combo(
 
         row.update(
             {
-                "cols": len(parsed.rows[0]) if parsed.rows else 0,
-                "rows": len(parsed.rows),
+                "cols": cols_count,
+                "rows": rows_count,
                 "bytes": len(result.stdout),
-                "time_ms": f"{result.elapsed_ms:.3f}",
+                "time_ms": f"{elapsed_ms:.3f}",
                 "native_grid_w": raster_w,
                 "native_grid_h": raster_h,
             }
@@ -347,7 +382,8 @@ def main() -> int:
     parser.add_argument("--rows", type=int, default=24)
     parser.add_argument("--xpixel", type=int, default=0)
     parser.add_argument("--ypixel", type=int, default=0)
-    parser.add_argument("--modes", nargs="+", default=list(h.MODES), choices=h.MODES)
+    available_modes = list(h.MODES) + list(proto.PROTOTYPE_MODES)
+    parser.add_argument("--modes", nargs="+", default=list(h.MODES), choices=available_modes)
     parser.add_argument("--colors", nargs="+", default=list(h.COLORS), choices=h.COLORS)
     parser.add_argument(
         "--qualities", nargs="+", default=list(h.QUALITIES), choices=h.QUALITIES
@@ -358,6 +394,22 @@ def main() -> int:
     parser.add_argument("--max-images", type=int, default=None)
     parser.add_argument("--grayscale", action="store_true")
     parser.add_argument("--grey-processing", choices=("pre", "post"), default="pre")
+    parser.add_argument(
+        "--error-diffusion",
+        action="store_true",
+        help="Enable experimental cell-level error diffusion for prototype modes",
+    )
+    parser.add_argument(
+        "--two-pass",
+        action="store_true",
+        help="Enable experimental two-pass color/glyph selection for prototype modes",
+    )
+    parser.add_argument(
+        "--manifest",
+        type=Path,
+        default=gm.DEFAULT_MANIFEST,
+        help="Experimental glyph manifest for prototype all/unicode modes",
+    )
     parser.add_argument(
         "--cell-aspect",
         type=float,

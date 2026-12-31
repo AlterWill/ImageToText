@@ -1,0 +1,9048 @@
+{
+ "version": 1,
+ "description": "Experimental curated glyph manifest for the Python all/unicode renderer prototype.",
+ "default_cell": {
+  "width": 6,
+  "height": 12
+ },
+ "font": {
+  "name": "approximate-procedural",
+  "note": "Unicode shapes are geometric placeholders; ASCII uses Pillow built-in default font. Font detection/mapping is a TODO."
+ },
+ "tiers": [
+  "fastest",
+  "fast",
+  "decent",
+  "quality",
+  "highquality"
+ ],
+ "glyphs": [
+  {
+   "char": " ",
+   "codepoint": 32,
+   "name": "quadrant block mask 0x0",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 0
+   }
+  },
+  {
+   "char": "▘",
+   "codepoint": 9624,
+   "name": "quadrant block mask 0x1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 1
+   }
+  },
+  {
+   "char": "▝",
+   "codepoint": 9629,
+   "name": "quadrant block mask 0x2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 2
+   }
+  },
+  {
+   "char": "▀",
+   "codepoint": 9600,
+   "name": "quadrant block mask 0x3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 3
+   }
+  },
+  {
+   "char": "▖",
+   "codepoint": 9622,
+   "name": "quadrant block mask 0x4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 4
+   }
+  },
+  {
+   "char": "▌",
+   "codepoint": 9612,
+   "name": "quadrant block mask 0x5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 5
+   }
+  },
+  {
+   "char": "▞",
+   "codepoint": 9630,
+   "name": "quadrant block mask 0x6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 6
+   }
+  },
+  {
+   "char": "▛",
+   "codepoint": 9627,
+   "name": "quadrant block mask 0x7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 7
+   }
+  },
+  {
+   "char": "▗",
+   "codepoint": 9623,
+   "name": "quadrant block mask 0x8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 8
+   }
+  },
+  {
+   "char": "▚",
+   "codepoint": 9626,
+   "name": "quadrant block mask 0x9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 9
+   }
+  },
+  {
+   "char": "▐",
+   "codepoint": 9616,
+   "name": "quadrant block mask 0xA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 10
+   }
+  },
+  {
+   "char": "▜",
+   "codepoint": 9628,
+   "name": "quadrant block mask 0xB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 11
+   }
+  },
+  {
+   "char": "▄",
+   "codepoint": 9604,
+   "name": "quadrant block mask 0xC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 12
+   }
+  },
+  {
+   "char": "▙",
+   "codepoint": 9625,
+   "name": "quadrant block mask 0xD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 13
+   }
+  },
+  {
+   "char": "▟",
+   "codepoint": 9631,
+   "name": "quadrant block mask 0xE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 14
+   }
+  },
+  {
+   "char": "█",
+   "codepoint": 9608,
+   "name": "quadrant block mask 0xF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 2,
+    "mask": 15
+   }
+  },
+  {
+   "char": "🬀",
+   "codepoint": 129792,
+   "name": "sextant block mask 0x1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 1
+   }
+  },
+  {
+   "char": "🬁",
+   "codepoint": 129793,
+   "name": "sextant block mask 0x2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 2
+   }
+  },
+  {
+   "char": "🬂",
+   "codepoint": 129794,
+   "name": "sextant block mask 0x3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 3
+   }
+  },
+  {
+   "char": "🬃",
+   "codepoint": 129795,
+   "name": "sextant block mask 0x4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 4
+   }
+  },
+  {
+   "char": "🬄",
+   "codepoint": 129796,
+   "name": "sextant block mask 0x5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 5
+   }
+  },
+  {
+   "char": "🬅",
+   "codepoint": 129797,
+   "name": "sextant block mask 0x6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 6
+   }
+  },
+  {
+   "char": "🬆",
+   "codepoint": 129798,
+   "name": "sextant block mask 0x7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 7
+   }
+  },
+  {
+   "char": "🬇",
+   "codepoint": 129799,
+   "name": "sextant block mask 0x8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 8
+   }
+  },
+  {
+   "char": "🬈",
+   "codepoint": 129800,
+   "name": "sextant block mask 0x9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 9
+   }
+  },
+  {
+   "char": "🬉",
+   "codepoint": 129801,
+   "name": "sextant block mask 0xA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 10
+   }
+  },
+  {
+   "char": "🬊",
+   "codepoint": 129802,
+   "name": "sextant block mask 0xB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 11
+   }
+  },
+  {
+   "char": "🬋",
+   "codepoint": 129803,
+   "name": "sextant block mask 0xC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 12
+   }
+  },
+  {
+   "char": "🬌",
+   "codepoint": 129804,
+   "name": "sextant block mask 0xD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 13
+   }
+  },
+  {
+   "char": "🬍",
+   "codepoint": 129805,
+   "name": "sextant block mask 0xE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 14
+   }
+  },
+  {
+   "char": "🬎",
+   "codepoint": 129806,
+   "name": "sextant block mask 0xF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 15
+   }
+  },
+  {
+   "char": "🬏",
+   "codepoint": 129807,
+   "name": "sextant block mask 0x10",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 16
+   }
+  },
+  {
+   "char": "🬐",
+   "codepoint": 129808,
+   "name": "sextant block mask 0x11",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 17
+   }
+  },
+  {
+   "char": "🬑",
+   "codepoint": 129809,
+   "name": "sextant block mask 0x12",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 18
+   }
+  },
+  {
+   "char": "🬒",
+   "codepoint": 129810,
+   "name": "sextant block mask 0x13",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 19
+   }
+  },
+  {
+   "char": "🬓",
+   "codepoint": 129811,
+   "name": "sextant block mask 0x14",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 20
+   }
+  },
+  {
+   "char": "🬔",
+   "codepoint": 129812,
+   "name": "sextant block mask 0x16",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 22
+   }
+  },
+  {
+   "char": "🬕",
+   "codepoint": 129813,
+   "name": "sextant block mask 0x17",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 23
+   }
+  },
+  {
+   "char": "🬖",
+   "codepoint": 129814,
+   "name": "sextant block mask 0x18",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 24
+   }
+  },
+  {
+   "char": "🬗",
+   "codepoint": 129815,
+   "name": "sextant block mask 0x19",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 25
+   }
+  },
+  {
+   "char": "🬘",
+   "codepoint": 129816,
+   "name": "sextant block mask 0x1A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 26
+   }
+  },
+  {
+   "char": "🬙",
+   "codepoint": 129817,
+   "name": "sextant block mask 0x1B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 27
+   }
+  },
+  {
+   "char": "🬚",
+   "codepoint": 129818,
+   "name": "sextant block mask 0x1C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 28
+   }
+  },
+  {
+   "char": "🬛",
+   "codepoint": 129819,
+   "name": "sextant block mask 0x1D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 29
+   }
+  },
+  {
+   "char": "🬜",
+   "codepoint": 129820,
+   "name": "sextant block mask 0x1E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 30
+   }
+  },
+  {
+   "char": "🬝",
+   "codepoint": 129821,
+   "name": "sextant block mask 0x1F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 31
+   }
+  },
+  {
+   "char": "🬞",
+   "codepoint": 129822,
+   "name": "sextant block mask 0x20",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 32
+   }
+  },
+  {
+   "char": "🬟",
+   "codepoint": 129823,
+   "name": "sextant block mask 0x21",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 33
+   }
+  },
+  {
+   "char": "🬠",
+   "codepoint": 129824,
+   "name": "sextant block mask 0x22",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 34
+   }
+  },
+  {
+   "char": "🬡",
+   "codepoint": 129825,
+   "name": "sextant block mask 0x23",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 35
+   }
+  },
+  {
+   "char": "🬢",
+   "codepoint": 129826,
+   "name": "sextant block mask 0x24",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 36
+   }
+  },
+  {
+   "char": "🬣",
+   "codepoint": 129827,
+   "name": "sextant block mask 0x25",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 37
+   }
+  },
+  {
+   "char": "🬤",
+   "codepoint": 129828,
+   "name": "sextant block mask 0x26",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 38
+   }
+  },
+  {
+   "char": "🬥",
+   "codepoint": 129829,
+   "name": "sextant block mask 0x27",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 39
+   }
+  },
+  {
+   "char": "🬦",
+   "codepoint": 129830,
+   "name": "sextant block mask 0x28",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 40
+   }
+  },
+  {
+   "char": "🬧",
+   "codepoint": 129831,
+   "name": "sextant block mask 0x29",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 41
+   }
+  },
+  {
+   "char": "🬨",
+   "codepoint": 129832,
+   "name": "sextant block mask 0x2B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 43
+   }
+  },
+  {
+   "char": "🬩",
+   "codepoint": 129833,
+   "name": "sextant block mask 0x2C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 44
+   }
+  },
+  {
+   "char": "🬪",
+   "codepoint": 129834,
+   "name": "sextant block mask 0x2D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 45
+   }
+  },
+  {
+   "char": "🬫",
+   "codepoint": 129835,
+   "name": "sextant block mask 0x2E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 46
+   }
+  },
+  {
+   "char": "🬬",
+   "codepoint": 129836,
+   "name": "sextant block mask 0x2F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 47
+   }
+  },
+  {
+   "char": "🬭",
+   "codepoint": 129837,
+   "name": "sextant block mask 0x30",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 48
+   }
+  },
+  {
+   "char": "🬮",
+   "codepoint": 129838,
+   "name": "sextant block mask 0x31",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 49
+   }
+  },
+  {
+   "char": "🬯",
+   "codepoint": 129839,
+   "name": "sextant block mask 0x32",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 50
+   }
+  },
+  {
+   "char": "🬰",
+   "codepoint": 129840,
+   "name": "sextant block mask 0x33",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 51
+   }
+  },
+  {
+   "char": "🬱",
+   "codepoint": 129841,
+   "name": "sextant block mask 0x34",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 52
+   }
+  },
+  {
+   "char": "🬲",
+   "codepoint": 129842,
+   "name": "sextant block mask 0x35",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 53
+   }
+  },
+  {
+   "char": "🬳",
+   "codepoint": 129843,
+   "name": "sextant block mask 0x36",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 54
+   }
+  },
+  {
+   "char": "🬴",
+   "codepoint": 129844,
+   "name": "sextant block mask 0x37",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 55
+   }
+  },
+  {
+   "char": "🬵",
+   "codepoint": 129845,
+   "name": "sextant block mask 0x38",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 56
+   }
+  },
+  {
+   "char": "🬶",
+   "codepoint": 129846,
+   "name": "sextant block mask 0x39",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 57
+   }
+  },
+  {
+   "char": "🬷",
+   "codepoint": 129847,
+   "name": "sextant block mask 0x3A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 58
+   }
+  },
+  {
+   "char": "🬸",
+   "codepoint": 129848,
+   "name": "sextant block mask 0x3B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 59
+   }
+  },
+  {
+   "char": "🬹",
+   "codepoint": 129849,
+   "name": "sextant block mask 0x3C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 60
+   }
+  },
+  {
+   "char": "🬺",
+   "codepoint": 129850,
+   "name": "sextant block mask 0x3D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 61
+   }
+  },
+  {
+   "char": "🬻",
+   "codepoint": 129851,
+   "name": "sextant block mask 0x3E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 3,
+    "mask": 62
+   }
+  },
+  {
+   "char": "𜺨",
+   "codepoint": 118440,
+   "name": "octant block mask 0x1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 1
+   }
+  },
+  {
+   "char": "𜺫",
+   "codepoint": 118443,
+   "name": "octant block mask 0x2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 2
+   }
+  },
+  {
+   "char": "🮂",
+   "codepoint": 129922,
+   "name": "octant block mask 0x3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 3
+   }
+  },
+  {
+   "char": "𜴀",
+   "codepoint": 118016,
+   "name": "octant block mask 0x4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 4
+   }
+  },
+  {
+   "char": "𜴁",
+   "codepoint": 118017,
+   "name": "octant block mask 0x6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 6
+   }
+  },
+  {
+   "char": "𜴂",
+   "codepoint": 118018,
+   "name": "octant block mask 0x7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 7
+   }
+  },
+  {
+   "char": "𜴃",
+   "codepoint": 118019,
+   "name": "octant block mask 0x8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 8
+   }
+  },
+  {
+   "char": "𜴄",
+   "codepoint": 118020,
+   "name": "octant block mask 0x9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 9
+   }
+  },
+  {
+   "char": "𜴅",
+   "codepoint": 118021,
+   "name": "octant block mask 0xB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 11
+   }
+  },
+  {
+   "char": "𜴆",
+   "codepoint": 118022,
+   "name": "octant block mask 0xC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 12
+   }
+  },
+  {
+   "char": "𜴇",
+   "codepoint": 118023,
+   "name": "octant block mask 0xD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 13
+   }
+  },
+  {
+   "char": "𜴈",
+   "codepoint": 118024,
+   "name": "octant block mask 0xE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 14
+   }
+  },
+  {
+   "char": "𜴉",
+   "codepoint": 118025,
+   "name": "octant block mask 0x10",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 16
+   }
+  },
+  {
+   "char": "𜴊",
+   "codepoint": 118026,
+   "name": "octant block mask 0x11",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 17
+   }
+  },
+  {
+   "char": "𜴋",
+   "codepoint": 118027,
+   "name": "octant block mask 0x12",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 18
+   }
+  },
+  {
+   "char": "𜴌",
+   "codepoint": 118028,
+   "name": "octant block mask 0x13",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 19
+   }
+  },
+  {
+   "char": "🯦",
+   "codepoint": 130022,
+   "name": "octant block mask 0x14",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 20
+   }
+  },
+  {
+   "char": "𜴍",
+   "codepoint": 118029,
+   "name": "octant block mask 0x15",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 21
+   }
+  },
+  {
+   "char": "𜴎",
+   "codepoint": 118030,
+   "name": "octant block mask 0x16",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 22
+   }
+  },
+  {
+   "char": "𜴏",
+   "codepoint": 118031,
+   "name": "octant block mask 0x17",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 23
+   }
+  },
+  {
+   "char": "𜴐",
+   "codepoint": 118032,
+   "name": "octant block mask 0x18",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 24
+   }
+  },
+  {
+   "char": "𜴑",
+   "codepoint": 118033,
+   "name": "octant block mask 0x19",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 25
+   }
+  },
+  {
+   "char": "𜴒",
+   "codepoint": 118034,
+   "name": "octant block mask 0x1A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 26
+   }
+  },
+  {
+   "char": "𜴓",
+   "codepoint": 118035,
+   "name": "octant block mask 0x1B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 27
+   }
+  },
+  {
+   "char": "𜴔",
+   "codepoint": 118036,
+   "name": "octant block mask 0x1C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 28
+   }
+  },
+  {
+   "char": "𜴕",
+   "codepoint": 118037,
+   "name": "octant block mask 0x1D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 29
+   }
+  },
+  {
+   "char": "𜴖",
+   "codepoint": 118038,
+   "name": "octant block mask 0x1E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 30
+   }
+  },
+  {
+   "char": "𜴗",
+   "codepoint": 118039,
+   "name": "octant block mask 0x1F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 31
+   }
+  },
+  {
+   "char": "𜴘",
+   "codepoint": 118040,
+   "name": "octant block mask 0x20",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 32
+   }
+  },
+  {
+   "char": "𜴙",
+   "codepoint": 118041,
+   "name": "octant block mask 0x21",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 33
+   }
+  },
+  {
+   "char": "𜴚",
+   "codepoint": 118042,
+   "name": "octant block mask 0x22",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 34
+   }
+  },
+  {
+   "char": "𜴛",
+   "codepoint": 118043,
+   "name": "octant block mask 0x23",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 35
+   }
+  },
+  {
+   "char": "𜴜",
+   "codepoint": 118044,
+   "name": "octant block mask 0x24",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 36
+   }
+  },
+  {
+   "char": "𜴝",
+   "codepoint": 118045,
+   "name": "octant block mask 0x25",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 37
+   }
+  },
+  {
+   "char": "𜴞",
+   "codepoint": 118046,
+   "name": "octant block mask 0x26",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 38
+   }
+  },
+  {
+   "char": "𜴟",
+   "codepoint": 118047,
+   "name": "octant block mask 0x27",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 39
+   }
+  },
+  {
+   "char": "🯧",
+   "codepoint": 130023,
+   "name": "octant block mask 0x28",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 40
+   }
+  },
+  {
+   "char": "𜴠",
+   "codepoint": 118048,
+   "name": "octant block mask 0x29",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 41
+   }
+  },
+  {
+   "char": "𜴡",
+   "codepoint": 118049,
+   "name": "octant block mask 0x2A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 42
+   }
+  },
+  {
+   "char": "𜴢",
+   "codepoint": 118050,
+   "name": "octant block mask 0x2B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 43
+   }
+  },
+  {
+   "char": "𜴣",
+   "codepoint": 118051,
+   "name": "octant block mask 0x2C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 44
+   }
+  },
+  {
+   "char": "𜴤",
+   "codepoint": 118052,
+   "name": "octant block mask 0x2D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 45
+   }
+  },
+  {
+   "char": "𜴥",
+   "codepoint": 118053,
+   "name": "octant block mask 0x2E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 46
+   }
+  },
+  {
+   "char": "𜴦",
+   "codepoint": 118054,
+   "name": "octant block mask 0x2F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 47
+   }
+  },
+  {
+   "char": "𜴧",
+   "codepoint": 118055,
+   "name": "octant block mask 0x30",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 48
+   }
+  },
+  {
+   "char": "𜴨",
+   "codepoint": 118056,
+   "name": "octant block mask 0x31",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 49
+   }
+  },
+  {
+   "char": "𜴩",
+   "codepoint": 118057,
+   "name": "octant block mask 0x32",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 50
+   }
+  },
+  {
+   "char": "𜴪",
+   "codepoint": 118058,
+   "name": "octant block mask 0x33",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 51
+   }
+  },
+  {
+   "char": "𜴫",
+   "codepoint": 118059,
+   "name": "octant block mask 0x34",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 52
+   }
+  },
+  {
+   "char": "𜴬",
+   "codepoint": 118060,
+   "name": "octant block mask 0x35",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 53
+   }
+  },
+  {
+   "char": "𜴭",
+   "codepoint": 118061,
+   "name": "octant block mask 0x36",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 54
+   }
+  },
+  {
+   "char": "𜴮",
+   "codepoint": 118062,
+   "name": "octant block mask 0x37",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 55
+   }
+  },
+  {
+   "char": "𜴯",
+   "codepoint": 118063,
+   "name": "octant block mask 0x38",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 56
+   }
+  },
+  {
+   "char": "𜴰",
+   "codepoint": 118064,
+   "name": "octant block mask 0x39",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 57
+   }
+  },
+  {
+   "char": "𜴱",
+   "codepoint": 118065,
+   "name": "octant block mask 0x3A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 58
+   }
+  },
+  {
+   "char": "𜴲",
+   "codepoint": 118066,
+   "name": "octant block mask 0x3B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 59
+   }
+  },
+  {
+   "char": "𜴳",
+   "codepoint": 118067,
+   "name": "octant block mask 0x3C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 60
+   }
+  },
+  {
+   "char": "𜴴",
+   "codepoint": 118068,
+   "name": "octant block mask 0x3D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 61
+   }
+  },
+  {
+   "char": "𜴵",
+   "codepoint": 118069,
+   "name": "octant block mask 0x3E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 62
+   }
+  },
+  {
+   "char": "🮅",
+   "codepoint": 129925,
+   "name": "octant block mask 0x3F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 63
+   }
+  },
+  {
+   "char": "𜺣",
+   "codepoint": 118435,
+   "name": "octant block mask 0x40",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 64
+   }
+  },
+  {
+   "char": "𜴶",
+   "codepoint": 118070,
+   "name": "octant block mask 0x41",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 65
+   }
+  },
+  {
+   "char": "𜴷",
+   "codepoint": 118071,
+   "name": "octant block mask 0x42",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 66
+   }
+  },
+  {
+   "char": "𜴸",
+   "codepoint": 118072,
+   "name": "octant block mask 0x43",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 67
+   }
+  },
+  {
+   "char": "𜴹",
+   "codepoint": 118073,
+   "name": "octant block mask 0x44",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 68
+   }
+  },
+  {
+   "char": "𜴺",
+   "codepoint": 118074,
+   "name": "octant block mask 0x45",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 69
+   }
+  },
+  {
+   "char": "𜴻",
+   "codepoint": 118075,
+   "name": "octant block mask 0x46",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 70
+   }
+  },
+  {
+   "char": "𜴼",
+   "codepoint": 118076,
+   "name": "octant block mask 0x47",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 71
+   }
+  },
+  {
+   "char": "𜴽",
+   "codepoint": 118077,
+   "name": "octant block mask 0x48",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 72
+   }
+  },
+  {
+   "char": "𜴾",
+   "codepoint": 118078,
+   "name": "octant block mask 0x49",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 73
+   }
+  },
+  {
+   "char": "𜴿",
+   "codepoint": 118079,
+   "name": "octant block mask 0x4A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 74
+   }
+  },
+  {
+   "char": "𜵀",
+   "codepoint": 118080,
+   "name": "octant block mask 0x4B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 75
+   }
+  },
+  {
+   "char": "𜵁",
+   "codepoint": 118081,
+   "name": "octant block mask 0x4C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 76
+   }
+  },
+  {
+   "char": "𜵂",
+   "codepoint": 118082,
+   "name": "octant block mask 0x4D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 77
+   }
+  },
+  {
+   "char": "𜵃",
+   "codepoint": 118083,
+   "name": "octant block mask 0x4E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 78
+   }
+  },
+  {
+   "char": "𜵄",
+   "codepoint": 118084,
+   "name": "octant block mask 0x4F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 79
+   }
+  },
+  {
+   "char": "𜵅",
+   "codepoint": 118085,
+   "name": "octant block mask 0x51",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 81
+   }
+  },
+  {
+   "char": "𜵆",
+   "codepoint": 118086,
+   "name": "octant block mask 0x52",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 82
+   }
+  },
+  {
+   "char": "𜵇",
+   "codepoint": 118087,
+   "name": "octant block mask 0x53",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 83
+   }
+  },
+  {
+   "char": "𜵈",
+   "codepoint": 118088,
+   "name": "octant block mask 0x54",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 84
+   }
+  },
+  {
+   "char": "𜵉",
+   "codepoint": 118089,
+   "name": "octant block mask 0x56",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 86
+   }
+  },
+  {
+   "char": "𜵊",
+   "codepoint": 118090,
+   "name": "octant block mask 0x57",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 87
+   }
+  },
+  {
+   "char": "𜵋",
+   "codepoint": 118091,
+   "name": "octant block mask 0x58",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 88
+   }
+  },
+  {
+   "char": "𜵌",
+   "codepoint": 118092,
+   "name": "octant block mask 0x59",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 89
+   }
+  },
+  {
+   "char": "𜵍",
+   "codepoint": 118093,
+   "name": "octant block mask 0x5B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 91
+   }
+  },
+  {
+   "char": "𜵎",
+   "codepoint": 118094,
+   "name": "octant block mask 0x5C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 92
+   }
+  },
+  {
+   "char": "𜵏",
+   "codepoint": 118095,
+   "name": "octant block mask 0x5D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 93
+   }
+  },
+  {
+   "char": "𜵐",
+   "codepoint": 118096,
+   "name": "octant block mask 0x5E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 94
+   }
+  },
+  {
+   "char": "𜵑",
+   "codepoint": 118097,
+   "name": "octant block mask 0x60",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 96
+   }
+  },
+  {
+   "char": "𜵒",
+   "codepoint": 118098,
+   "name": "octant block mask 0x61",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 97
+   }
+  },
+  {
+   "char": "𜵓",
+   "codepoint": 118099,
+   "name": "octant block mask 0x62",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 98
+   }
+  },
+  {
+   "char": "𜵔",
+   "codepoint": 118100,
+   "name": "octant block mask 0x63",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 99
+   }
+  },
+  {
+   "char": "𜵕",
+   "codepoint": 118101,
+   "name": "octant block mask 0x64",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 100
+   }
+  },
+  {
+   "char": "𜵖",
+   "codepoint": 118102,
+   "name": "octant block mask 0x65",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 101
+   }
+  },
+  {
+   "char": "𜵗",
+   "codepoint": 118103,
+   "name": "octant block mask 0x66",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 102
+   }
+  },
+  {
+   "char": "𜵘",
+   "codepoint": 118104,
+   "name": "octant block mask 0x67",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 103
+   }
+  },
+  {
+   "char": "𜵙",
+   "codepoint": 118105,
+   "name": "octant block mask 0x68",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 104
+   }
+  },
+  {
+   "char": "𜵚",
+   "codepoint": 118106,
+   "name": "octant block mask 0x69",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 105
+   }
+  },
+  {
+   "char": "𜵛",
+   "codepoint": 118107,
+   "name": "octant block mask 0x6A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 106
+   }
+  },
+  {
+   "char": "𜵜",
+   "codepoint": 118108,
+   "name": "octant block mask 0x6B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 107
+   }
+  },
+  {
+   "char": "𜵝",
+   "codepoint": 118109,
+   "name": "octant block mask 0x6C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 108
+   }
+  },
+  {
+   "char": "𜵞",
+   "codepoint": 118110,
+   "name": "octant block mask 0x6D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 109
+   }
+  },
+  {
+   "char": "𜵟",
+   "codepoint": 118111,
+   "name": "octant block mask 0x6E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 110
+   }
+  },
+  {
+   "char": "𜵠",
+   "codepoint": 118112,
+   "name": "octant block mask 0x6F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 111
+   }
+  },
+  {
+   "char": "𜵡",
+   "codepoint": 118113,
+   "name": "octant block mask 0x70",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 112
+   }
+  },
+  {
+   "char": "𜵢",
+   "codepoint": 118114,
+   "name": "octant block mask 0x71",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 113
+   }
+  },
+  {
+   "char": "𜵣",
+   "codepoint": 118115,
+   "name": "octant block mask 0x72",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 114
+   }
+  },
+  {
+   "char": "𜵤",
+   "codepoint": 118116,
+   "name": "octant block mask 0x73",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 115
+   }
+  },
+  {
+   "char": "𜵥",
+   "codepoint": 118117,
+   "name": "octant block mask 0x74",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 116
+   }
+  },
+  {
+   "char": "𜵦",
+   "codepoint": 118118,
+   "name": "octant block mask 0x75",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 117
+   }
+  },
+  {
+   "char": "𜵧",
+   "codepoint": 118119,
+   "name": "octant block mask 0x76",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 118
+   }
+  },
+  {
+   "char": "𜵨",
+   "codepoint": 118120,
+   "name": "octant block mask 0x77",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 119
+   }
+  },
+  {
+   "char": "𜵩",
+   "codepoint": 118121,
+   "name": "octant block mask 0x78",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 120
+   }
+  },
+  {
+   "char": "𜵪",
+   "codepoint": 118122,
+   "name": "octant block mask 0x79",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 121
+   }
+  },
+  {
+   "char": "𜵫",
+   "codepoint": 118123,
+   "name": "octant block mask 0x7A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 122
+   }
+  },
+  {
+   "char": "𜵬",
+   "codepoint": 118124,
+   "name": "octant block mask 0x7B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 123
+   }
+  },
+  {
+   "char": "𜵭",
+   "codepoint": 118125,
+   "name": "octant block mask 0x7C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 124
+   }
+  },
+  {
+   "char": "𜵮",
+   "codepoint": 118126,
+   "name": "octant block mask 0x7D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 125
+   }
+  },
+  {
+   "char": "𜵯",
+   "codepoint": 118127,
+   "name": "octant block mask 0x7E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 126
+   }
+  },
+  {
+   "char": "𜵰",
+   "codepoint": 118128,
+   "name": "octant block mask 0x7F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 127
+   }
+  },
+  {
+   "char": "𜺠",
+   "codepoint": 118432,
+   "name": "octant block mask 0x80",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 128
+   }
+  },
+  {
+   "char": "𜵱",
+   "codepoint": 118129,
+   "name": "octant block mask 0x81",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 129
+   }
+  },
+  {
+   "char": "𜵲",
+   "codepoint": 118130,
+   "name": "octant block mask 0x82",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 130
+   }
+  },
+  {
+   "char": "𜵳",
+   "codepoint": 118131,
+   "name": "octant block mask 0x83",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 131
+   }
+  },
+  {
+   "char": "𜵴",
+   "codepoint": 118132,
+   "name": "octant block mask 0x84",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 132
+   }
+  },
+  {
+   "char": "𜵵",
+   "codepoint": 118133,
+   "name": "octant block mask 0x85",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 133
+   }
+  },
+  {
+   "char": "𜵶",
+   "codepoint": 118134,
+   "name": "octant block mask 0x86",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 134
+   }
+  },
+  {
+   "char": "𜵷",
+   "codepoint": 118135,
+   "name": "octant block mask 0x87",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 135
+   }
+  },
+  {
+   "char": "𜵸",
+   "codepoint": 118136,
+   "name": "octant block mask 0x88",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 136
+   }
+  },
+  {
+   "char": "𜵹",
+   "codepoint": 118137,
+   "name": "octant block mask 0x89",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 137
+   }
+  },
+  {
+   "char": "𜵺",
+   "codepoint": 118138,
+   "name": "octant block mask 0x8A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 138
+   }
+  },
+  {
+   "char": "𜵻",
+   "codepoint": 118139,
+   "name": "octant block mask 0x8B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 139
+   }
+  },
+  {
+   "char": "𜵼",
+   "codepoint": 118140,
+   "name": "octant block mask 0x8C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 140
+   }
+  },
+  {
+   "char": "𜵽",
+   "codepoint": 118141,
+   "name": "octant block mask 0x8D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 141
+   }
+  },
+  {
+   "char": "𜵾",
+   "codepoint": 118142,
+   "name": "octant block mask 0x8E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 142
+   }
+  },
+  {
+   "char": "𜵿",
+   "codepoint": 118143,
+   "name": "octant block mask 0x8F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 143
+   }
+  },
+  {
+   "char": "𜶀",
+   "codepoint": 118144,
+   "name": "octant block mask 0x90",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 144
+   }
+  },
+  {
+   "char": "𜶁",
+   "codepoint": 118145,
+   "name": "octant block mask 0x91",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 145
+   }
+  },
+  {
+   "char": "𜶂",
+   "codepoint": 118146,
+   "name": "octant block mask 0x92",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 146
+   }
+  },
+  {
+   "char": "𜶃",
+   "codepoint": 118147,
+   "name": "octant block mask 0x93",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 147
+   }
+  },
+  {
+   "char": "𜶄",
+   "codepoint": 118148,
+   "name": "octant block mask 0x94",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 148
+   }
+  },
+  {
+   "char": "𜶅",
+   "codepoint": 118149,
+   "name": "octant block mask 0x95",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 149
+   }
+  },
+  {
+   "char": "𜶆",
+   "codepoint": 118150,
+   "name": "octant block mask 0x96",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 150
+   }
+  },
+  {
+   "char": "𜶇",
+   "codepoint": 118151,
+   "name": "octant block mask 0x97",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 151
+   }
+  },
+  {
+   "char": "𜶈",
+   "codepoint": 118152,
+   "name": "octant block mask 0x98",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 152
+   }
+  },
+  {
+   "char": "𜶉",
+   "codepoint": 118153,
+   "name": "octant block mask 0x99",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 153
+   }
+  },
+  {
+   "char": "𜶊",
+   "codepoint": 118154,
+   "name": "octant block mask 0x9A",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 154
+   }
+  },
+  {
+   "char": "𜶋",
+   "codepoint": 118155,
+   "name": "octant block mask 0x9B",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 155
+   }
+  },
+  {
+   "char": "𜶌",
+   "codepoint": 118156,
+   "name": "octant block mask 0x9C",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 156
+   }
+  },
+  {
+   "char": "𜶍",
+   "codepoint": 118157,
+   "name": "octant block mask 0x9D",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 157
+   }
+  },
+  {
+   "char": "𜶎",
+   "codepoint": 118158,
+   "name": "octant block mask 0x9E",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 158
+   }
+  },
+  {
+   "char": "𜶏",
+   "codepoint": 118159,
+   "name": "octant block mask 0x9F",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 159
+   }
+  },
+  {
+   "char": "𜶐",
+   "codepoint": 118160,
+   "name": "octant block mask 0xA1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 161
+   }
+  },
+  {
+   "char": "𜶑",
+   "codepoint": 118161,
+   "name": "octant block mask 0xA2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 162
+   }
+  },
+  {
+   "char": "𜶒",
+   "codepoint": 118162,
+   "name": "octant block mask 0xA3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 163
+   }
+  },
+  {
+   "char": "𜶓",
+   "codepoint": 118163,
+   "name": "octant block mask 0xA4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 164
+   }
+  },
+  {
+   "char": "𜶔",
+   "codepoint": 118164,
+   "name": "octant block mask 0xA6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 166
+   }
+  },
+  {
+   "char": "𜶕",
+   "codepoint": 118165,
+   "name": "octant block mask 0xA7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 167
+   }
+  },
+  {
+   "char": "𜶖",
+   "codepoint": 118166,
+   "name": "octant block mask 0xA8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 168
+   }
+  },
+  {
+   "char": "𜶗",
+   "codepoint": 118167,
+   "name": "octant block mask 0xA9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 169
+   }
+  },
+  {
+   "char": "𜶘",
+   "codepoint": 118168,
+   "name": "octant block mask 0xAB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 171
+   }
+  },
+  {
+   "char": "𜶙",
+   "codepoint": 118169,
+   "name": "octant block mask 0xAC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 172
+   }
+  },
+  {
+   "char": "𜶚",
+   "codepoint": 118170,
+   "name": "octant block mask 0xAD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 173
+   }
+  },
+  {
+   "char": "𜶛",
+   "codepoint": 118171,
+   "name": "octant block mask 0xAE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 174
+   }
+  },
+  {
+   "char": "𜶜",
+   "codepoint": 118172,
+   "name": "octant block mask 0xB0",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 176
+   }
+  },
+  {
+   "char": "𜶝",
+   "codepoint": 118173,
+   "name": "octant block mask 0xB1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 177
+   }
+  },
+  {
+   "char": "𜶞",
+   "codepoint": 118174,
+   "name": "octant block mask 0xB2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 178
+   }
+  },
+  {
+   "char": "𜶟",
+   "codepoint": 118175,
+   "name": "octant block mask 0xB3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 179
+   }
+  },
+  {
+   "char": "𜶠",
+   "codepoint": 118176,
+   "name": "octant block mask 0xB4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 180
+   }
+  },
+  {
+   "char": "𜶡",
+   "codepoint": 118177,
+   "name": "octant block mask 0xB5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 181
+   }
+  },
+  {
+   "char": "𜶢",
+   "codepoint": 118178,
+   "name": "octant block mask 0xB6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 182
+   }
+  },
+  {
+   "char": "𜶣",
+   "codepoint": 118179,
+   "name": "octant block mask 0xB7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 183
+   }
+  },
+  {
+   "char": "𜶤",
+   "codepoint": 118180,
+   "name": "octant block mask 0xB8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 184
+   }
+  },
+  {
+   "char": "𜶥",
+   "codepoint": 118181,
+   "name": "octant block mask 0xB9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 185
+   }
+  },
+  {
+   "char": "𜶦",
+   "codepoint": 118182,
+   "name": "octant block mask 0xBA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 186
+   }
+  },
+  {
+   "char": "𜶧",
+   "codepoint": 118183,
+   "name": "octant block mask 0xBB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 187
+   }
+  },
+  {
+   "char": "𜶨",
+   "codepoint": 118184,
+   "name": "octant block mask 0xBC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 188
+   }
+  },
+  {
+   "char": "𜶩",
+   "codepoint": 118185,
+   "name": "octant block mask 0xBD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 189
+   }
+  },
+  {
+   "char": "𜶪",
+   "codepoint": 118186,
+   "name": "octant block mask 0xBE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 190
+   }
+  },
+  {
+   "char": "𜶫",
+   "codepoint": 118187,
+   "name": "octant block mask 0xBF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 191
+   }
+  },
+  {
+   "char": "▂",
+   "codepoint": 9602,
+   "name": "octant block mask 0xC0",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 192
+   }
+  },
+  {
+   "char": "𜶬",
+   "codepoint": 118188,
+   "name": "octant block mask 0xC1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 193
+   }
+  },
+  {
+   "char": "𜶭",
+   "codepoint": 118189,
+   "name": "octant block mask 0xC2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 194
+   }
+  },
+  {
+   "char": "𜶮",
+   "codepoint": 118190,
+   "name": "octant block mask 0xC3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 195
+   }
+  },
+  {
+   "char": "𜶯",
+   "codepoint": 118191,
+   "name": "octant block mask 0xC4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 196
+   }
+  },
+  {
+   "char": "𜶰",
+   "codepoint": 118192,
+   "name": "octant block mask 0xC5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 197
+   }
+  },
+  {
+   "char": "𜶱",
+   "codepoint": 118193,
+   "name": "octant block mask 0xC6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 198
+   }
+  },
+  {
+   "char": "𜶲",
+   "codepoint": 118194,
+   "name": "octant block mask 0xC7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 199
+   }
+  },
+  {
+   "char": "𜶳",
+   "codepoint": 118195,
+   "name": "octant block mask 0xC8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 200
+   }
+  },
+  {
+   "char": "𜶴",
+   "codepoint": 118196,
+   "name": "octant block mask 0xC9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 201
+   }
+  },
+  {
+   "char": "𜶵",
+   "codepoint": 118197,
+   "name": "octant block mask 0xCA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 202
+   }
+  },
+  {
+   "char": "𜶶",
+   "codepoint": 118198,
+   "name": "octant block mask 0xCB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 203
+   }
+  },
+  {
+   "char": "𜶷",
+   "codepoint": 118199,
+   "name": "octant block mask 0xCC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 204
+   }
+  },
+  {
+   "char": "𜶸",
+   "codepoint": 118200,
+   "name": "octant block mask 0xCD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 205
+   }
+  },
+  {
+   "char": "𜶹",
+   "codepoint": 118201,
+   "name": "octant block mask 0xCE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 206
+   }
+  },
+  {
+   "char": "𜶺",
+   "codepoint": 118202,
+   "name": "octant block mask 0xCF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 207
+   }
+  },
+  {
+   "char": "𜶻",
+   "codepoint": 118203,
+   "name": "octant block mask 0xD0",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 208
+   }
+  },
+  {
+   "char": "𜶼",
+   "codepoint": 118204,
+   "name": "octant block mask 0xD1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 209
+   }
+  },
+  {
+   "char": "𜶽",
+   "codepoint": 118205,
+   "name": "octant block mask 0xD2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 210
+   }
+  },
+  {
+   "char": "𜶾",
+   "codepoint": 118206,
+   "name": "octant block mask 0xD3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 211
+   }
+  },
+  {
+   "char": "𜶿",
+   "codepoint": 118207,
+   "name": "octant block mask 0xD4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 212
+   }
+  },
+  {
+   "char": "𜷀",
+   "codepoint": 118208,
+   "name": "octant block mask 0xD5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 213
+   }
+  },
+  {
+   "char": "𜷁",
+   "codepoint": 118209,
+   "name": "octant block mask 0xD6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 214
+   }
+  },
+  {
+   "char": "𜷂",
+   "codepoint": 118210,
+   "name": "octant block mask 0xD7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 215
+   }
+  },
+  {
+   "char": "𜷃",
+   "codepoint": 118211,
+   "name": "octant block mask 0xD8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 216
+   }
+  },
+  {
+   "char": "𜷄",
+   "codepoint": 118212,
+   "name": "octant block mask 0xD9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 217
+   }
+  },
+  {
+   "char": "𜷅",
+   "codepoint": 118213,
+   "name": "octant block mask 0xDA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 218
+   }
+  },
+  {
+   "char": "𜷆",
+   "codepoint": 118214,
+   "name": "octant block mask 0xDB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 219
+   }
+  },
+  {
+   "char": "𜷇",
+   "codepoint": 118215,
+   "name": "octant block mask 0xDC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 220
+   }
+  },
+  {
+   "char": "𜷈",
+   "codepoint": 118216,
+   "name": "octant block mask 0xDD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 221
+   }
+  },
+  {
+   "char": "𜷉",
+   "codepoint": 118217,
+   "name": "octant block mask 0xDE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 222
+   }
+  },
+  {
+   "char": "𜷊",
+   "codepoint": 118218,
+   "name": "octant block mask 0xDF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 223
+   }
+  },
+  {
+   "char": "𜷋",
+   "codepoint": 118219,
+   "name": "octant block mask 0xE0",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 224
+   }
+  },
+  {
+   "char": "𜷌",
+   "codepoint": 118220,
+   "name": "octant block mask 0xE1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 225
+   }
+  },
+  {
+   "char": "𜷍",
+   "codepoint": 118221,
+   "name": "octant block mask 0xE2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 226
+   }
+  },
+  {
+   "char": "𜷎",
+   "codepoint": 118222,
+   "name": "octant block mask 0xE3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 227
+   }
+  },
+  {
+   "char": "𜷏",
+   "codepoint": 118223,
+   "name": "octant block mask 0xE4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 228
+   }
+  },
+  {
+   "char": "𜷐",
+   "codepoint": 118224,
+   "name": "octant block mask 0xE5",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 229
+   }
+  },
+  {
+   "char": "𜷑",
+   "codepoint": 118225,
+   "name": "octant block mask 0xE6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 230
+   }
+  },
+  {
+   "char": "𜷒",
+   "codepoint": 118226,
+   "name": "octant block mask 0xE7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 231
+   }
+  },
+  {
+   "char": "𜷓",
+   "codepoint": 118227,
+   "name": "octant block mask 0xE8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 232
+   }
+  },
+  {
+   "char": "𜷔",
+   "codepoint": 118228,
+   "name": "octant block mask 0xE9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 233
+   }
+  },
+  {
+   "char": "𜷕",
+   "codepoint": 118229,
+   "name": "octant block mask 0xEA",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 234
+   }
+  },
+  {
+   "char": "𜷖",
+   "codepoint": 118230,
+   "name": "octant block mask 0xEB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 235
+   }
+  },
+  {
+   "char": "𜷗",
+   "codepoint": 118231,
+   "name": "octant block mask 0xEC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 236
+   }
+  },
+  {
+   "char": "𜷘",
+   "codepoint": 118232,
+   "name": "octant block mask 0xED",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 237
+   }
+  },
+  {
+   "char": "𜷙",
+   "codepoint": 118233,
+   "name": "octant block mask 0xEE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 238
+   }
+  },
+  {
+   "char": "𜷚",
+   "codepoint": 118234,
+   "name": "octant block mask 0xEF",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 239
+   }
+  },
+  {
+   "char": "𜷛",
+   "codepoint": 118235,
+   "name": "octant block mask 0xF1",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 241
+   }
+  },
+  {
+   "char": "𜷜",
+   "codepoint": 118236,
+   "name": "octant block mask 0xF2",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 242
+   }
+  },
+  {
+   "char": "𜷝",
+   "codepoint": 118237,
+   "name": "octant block mask 0xF3",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 243
+   }
+  },
+  {
+   "char": "𜷞",
+   "codepoint": 118238,
+   "name": "octant block mask 0xF4",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 244
+   }
+  },
+  {
+   "char": "𜷟",
+   "codepoint": 118239,
+   "name": "octant block mask 0xF6",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 246
+   }
+  },
+  {
+   "char": "𜷠",
+   "codepoint": 118240,
+   "name": "octant block mask 0xF7",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 247
+   }
+  },
+  {
+   "char": "𜷡",
+   "codepoint": 118241,
+   "name": "octant block mask 0xF8",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 248
+   }
+  },
+  {
+   "char": "𜷢",
+   "codepoint": 118242,
+   "name": "octant block mask 0xF9",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 249
+   }
+  },
+  {
+   "char": "𜷣",
+   "codepoint": 118243,
+   "name": "octant block mask 0xFB",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 251
+   }
+  },
+  {
+   "char": "▆",
+   "codepoint": 9606,
+   "name": "octant block mask 0xFC",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 252
+   }
+  },
+  {
+   "char": "𜷤",
+   "codepoint": 118244,
+   "name": "octant block mask 0xFD",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 253
+   }
+  },
+  {
+   "char": "𜷥",
+   "codepoint": 118245,
+   "name": "octant block mask 0xFE",
+   "category": "block",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "grid",
+    "cols": 2,
+    "rows": 4,
+    "mask": 254
+   }
+  },
+  {
+   "char": "⠁",
+   "codepoint": 10241,
+   "name": "braille pattern 0x01",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 1
+   }
+  },
+  {
+   "char": "⠈",
+   "codepoint": 10248,
+   "name": "braille pattern 0x02",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 2
+   }
+  },
+  {
+   "char": "⠉",
+   "codepoint": 10249,
+   "name": "braille pattern 0x03",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 3
+   }
+  },
+  {
+   "char": "⠂",
+   "codepoint": 10242,
+   "name": "braille pattern 0x04",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 4
+   }
+  },
+  {
+   "char": "⠃",
+   "codepoint": 10243,
+   "name": "braille pattern 0x05",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 5
+   }
+  },
+  {
+   "char": "⠊",
+   "codepoint": 10250,
+   "name": "braille pattern 0x06",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 6
+   }
+  },
+  {
+   "char": "⠋",
+   "codepoint": 10251,
+   "name": "braille pattern 0x07",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 7
+   }
+  },
+  {
+   "char": "⠐",
+   "codepoint": 10256,
+   "name": "braille pattern 0x08",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 8
+   }
+  },
+  {
+   "char": "⠑",
+   "codepoint": 10257,
+   "name": "braille pattern 0x09",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 9
+   }
+  },
+  {
+   "char": "⠘",
+   "codepoint": 10264,
+   "name": "braille pattern 0x0A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 10
+   }
+  },
+  {
+   "char": "⠙",
+   "codepoint": 10265,
+   "name": "braille pattern 0x0B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 11
+   }
+  },
+  {
+   "char": "⠒",
+   "codepoint": 10258,
+   "name": "braille pattern 0x0C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 12
+   }
+  },
+  {
+   "char": "⠓",
+   "codepoint": 10259,
+   "name": "braille pattern 0x0D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 13
+   }
+  },
+  {
+   "char": "⠚",
+   "codepoint": 10266,
+   "name": "braille pattern 0x0E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 14
+   }
+  },
+  {
+   "char": "⠛",
+   "codepoint": 10267,
+   "name": "braille pattern 0x0F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 15
+   }
+  },
+  {
+   "char": "⠄",
+   "codepoint": 10244,
+   "name": "braille pattern 0x10",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 16
+   }
+  },
+  {
+   "char": "⠅",
+   "codepoint": 10245,
+   "name": "braille pattern 0x11",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 17
+   }
+  },
+  {
+   "char": "⠌",
+   "codepoint": 10252,
+   "name": "braille pattern 0x12",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 18
+   }
+  },
+  {
+   "char": "⠍",
+   "codepoint": 10253,
+   "name": "braille pattern 0x13",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 19
+   }
+  },
+  {
+   "char": "⠆",
+   "codepoint": 10246,
+   "name": "braille pattern 0x14",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 20
+   }
+  },
+  {
+   "char": "⠇",
+   "codepoint": 10247,
+   "name": "braille pattern 0x15",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 21
+   }
+  },
+  {
+   "char": "⠎",
+   "codepoint": 10254,
+   "name": "braille pattern 0x16",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 22
+   }
+  },
+  {
+   "char": "⠏",
+   "codepoint": 10255,
+   "name": "braille pattern 0x17",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 23
+   }
+  },
+  {
+   "char": "⠔",
+   "codepoint": 10260,
+   "name": "braille pattern 0x18",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 24
+   }
+  },
+  {
+   "char": "⠕",
+   "codepoint": 10261,
+   "name": "braille pattern 0x19",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 25
+   }
+  },
+  {
+   "char": "⠜",
+   "codepoint": 10268,
+   "name": "braille pattern 0x1A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 26
+   }
+  },
+  {
+   "char": "⠝",
+   "codepoint": 10269,
+   "name": "braille pattern 0x1B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 27
+   }
+  },
+  {
+   "char": "⠖",
+   "codepoint": 10262,
+   "name": "braille pattern 0x1C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 28
+   }
+  },
+  {
+   "char": "⠗",
+   "codepoint": 10263,
+   "name": "braille pattern 0x1D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 29
+   }
+  },
+  {
+   "char": "⠞",
+   "codepoint": 10270,
+   "name": "braille pattern 0x1E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 30
+   }
+  },
+  {
+   "char": "⠟",
+   "codepoint": 10271,
+   "name": "braille pattern 0x1F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 31
+   }
+  },
+  {
+   "char": "⠠",
+   "codepoint": 10272,
+   "name": "braille pattern 0x20",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 32
+   }
+  },
+  {
+   "char": "⠡",
+   "codepoint": 10273,
+   "name": "braille pattern 0x21",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 33
+   }
+  },
+  {
+   "char": "⠨",
+   "codepoint": 10280,
+   "name": "braille pattern 0x22",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 34
+   }
+  },
+  {
+   "char": "⠩",
+   "codepoint": 10281,
+   "name": "braille pattern 0x23",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 35
+   }
+  },
+  {
+   "char": "⠢",
+   "codepoint": 10274,
+   "name": "braille pattern 0x24",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 36
+   }
+  },
+  {
+   "char": "⠣",
+   "codepoint": 10275,
+   "name": "braille pattern 0x25",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 37
+   }
+  },
+  {
+   "char": "⠪",
+   "codepoint": 10282,
+   "name": "braille pattern 0x26",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 38
+   }
+  },
+  {
+   "char": "⠫",
+   "codepoint": 10283,
+   "name": "braille pattern 0x27",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 39
+   }
+  },
+  {
+   "char": "⠰",
+   "codepoint": 10288,
+   "name": "braille pattern 0x28",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 40
+   }
+  },
+  {
+   "char": "⠱",
+   "codepoint": 10289,
+   "name": "braille pattern 0x29",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 41
+   }
+  },
+  {
+   "char": "⠸",
+   "codepoint": 10296,
+   "name": "braille pattern 0x2A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 42
+   }
+  },
+  {
+   "char": "⠹",
+   "codepoint": 10297,
+   "name": "braille pattern 0x2B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 43
+   }
+  },
+  {
+   "char": "⠲",
+   "codepoint": 10290,
+   "name": "braille pattern 0x2C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 44
+   }
+  },
+  {
+   "char": "⠳",
+   "codepoint": 10291,
+   "name": "braille pattern 0x2D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 45
+   }
+  },
+  {
+   "char": "⠺",
+   "codepoint": 10298,
+   "name": "braille pattern 0x2E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 46
+   }
+  },
+  {
+   "char": "⠻",
+   "codepoint": 10299,
+   "name": "braille pattern 0x2F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 47
+   }
+  },
+  {
+   "char": "⠤",
+   "codepoint": 10276,
+   "name": "braille pattern 0x30",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 48
+   }
+  },
+  {
+   "char": "⠥",
+   "codepoint": 10277,
+   "name": "braille pattern 0x31",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 49
+   }
+  },
+  {
+   "char": "⠬",
+   "codepoint": 10284,
+   "name": "braille pattern 0x32",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 50
+   }
+  },
+  {
+   "char": "⠭",
+   "codepoint": 10285,
+   "name": "braille pattern 0x33",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 51
+   }
+  },
+  {
+   "char": "⠦",
+   "codepoint": 10278,
+   "name": "braille pattern 0x34",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 52
+   }
+  },
+  {
+   "char": "⠧",
+   "codepoint": 10279,
+   "name": "braille pattern 0x35",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 53
+   }
+  },
+  {
+   "char": "⠮",
+   "codepoint": 10286,
+   "name": "braille pattern 0x36",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 54
+   }
+  },
+  {
+   "char": "⠯",
+   "codepoint": 10287,
+   "name": "braille pattern 0x37",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 55
+   }
+  },
+  {
+   "char": "⠴",
+   "codepoint": 10292,
+   "name": "braille pattern 0x38",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 56
+   }
+  },
+  {
+   "char": "⠵",
+   "codepoint": 10293,
+   "name": "braille pattern 0x39",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 57
+   }
+  },
+  {
+   "char": "⠼",
+   "codepoint": 10300,
+   "name": "braille pattern 0x3A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 58
+   }
+  },
+  {
+   "char": "⠽",
+   "codepoint": 10301,
+   "name": "braille pattern 0x3B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 59
+   }
+  },
+  {
+   "char": "⠶",
+   "codepoint": 10294,
+   "name": "braille pattern 0x3C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 60
+   }
+  },
+  {
+   "char": "⠷",
+   "codepoint": 10295,
+   "name": "braille pattern 0x3D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 61
+   }
+  },
+  {
+   "char": "⠾",
+   "codepoint": 10302,
+   "name": "braille pattern 0x3E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 62
+   }
+  },
+  {
+   "char": "⠿",
+   "codepoint": 10303,
+   "name": "braille pattern 0x3F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 63
+   }
+  },
+  {
+   "char": "⡀",
+   "codepoint": 10304,
+   "name": "braille pattern 0x40",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 64
+   }
+  },
+  {
+   "char": "⡁",
+   "codepoint": 10305,
+   "name": "braille pattern 0x41",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 65
+   }
+  },
+  {
+   "char": "⡈",
+   "codepoint": 10312,
+   "name": "braille pattern 0x42",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 66
+   }
+  },
+  {
+   "char": "⡉",
+   "codepoint": 10313,
+   "name": "braille pattern 0x43",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 67
+   }
+  },
+  {
+   "char": "⡂",
+   "codepoint": 10306,
+   "name": "braille pattern 0x44",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 68
+   }
+  },
+  {
+   "char": "⡃",
+   "codepoint": 10307,
+   "name": "braille pattern 0x45",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 69
+   }
+  },
+  {
+   "char": "⡊",
+   "codepoint": 10314,
+   "name": "braille pattern 0x46",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 70
+   }
+  },
+  {
+   "char": "⡋",
+   "codepoint": 10315,
+   "name": "braille pattern 0x47",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 71
+   }
+  },
+  {
+   "char": "⡐",
+   "codepoint": 10320,
+   "name": "braille pattern 0x48",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 72
+   }
+  },
+  {
+   "char": "⡑",
+   "codepoint": 10321,
+   "name": "braille pattern 0x49",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 73
+   }
+  },
+  {
+   "char": "⡘",
+   "codepoint": 10328,
+   "name": "braille pattern 0x4A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 74
+   }
+  },
+  {
+   "char": "⡙",
+   "codepoint": 10329,
+   "name": "braille pattern 0x4B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 75
+   }
+  },
+  {
+   "char": "⡒",
+   "codepoint": 10322,
+   "name": "braille pattern 0x4C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 76
+   }
+  },
+  {
+   "char": "⡓",
+   "codepoint": 10323,
+   "name": "braille pattern 0x4D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 77
+   }
+  },
+  {
+   "char": "⡚",
+   "codepoint": 10330,
+   "name": "braille pattern 0x4E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 78
+   }
+  },
+  {
+   "char": "⡛",
+   "codepoint": 10331,
+   "name": "braille pattern 0x4F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 79
+   }
+  },
+  {
+   "char": "⡄",
+   "codepoint": 10308,
+   "name": "braille pattern 0x50",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 80
+   }
+  },
+  {
+   "char": "⡅",
+   "codepoint": 10309,
+   "name": "braille pattern 0x51",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 81
+   }
+  },
+  {
+   "char": "⡌",
+   "codepoint": 10316,
+   "name": "braille pattern 0x52",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 82
+   }
+  },
+  {
+   "char": "⡍",
+   "codepoint": 10317,
+   "name": "braille pattern 0x53",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 83
+   }
+  },
+  {
+   "char": "⡆",
+   "codepoint": 10310,
+   "name": "braille pattern 0x54",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 84
+   }
+  },
+  {
+   "char": "⡇",
+   "codepoint": 10311,
+   "name": "braille pattern 0x55",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 85
+   }
+  },
+  {
+   "char": "⡎",
+   "codepoint": 10318,
+   "name": "braille pattern 0x56",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 86
+   }
+  },
+  {
+   "char": "⡏",
+   "codepoint": 10319,
+   "name": "braille pattern 0x57",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 87
+   }
+  },
+  {
+   "char": "⡔",
+   "codepoint": 10324,
+   "name": "braille pattern 0x58",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 88
+   }
+  },
+  {
+   "char": "⡕",
+   "codepoint": 10325,
+   "name": "braille pattern 0x59",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 89
+   }
+  },
+  {
+   "char": "⡜",
+   "codepoint": 10332,
+   "name": "braille pattern 0x5A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 90
+   }
+  },
+  {
+   "char": "⡝",
+   "codepoint": 10333,
+   "name": "braille pattern 0x5B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 91
+   }
+  },
+  {
+   "char": "⡖",
+   "codepoint": 10326,
+   "name": "braille pattern 0x5C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 92
+   }
+  },
+  {
+   "char": "⡗",
+   "codepoint": 10327,
+   "name": "braille pattern 0x5D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 93
+   }
+  },
+  {
+   "char": "⡞",
+   "codepoint": 10334,
+   "name": "braille pattern 0x5E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 94
+   }
+  },
+  {
+   "char": "⡟",
+   "codepoint": 10335,
+   "name": "braille pattern 0x5F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 95
+   }
+  },
+  {
+   "char": "⡠",
+   "codepoint": 10336,
+   "name": "braille pattern 0x60",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 96
+   }
+  },
+  {
+   "char": "⡡",
+   "codepoint": 10337,
+   "name": "braille pattern 0x61",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 97
+   }
+  },
+  {
+   "char": "⡨",
+   "codepoint": 10344,
+   "name": "braille pattern 0x62",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 98
+   }
+  },
+  {
+   "char": "⡩",
+   "codepoint": 10345,
+   "name": "braille pattern 0x63",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 99
+   }
+  },
+  {
+   "char": "⡢",
+   "codepoint": 10338,
+   "name": "braille pattern 0x64",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 100
+   }
+  },
+  {
+   "char": "⡣",
+   "codepoint": 10339,
+   "name": "braille pattern 0x65",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 101
+   }
+  },
+  {
+   "char": "⡪",
+   "codepoint": 10346,
+   "name": "braille pattern 0x66",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 102
+   }
+  },
+  {
+   "char": "⡫",
+   "codepoint": 10347,
+   "name": "braille pattern 0x67",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 103
+   }
+  },
+  {
+   "char": "⡰",
+   "codepoint": 10352,
+   "name": "braille pattern 0x68",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 104
+   }
+  },
+  {
+   "char": "⡱",
+   "codepoint": 10353,
+   "name": "braille pattern 0x69",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 105
+   }
+  },
+  {
+   "char": "⡸",
+   "codepoint": 10360,
+   "name": "braille pattern 0x6A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 106
+   }
+  },
+  {
+   "char": "⡹",
+   "codepoint": 10361,
+   "name": "braille pattern 0x6B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 107
+   }
+  },
+  {
+   "char": "⡲",
+   "codepoint": 10354,
+   "name": "braille pattern 0x6C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 108
+   }
+  },
+  {
+   "char": "⡳",
+   "codepoint": 10355,
+   "name": "braille pattern 0x6D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 109
+   }
+  },
+  {
+   "char": "⡺",
+   "codepoint": 10362,
+   "name": "braille pattern 0x6E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 110
+   }
+  },
+  {
+   "char": "⡻",
+   "codepoint": 10363,
+   "name": "braille pattern 0x6F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 111
+   }
+  },
+  {
+   "char": "⡤",
+   "codepoint": 10340,
+   "name": "braille pattern 0x70",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 112
+   }
+  },
+  {
+   "char": "⡥",
+   "codepoint": 10341,
+   "name": "braille pattern 0x71",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 113
+   }
+  },
+  {
+   "char": "⡬",
+   "codepoint": 10348,
+   "name": "braille pattern 0x72",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 114
+   }
+  },
+  {
+   "char": "⡭",
+   "codepoint": 10349,
+   "name": "braille pattern 0x73",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 115
+   }
+  },
+  {
+   "char": "⡦",
+   "codepoint": 10342,
+   "name": "braille pattern 0x74",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 116
+   }
+  },
+  {
+   "char": "⡧",
+   "codepoint": 10343,
+   "name": "braille pattern 0x75",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 117
+   }
+  },
+  {
+   "char": "⡮",
+   "codepoint": 10350,
+   "name": "braille pattern 0x76",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 118
+   }
+  },
+  {
+   "char": "⡯",
+   "codepoint": 10351,
+   "name": "braille pattern 0x77",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 119
+   }
+  },
+  {
+   "char": "⡴",
+   "codepoint": 10356,
+   "name": "braille pattern 0x78",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 120
+   }
+  },
+  {
+   "char": "⡵",
+   "codepoint": 10357,
+   "name": "braille pattern 0x79",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 121
+   }
+  },
+  {
+   "char": "⡼",
+   "codepoint": 10364,
+   "name": "braille pattern 0x7A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 122
+   }
+  },
+  {
+   "char": "⡽",
+   "codepoint": 10365,
+   "name": "braille pattern 0x7B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 123
+   }
+  },
+  {
+   "char": "⡶",
+   "codepoint": 10358,
+   "name": "braille pattern 0x7C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 124
+   }
+  },
+  {
+   "char": "⡷",
+   "codepoint": 10359,
+   "name": "braille pattern 0x7D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 125
+   }
+  },
+  {
+   "char": "⡾",
+   "codepoint": 10366,
+   "name": "braille pattern 0x7E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 126
+   }
+  },
+  {
+   "char": "⡿",
+   "codepoint": 10367,
+   "name": "braille pattern 0x7F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 127
+   }
+  },
+  {
+   "char": "⢀",
+   "codepoint": 10368,
+   "name": "braille pattern 0x80",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 128
+   }
+  },
+  {
+   "char": "⢁",
+   "codepoint": 10369,
+   "name": "braille pattern 0x81",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 129
+   }
+  },
+  {
+   "char": "⢈",
+   "codepoint": 10376,
+   "name": "braille pattern 0x82",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 130
+   }
+  },
+  {
+   "char": "⢉",
+   "codepoint": 10377,
+   "name": "braille pattern 0x83",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 131
+   }
+  },
+  {
+   "char": "⢂",
+   "codepoint": 10370,
+   "name": "braille pattern 0x84",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 132
+   }
+  },
+  {
+   "char": "⢃",
+   "codepoint": 10371,
+   "name": "braille pattern 0x85",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 133
+   }
+  },
+  {
+   "char": "⢊",
+   "codepoint": 10378,
+   "name": "braille pattern 0x86",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 134
+   }
+  },
+  {
+   "char": "⢋",
+   "codepoint": 10379,
+   "name": "braille pattern 0x87",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 135
+   }
+  },
+  {
+   "char": "⢐",
+   "codepoint": 10384,
+   "name": "braille pattern 0x88",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 136
+   }
+  },
+  {
+   "char": "⢑",
+   "codepoint": 10385,
+   "name": "braille pattern 0x89",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 137
+   }
+  },
+  {
+   "char": "⢘",
+   "codepoint": 10392,
+   "name": "braille pattern 0x8A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 138
+   }
+  },
+  {
+   "char": "⢙",
+   "codepoint": 10393,
+   "name": "braille pattern 0x8B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 139
+   }
+  },
+  {
+   "char": "⢒",
+   "codepoint": 10386,
+   "name": "braille pattern 0x8C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 140
+   }
+  },
+  {
+   "char": "⢓",
+   "codepoint": 10387,
+   "name": "braille pattern 0x8D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 141
+   }
+  },
+  {
+   "char": "⢚",
+   "codepoint": 10394,
+   "name": "braille pattern 0x8E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 142
+   }
+  },
+  {
+   "char": "⢛",
+   "codepoint": 10395,
+   "name": "braille pattern 0x8F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 143
+   }
+  },
+  {
+   "char": "⢄",
+   "codepoint": 10372,
+   "name": "braille pattern 0x90",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 144
+   }
+  },
+  {
+   "char": "⢅",
+   "codepoint": 10373,
+   "name": "braille pattern 0x91",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 145
+   }
+  },
+  {
+   "char": "⢌",
+   "codepoint": 10380,
+   "name": "braille pattern 0x92",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 146
+   }
+  },
+  {
+   "char": "⢍",
+   "codepoint": 10381,
+   "name": "braille pattern 0x93",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 147
+   }
+  },
+  {
+   "char": "⢆",
+   "codepoint": 10374,
+   "name": "braille pattern 0x94",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 148
+   }
+  },
+  {
+   "char": "⢇",
+   "codepoint": 10375,
+   "name": "braille pattern 0x95",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 149
+   }
+  },
+  {
+   "char": "⢎",
+   "codepoint": 10382,
+   "name": "braille pattern 0x96",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 150
+   }
+  },
+  {
+   "char": "⢏",
+   "codepoint": 10383,
+   "name": "braille pattern 0x97",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 151
+   }
+  },
+  {
+   "char": "⢔",
+   "codepoint": 10388,
+   "name": "braille pattern 0x98",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 152
+   }
+  },
+  {
+   "char": "⢕",
+   "codepoint": 10389,
+   "name": "braille pattern 0x99",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 153
+   }
+  },
+  {
+   "char": "⢜",
+   "codepoint": 10396,
+   "name": "braille pattern 0x9A",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 154
+   }
+  },
+  {
+   "char": "⢝",
+   "codepoint": 10397,
+   "name": "braille pattern 0x9B",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 155
+   }
+  },
+  {
+   "char": "⢖",
+   "codepoint": 10390,
+   "name": "braille pattern 0x9C",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 156
+   }
+  },
+  {
+   "char": "⢗",
+   "codepoint": 10391,
+   "name": "braille pattern 0x9D",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 157
+   }
+  },
+  {
+   "char": "⢞",
+   "codepoint": 10398,
+   "name": "braille pattern 0x9E",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 158
+   }
+  },
+  {
+   "char": "⢟",
+   "codepoint": 10399,
+   "name": "braille pattern 0x9F",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 159
+   }
+  },
+  {
+   "char": "⢠",
+   "codepoint": 10400,
+   "name": "braille pattern 0xA0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 160
+   }
+  },
+  {
+   "char": "⢡",
+   "codepoint": 10401,
+   "name": "braille pattern 0xA1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 161
+   }
+  },
+  {
+   "char": "⢨",
+   "codepoint": 10408,
+   "name": "braille pattern 0xA2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 162
+   }
+  },
+  {
+   "char": "⢩",
+   "codepoint": 10409,
+   "name": "braille pattern 0xA3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 163
+   }
+  },
+  {
+   "char": "⢢",
+   "codepoint": 10402,
+   "name": "braille pattern 0xA4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 164
+   }
+  },
+  {
+   "char": "⢣",
+   "codepoint": 10403,
+   "name": "braille pattern 0xA5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 165
+   }
+  },
+  {
+   "char": "⢪",
+   "codepoint": 10410,
+   "name": "braille pattern 0xA6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 166
+   }
+  },
+  {
+   "char": "⢫",
+   "codepoint": 10411,
+   "name": "braille pattern 0xA7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 167
+   }
+  },
+  {
+   "char": "⢰",
+   "codepoint": 10416,
+   "name": "braille pattern 0xA8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 168
+   }
+  },
+  {
+   "char": "⢱",
+   "codepoint": 10417,
+   "name": "braille pattern 0xA9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 169
+   }
+  },
+  {
+   "char": "⢸",
+   "codepoint": 10424,
+   "name": "braille pattern 0xAA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 170
+   }
+  },
+  {
+   "char": "⢹",
+   "codepoint": 10425,
+   "name": "braille pattern 0xAB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 171
+   }
+  },
+  {
+   "char": "⢲",
+   "codepoint": 10418,
+   "name": "braille pattern 0xAC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 172
+   }
+  },
+  {
+   "char": "⢳",
+   "codepoint": 10419,
+   "name": "braille pattern 0xAD",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 173
+   }
+  },
+  {
+   "char": "⢺",
+   "codepoint": 10426,
+   "name": "braille pattern 0xAE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 174
+   }
+  },
+  {
+   "char": "⢻",
+   "codepoint": 10427,
+   "name": "braille pattern 0xAF",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 175
+   }
+  },
+  {
+   "char": "⢤",
+   "codepoint": 10404,
+   "name": "braille pattern 0xB0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 176
+   }
+  },
+  {
+   "char": "⢥",
+   "codepoint": 10405,
+   "name": "braille pattern 0xB1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 177
+   }
+  },
+  {
+   "char": "⢬",
+   "codepoint": 10412,
+   "name": "braille pattern 0xB2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 178
+   }
+  },
+  {
+   "char": "⢭",
+   "codepoint": 10413,
+   "name": "braille pattern 0xB3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 179
+   }
+  },
+  {
+   "char": "⢦",
+   "codepoint": 10406,
+   "name": "braille pattern 0xB4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 180
+   }
+  },
+  {
+   "char": "⢧",
+   "codepoint": 10407,
+   "name": "braille pattern 0xB5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 181
+   }
+  },
+  {
+   "char": "⢮",
+   "codepoint": 10414,
+   "name": "braille pattern 0xB6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 182
+   }
+  },
+  {
+   "char": "⢯",
+   "codepoint": 10415,
+   "name": "braille pattern 0xB7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 183
+   }
+  },
+  {
+   "char": "⢴",
+   "codepoint": 10420,
+   "name": "braille pattern 0xB8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 184
+   }
+  },
+  {
+   "char": "⢵",
+   "codepoint": 10421,
+   "name": "braille pattern 0xB9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 185
+   }
+  },
+  {
+   "char": "⢼",
+   "codepoint": 10428,
+   "name": "braille pattern 0xBA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 186
+   }
+  },
+  {
+   "char": "⢽",
+   "codepoint": 10429,
+   "name": "braille pattern 0xBB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 187
+   }
+  },
+  {
+   "char": "⢶",
+   "codepoint": 10422,
+   "name": "braille pattern 0xBC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 188
+   }
+  },
+  {
+   "char": "⢷",
+   "codepoint": 10423,
+   "name": "braille pattern 0xBD",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 189
+   }
+  },
+  {
+   "char": "⢾",
+   "codepoint": 10430,
+   "name": "braille pattern 0xBE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 190
+   }
+  },
+  {
+   "char": "⢿",
+   "codepoint": 10431,
+   "name": "braille pattern 0xBF",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 191
+   }
+  },
+  {
+   "char": "⣀",
+   "codepoint": 10432,
+   "name": "braille pattern 0xC0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 192
+   }
+  },
+  {
+   "char": "⣁",
+   "codepoint": 10433,
+   "name": "braille pattern 0xC1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 193
+   }
+  },
+  {
+   "char": "⣈",
+   "codepoint": 10440,
+   "name": "braille pattern 0xC2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 194
+   }
+  },
+  {
+   "char": "⣉",
+   "codepoint": 10441,
+   "name": "braille pattern 0xC3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 195
+   }
+  },
+  {
+   "char": "⣂",
+   "codepoint": 10434,
+   "name": "braille pattern 0xC4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 196
+   }
+  },
+  {
+   "char": "⣃",
+   "codepoint": 10435,
+   "name": "braille pattern 0xC5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 197
+   }
+  },
+  {
+   "char": "⣊",
+   "codepoint": 10442,
+   "name": "braille pattern 0xC6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 198
+   }
+  },
+  {
+   "char": "⣋",
+   "codepoint": 10443,
+   "name": "braille pattern 0xC7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 199
+   }
+  },
+  {
+   "char": "⣐",
+   "codepoint": 10448,
+   "name": "braille pattern 0xC8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 200
+   }
+  },
+  {
+   "char": "⣑",
+   "codepoint": 10449,
+   "name": "braille pattern 0xC9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 201
+   }
+  },
+  {
+   "char": "⣘",
+   "codepoint": 10456,
+   "name": "braille pattern 0xCA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 202
+   }
+  },
+  {
+   "char": "⣙",
+   "codepoint": 10457,
+   "name": "braille pattern 0xCB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 203
+   }
+  },
+  {
+   "char": "⣒",
+   "codepoint": 10450,
+   "name": "braille pattern 0xCC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 204
+   }
+  },
+  {
+   "char": "⣓",
+   "codepoint": 10451,
+   "name": "braille pattern 0xCD",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 205
+   }
+  },
+  {
+   "char": "⣚",
+   "codepoint": 10458,
+   "name": "braille pattern 0xCE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 206
+   }
+  },
+  {
+   "char": "⣛",
+   "codepoint": 10459,
+   "name": "braille pattern 0xCF",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 207
+   }
+  },
+  {
+   "char": "⣄",
+   "codepoint": 10436,
+   "name": "braille pattern 0xD0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 208
+   }
+  },
+  {
+   "char": "⣅",
+   "codepoint": 10437,
+   "name": "braille pattern 0xD1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 209
+   }
+  },
+  {
+   "char": "⣌",
+   "codepoint": 10444,
+   "name": "braille pattern 0xD2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 210
+   }
+  },
+  {
+   "char": "⣍",
+   "codepoint": 10445,
+   "name": "braille pattern 0xD3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 211
+   }
+  },
+  {
+   "char": "⣆",
+   "codepoint": 10438,
+   "name": "braille pattern 0xD4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 212
+   }
+  },
+  {
+   "char": "⣇",
+   "codepoint": 10439,
+   "name": "braille pattern 0xD5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 213
+   }
+  },
+  {
+   "char": "⣎",
+   "codepoint": 10446,
+   "name": "braille pattern 0xD6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 214
+   }
+  },
+  {
+   "char": "⣏",
+   "codepoint": 10447,
+   "name": "braille pattern 0xD7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 215
+   }
+  },
+  {
+   "char": "⣔",
+   "codepoint": 10452,
+   "name": "braille pattern 0xD8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 216
+   }
+  },
+  {
+   "char": "⣕",
+   "codepoint": 10453,
+   "name": "braille pattern 0xD9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 217
+   }
+  },
+  {
+   "char": "⣜",
+   "codepoint": 10460,
+   "name": "braille pattern 0xDA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 218
+   }
+  },
+  {
+   "char": "⣝",
+   "codepoint": 10461,
+   "name": "braille pattern 0xDB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 219
+   }
+  },
+  {
+   "char": "⣖",
+   "codepoint": 10454,
+   "name": "braille pattern 0xDC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 220
+   }
+  },
+  {
+   "char": "⣗",
+   "codepoint": 10455,
+   "name": "braille pattern 0xDD",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 221
+   }
+  },
+  {
+   "char": "⣞",
+   "codepoint": 10462,
+   "name": "braille pattern 0xDE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 222
+   }
+  },
+  {
+   "char": "⣟",
+   "codepoint": 10463,
+   "name": "braille pattern 0xDF",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 223
+   }
+  },
+  {
+   "char": "⣠",
+   "codepoint": 10464,
+   "name": "braille pattern 0xE0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 224
+   }
+  },
+  {
+   "char": "⣡",
+   "codepoint": 10465,
+   "name": "braille pattern 0xE1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 225
+   }
+  },
+  {
+   "char": "⣨",
+   "codepoint": 10472,
+   "name": "braille pattern 0xE2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 226
+   }
+  },
+  {
+   "char": "⣩",
+   "codepoint": 10473,
+   "name": "braille pattern 0xE3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 227
+   }
+  },
+  {
+   "char": "⣢",
+   "codepoint": 10466,
+   "name": "braille pattern 0xE4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 228
+   }
+  },
+  {
+   "char": "⣣",
+   "codepoint": 10467,
+   "name": "braille pattern 0xE5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 229
+   }
+  },
+  {
+   "char": "⣪",
+   "codepoint": 10474,
+   "name": "braille pattern 0xE6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 230
+   }
+  },
+  {
+   "char": "⣫",
+   "codepoint": 10475,
+   "name": "braille pattern 0xE7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 231
+   }
+  },
+  {
+   "char": "⣰",
+   "codepoint": 10480,
+   "name": "braille pattern 0xE8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 232
+   }
+  },
+  {
+   "char": "⣱",
+   "codepoint": 10481,
+   "name": "braille pattern 0xE9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 233
+   }
+  },
+  {
+   "char": "⣸",
+   "codepoint": 10488,
+   "name": "braille pattern 0xEA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 234
+   }
+  },
+  {
+   "char": "⣹",
+   "codepoint": 10489,
+   "name": "braille pattern 0xEB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 235
+   }
+  },
+  {
+   "char": "⣲",
+   "codepoint": 10482,
+   "name": "braille pattern 0xEC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 236
+   }
+  },
+  {
+   "char": "⣳",
+   "codepoint": 10483,
+   "name": "braille pattern 0xED",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 237
+   }
+  },
+  {
+   "char": "⣺",
+   "codepoint": 10490,
+   "name": "braille pattern 0xEE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 238
+   }
+  },
+  {
+   "char": "⣻",
+   "codepoint": 10491,
+   "name": "braille pattern 0xEF",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 239
+   }
+  },
+  {
+   "char": "⣤",
+   "codepoint": 10468,
+   "name": "braille pattern 0xF0",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 240
+   }
+  },
+  {
+   "char": "⣥",
+   "codepoint": 10469,
+   "name": "braille pattern 0xF1",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 241
+   }
+  },
+  {
+   "char": "⣬",
+   "codepoint": 10476,
+   "name": "braille pattern 0xF2",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 242
+   }
+  },
+  {
+   "char": "⣭",
+   "codepoint": 10477,
+   "name": "braille pattern 0xF3",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 243
+   }
+  },
+  {
+   "char": "⣦",
+   "codepoint": 10470,
+   "name": "braille pattern 0xF4",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 244
+   }
+  },
+  {
+   "char": "⣧",
+   "codepoint": 10471,
+   "name": "braille pattern 0xF5",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 245
+   }
+  },
+  {
+   "char": "⣮",
+   "codepoint": 10478,
+   "name": "braille pattern 0xF6",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 246
+   }
+  },
+  {
+   "char": "⣯",
+   "codepoint": 10479,
+   "name": "braille pattern 0xF7",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 247
+   }
+  },
+  {
+   "char": "⣴",
+   "codepoint": 10484,
+   "name": "braille pattern 0xF8",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 248
+   }
+  },
+  {
+   "char": "⣵",
+   "codepoint": 10485,
+   "name": "braille pattern 0xF9",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 249
+   }
+  },
+  {
+   "char": "⣼",
+   "codepoint": 10492,
+   "name": "braille pattern 0xFA",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 250
+   }
+  },
+  {
+   "char": "⣽",
+   "codepoint": 10493,
+   "name": "braille pattern 0xFB",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 251
+   }
+  },
+  {
+   "char": "⣶",
+   "codepoint": 10486,
+   "name": "braille pattern 0xFC",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 252
+   }
+  },
+  {
+   "char": "⣷",
+   "codepoint": 10487,
+   "name": "braille pattern 0xFD",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 253
+   }
+  },
+  {
+   "char": "⣾",
+   "codepoint": 10494,
+   "name": "braille pattern 0xFE",
+   "category": "braille",
+   "min_tier": "highquality",
+   "coverage": {
+    "kind": "braille",
+    "mask": 254
+   }
+  },
+  {
+   "char": "◢",
+   "codepoint": 9698,
+   "name": "lower right triangle",
+   "category": "triangle",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "tri",
+    "corner": "lr"
+   }
+  },
+  {
+   "char": "◣",
+   "codepoint": 9699,
+   "name": "lower left triangle",
+   "category": "triangle",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "tri",
+    "corner": "ll"
+   }
+  },
+  {
+   "char": "◤",
+   "codepoint": 9700,
+   "name": "upper left triangle",
+   "category": "triangle",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "tri",
+    "corner": "ul"
+   }
+  },
+  {
+   "char": "◥",
+   "codepoint": 9701,
+   "name": "upper right triangle",
+   "category": "triangle",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "tri",
+    "corner": "ur"
+   }
+  },
+  {
+   "char": "░",
+   "codepoint": 9617,
+   "name": "light shade",
+   "category": "shade",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "shade",
+    "level": 25
+   }
+  },
+  {
+   "char": "▒",
+   "codepoint": 9618,
+   "name": "medium shade",
+   "category": "shade",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "shade",
+    "level": 50
+   }
+  },
+  {
+   "char": "▓",
+   "codepoint": 9619,
+   "name": "dark shade",
+   "category": "shade",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "shade",
+    "level": 75
+   }
+  },
+  {
+   "char": "─",
+   "codepoint": 9472,
+   "name": "light horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lr",
+    "style": "light"
+   }
+  },
+  {
+   "char": "│",
+   "codepoint": 9474,
+   "name": "light vertical",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ud",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┌",
+   "codepoint": 9484,
+   "name": "light down and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rd",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┐",
+   "codepoint": 9488,
+   "name": "light down and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ld",
+    "style": "light"
+   }
+  },
+  {
+   "char": "└",
+   "codepoint": 9492,
+   "name": "light up and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ru",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┘",
+   "codepoint": 9496,
+   "name": "light up and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lu",
+    "style": "light"
+   }
+  },
+  {
+   "char": "├",
+   "codepoint": 9500,
+   "name": "light vertical and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rud",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┤",
+   "codepoint": 9508,
+   "name": "light vertical and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lud",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┬",
+   "codepoint": 9516,
+   "name": "light down and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrd",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┴",
+   "codepoint": 9524,
+   "name": "light up and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lru",
+    "style": "light"
+   }
+  },
+  {
+   "char": "┼",
+   "codepoint": 9532,
+   "name": "light vertical and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrud",
+    "style": "light"
+   }
+  },
+  {
+   "char": "━",
+   "codepoint": 9473,
+   "name": "heavy horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lr",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┃",
+   "codepoint": 9475,
+   "name": "heavy vertical",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ud",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┏",
+   "codepoint": 9487,
+   "name": "heavy down and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rd",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┓",
+   "codepoint": 9491,
+   "name": "heavy down and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ld",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┗",
+   "codepoint": 9495,
+   "name": "heavy up and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ru",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┛",
+   "codepoint": 9499,
+   "name": "heavy up and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lu",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┣",
+   "codepoint": 9507,
+   "name": "heavy vertical and right",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rud",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┫",
+   "codepoint": 9515,
+   "name": "heavy vertical and left",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lud",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┳",
+   "codepoint": 9523,
+   "name": "heavy down and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrd",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "┻",
+   "codepoint": 9531,
+   "name": "heavy up and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lru",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "╋",
+   "codepoint": 9547,
+   "name": "heavy vertical and horizontal",
+   "category": "box",
+   "min_tier": "decent",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrud",
+    "style": "heavy"
+   }
+  },
+  {
+   "char": "═",
+   "codepoint": 9552,
+   "name": "double horizontal",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lr",
+    "style": "double"
+   }
+  },
+  {
+   "char": "║",
+   "codepoint": 9553,
+   "name": "double vertical",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ud",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╔",
+   "codepoint": 9556,
+   "name": "double down and right",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rd",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╗",
+   "codepoint": 9559,
+   "name": "double down and left",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ld",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╚",
+   "codepoint": 9562,
+   "name": "double up and right",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ru",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╝",
+   "codepoint": 9565,
+   "name": "double up and left",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lu",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╠",
+   "codepoint": 9568,
+   "name": "double vertical and right",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rud",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╣",
+   "codepoint": 9571,
+   "name": "double vertical and left",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lud",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╦",
+   "codepoint": 9574,
+   "name": "double down and horizontal",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrd",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╩",
+   "codepoint": 9577,
+   "name": "double up and horizontal",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lru",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╬",
+   "codepoint": 9580,
+   "name": "double vertical and horizontal",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lrud",
+    "style": "double"
+   }
+  },
+  {
+   "char": "╭",
+   "codepoint": 9581,
+   "name": "light arc down and right",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "rd",
+    "style": "light",
+    "arc": true
+   }
+  },
+  {
+   "char": "╮",
+   "codepoint": 9582,
+   "name": "light arc down and left",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ld",
+    "style": "light",
+    "arc": true
+   }
+  },
+  {
+   "char": "╯",
+   "codepoint": 9583,
+   "name": "light arc up and left",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "lu",
+    "style": "light",
+    "arc": true
+   }
+  },
+  {
+   "char": "╰",
+   "codepoint": 9584,
+   "name": "light arc up and right",
+   "category": "box",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "box",
+    "dirs": "ru",
+    "style": "light",
+    "arc": true
+   }
+  },
+  {
+   "char": "●",
+   "codepoint": 9679,
+   "name": "filled circle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "..###..",
+     ".#####.",
+     "#######",
+     "#######",
+     "#######",
+     ".#####.",
+     "..###.."
+    ]
+   }
+  },
+  {
+   "char": "○",
+   "codepoint": 9675,
+   "name": "empty circle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "..###..",
+     ".#...#.",
+     "#.....#",
+     "#.....#",
+     "#.....#",
+     ".#...#.",
+     "..###.."
+    ]
+   }
+  },
+  {
+   "char": "◆",
+   "codepoint": 9670,
+   "name": "filled diamond",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "...#...",
+     "..###..",
+     ".#####.",
+     "#######",
+     ".#####.",
+     "..###..",
+     "...#..."
+    ]
+   }
+  },
+  {
+   "char": "◇",
+   "codepoint": 9671,
+   "name": "empty diamond",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "...#...",
+     "..#.#..",
+     ".#...#.",
+     "#.....#",
+     ".#...#.",
+     "..#.#..",
+     "...#..."
+    ]
+   }
+  },
+  {
+   "char": "■",
+   "codepoint": 9632,
+   "name": "filled square",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "#######",
+     "#######",
+     "#######",
+     "#######",
+     "#######",
+     "#######",
+     "#######"
+    ]
+   }
+  },
+  {
+   "char": "□",
+   "codepoint": 9633,
+   "name": "empty square",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "#######",
+     "#.....#",
+     "#.....#",
+     "#.....#",
+     "#.....#",
+     "#.....#",
+     "#######"
+    ]
+   }
+  },
+  {
+   "char": "▲",
+   "codepoint": 9650,
+   "name": "filled up triangle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "...#...",
+     "..###..",
+     "..###..",
+     ".#####.",
+     ".#####.",
+     "#######",
+     "#######"
+    ]
+   }
+  },
+  {
+   "char": "▼",
+   "codepoint": 9660,
+   "name": "filled down triangle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "#######",
+     "#######",
+     ".#####.",
+     ".#####.",
+     "..###..",
+     "..###..",
+     "...#..."
+    ]
+   }
+  },
+  {
+   "char": "▶",
+   "codepoint": 9654,
+   "name": "filled right triangle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "#......",
+     "###....",
+     "#####..",
+     "#######",
+     "#####..",
+     "###....",
+     "#......"
+    ]
+   }
+  },
+  {
+   "char": "◀",
+   "codepoint": 9664,
+   "name": "filled left triangle",
+   "category": "geometric",
+   "min_tier": "quality",
+   "coverage": {
+    "kind": "bitmap",
+    "rows": [
+     "......#",
+     "....###",
+     "..#####",
+     "#######",
+     "..#####",
+     "....###",
+     "......#"
+    ]
+   }
+  },
+  {
+   "char": "!",
+   "codepoint": 33,
+   "name": "ASCII '!'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "\"",
+   "codepoint": 34,
+   "name": "ASCII '\"'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "#",
+   "codepoint": 35,
+   "name": "ASCII '#'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "$",
+   "codepoint": 36,
+   "name": "ASCII '$'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "%",
+   "codepoint": 37,
+   "name": "ASCII '%'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "&",
+   "codepoint": 38,
+   "name": "ASCII '&'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "'",
+   "codepoint": 39,
+   "name": "ASCII \"'\"",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "(",
+   "codepoint": 40,
+   "name": "ASCII '('",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ")",
+   "codepoint": 41,
+   "name": "ASCII ')'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "*",
+   "codepoint": 42,
+   "name": "ASCII '*'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "+",
+   "codepoint": 43,
+   "name": "ASCII '+'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ",",
+   "codepoint": 44,
+   "name": "ASCII ','",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "-",
+   "codepoint": 45,
+   "name": "ASCII '-'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ".",
+   "codepoint": 46,
+   "name": "ASCII '.'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "/",
+   "codepoint": 47,
+   "name": "ASCII '/'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "0",
+   "codepoint": 48,
+   "name": "ASCII '0'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "1",
+   "codepoint": 49,
+   "name": "ASCII '1'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "2",
+   "codepoint": 50,
+   "name": "ASCII '2'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "3",
+   "codepoint": 51,
+   "name": "ASCII '3'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "4",
+   "codepoint": 52,
+   "name": "ASCII '4'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "5",
+   "codepoint": 53,
+   "name": "ASCII '5'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "6",
+   "codepoint": 54,
+   "name": "ASCII '6'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "7",
+   "codepoint": 55,
+   "name": "ASCII '7'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "8",
+   "codepoint": 56,
+   "name": "ASCII '8'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "9",
+   "codepoint": 57,
+   "name": "ASCII '9'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ":",
+   "codepoint": 58,
+   "name": "ASCII ':'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ";",
+   "codepoint": 59,
+   "name": "ASCII ';'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "<",
+   "codepoint": 60,
+   "name": "ASCII '<'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "=",
+   "codepoint": 61,
+   "name": "ASCII '='",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": ">",
+   "codepoint": 62,
+   "name": "ASCII '>'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "?",
+   "codepoint": 63,
+   "name": "ASCII '?'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "@",
+   "codepoint": 64,
+   "name": "ASCII '@'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "A",
+   "codepoint": 65,
+   "name": "ASCII 'A'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "B",
+   "codepoint": 66,
+   "name": "ASCII 'B'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "C",
+   "codepoint": 67,
+   "name": "ASCII 'C'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "D",
+   "codepoint": 68,
+   "name": "ASCII 'D'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "E",
+   "codepoint": 69,
+   "name": "ASCII 'E'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "F",
+   "codepoint": 70,
+   "name": "ASCII 'F'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "G",
+   "codepoint": 71,
+   "name": "ASCII 'G'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "H",
+   "codepoint": 72,
+   "name": "ASCII 'H'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "I",
+   "codepoint": 73,
+   "name": "ASCII 'I'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "J",
+   "codepoint": 74,
+   "name": "ASCII 'J'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "K",
+   "codepoint": 75,
+   "name": "ASCII 'K'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "L",
+   "codepoint": 76,
+   "name": "ASCII 'L'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "M",
+   "codepoint": 77,
+   "name": "ASCII 'M'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "N",
+   "codepoint": 78,
+   "name": "ASCII 'N'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "O",
+   "codepoint": 79,
+   "name": "ASCII 'O'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "P",
+   "codepoint": 80,
+   "name": "ASCII 'P'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "Q",
+   "codepoint": 81,
+   "name": "ASCII 'Q'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "R",
+   "codepoint": 82,
+   "name": "ASCII 'R'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "S",
+   "codepoint": 83,
+   "name": "ASCII 'S'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "T",
+   "codepoint": 84,
+   "name": "ASCII 'T'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "U",
+   "codepoint": 85,
+   "name": "ASCII 'U'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "V",
+   "codepoint": 86,
+   "name": "ASCII 'V'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "W",
+   "codepoint": 87,
+   "name": "ASCII 'W'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "X",
+   "codepoint": 88,
+   "name": "ASCII 'X'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "Y",
+   "codepoint": 89,
+   "name": "ASCII 'Y'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "Z",
+   "codepoint": 90,
+   "name": "ASCII 'Z'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "[",
+   "codepoint": 91,
+   "name": "ASCII '['",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "\\",
+   "codepoint": 92,
+   "name": "ASCII '\\\\'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "]",
+   "codepoint": 93,
+   "name": "ASCII ']'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "^",
+   "codepoint": 94,
+   "name": "ASCII '^'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "_",
+   "codepoint": 95,
+   "name": "ASCII '_'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "`",
+   "codepoint": 96,
+   "name": "ASCII '`'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "a",
+   "codepoint": 97,
+   "name": "ASCII 'a'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "b",
+   "codepoint": 98,
+   "name": "ASCII 'b'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "c",
+   "codepoint": 99,
+   "name": "ASCII 'c'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "d",
+   "codepoint": 100,
+   "name": "ASCII 'd'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "e",
+   "codepoint": 101,
+   "name": "ASCII 'e'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "f",
+   "codepoint": 102,
+   "name": "ASCII 'f'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "g",
+   "codepoint": 103,
+   "name": "ASCII 'g'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "h",
+   "codepoint": 104,
+   "name": "ASCII 'h'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "i",
+   "codepoint": 105,
+   "name": "ASCII 'i'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "j",
+   "codepoint": 106,
+   "name": "ASCII 'j'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "k",
+   "codepoint": 107,
+   "name": "ASCII 'k'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "l",
+   "codepoint": 108,
+   "name": "ASCII 'l'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "m",
+   "codepoint": 109,
+   "name": "ASCII 'm'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "n",
+   "codepoint": 110,
+   "name": "ASCII 'n'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "o",
+   "codepoint": 111,
+   "name": "ASCII 'o'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "p",
+   "codepoint": 112,
+   "name": "ASCII 'p'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "q",
+   "codepoint": 113,
+   "name": "ASCII 'q'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "r",
+   "codepoint": 114,
+   "name": "ASCII 'r'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "s",
+   "codepoint": 115,
+   "name": "ASCII 's'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "t",
+   "codepoint": 116,
+   "name": "ASCII 't'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "u",
+   "codepoint": 117,
+   "name": "ASCII 'u'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "v",
+   "codepoint": 118,
+   "name": "ASCII 'v'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "w",
+   "codepoint": 119,
+   "name": "ASCII 'w'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "x",
+   "codepoint": 120,
+   "name": "ASCII 'x'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "y",
+   "codepoint": 121,
+   "name": "ASCII 'y'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "z",
+   "codepoint": 122,
+   "name": "ASCII 'z'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "{",
+   "codepoint": 123,
+   "name": "ASCII '{'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "|",
+   "codepoint": 124,
+   "name": "ASCII '|'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "}",
+   "codepoint": 125,
+   "name": "ASCII '}'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  },
+  {
+   "char": "~",
+   "codepoint": 126,
+   "name": "ASCII '~'",
+   "category": "ascii",
+   "min_tier": "fastest",
+   "coverage": {
+    "kind": "ascii"
+   },
+   "font": {
+    "family": "PIL built-in default (approximate)",
+    "source": "procedural-prototype",
+    "note": "Replace with detected terminal font coverage later"
+   }
+  }
+ ]
+}
