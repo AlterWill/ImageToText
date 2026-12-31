@@ -110,18 +110,6 @@ sixel_cell_pixels :: proc(mode: Sixel_Cell_Size) -> (w, h: int) {
 	return 8, 16
 }
 
-parse_image_algorithm :: proc(s: string) -> (mode: Cell_Color_Algorithm, ok: bool) {
-	switch s {
-	case "TwoMeans", "twoMeans":
-		return .Two_Means, true
-	case "Outlier", "outlier":
-		return .Outlier, true
-	case "LuminanceSplit", "luminanceSplit":
-		return .Luminance_split, true
-	}
-	return .Luminance_split, true
-}
-
 parse_color_mode :: proc(s: string) -> (mode: Color_Mode, ok: bool) {
 	switch strings.to_lower(s, context.temp_allocator) {
 	case "true", "truecolor", "true_color", "24", "24bit", "rgb":
